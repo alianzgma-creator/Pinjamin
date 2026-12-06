@@ -1,0 +1,289 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notifikasi - PinjamIn</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .notification-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 22px;
+        }
+
+        .notification-card {
+            display: flex;
+            gap: 14px;
+            padding: 17px;
+            margin-bottom: 13px;
+            background: #fff;
+            border: 1px solid #E5E7EB;
+            border-radius: 16px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .notification-icon {
+            width: 46px;
+            height: 46px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 14px;
+            font-size: 22px;
+        }
+
+        .notification-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .notification-content h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 2px 0 7px;
+            color: #1F2937;
+        }
+
+        .notification-content p {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #64748B;
+            margin: 0 0 9px;
+        }
+
+        .notification-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .inspection-info {
+            margin-top: 12px;
+            padding: 11px;
+            background: #F8FAFC;
+            border-radius: 10px;
+        }
+
+        .inspection-info p + p {
+            margin-top: 5px;
+        }
+
+        .empty-notification {
+            text-align: center;
+            padding: 45px 20px;
+            background: #fff;
+            border: 1px dashed #CBD5E1;
+            border-radius: 18px;
+        }
+
+        .empty-notification .empty-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .empty-notification h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            margin-bottom: 7px;
+            color: #1F2937;
+        }
+
+        .empty-notification p {
+            font-size: 12px;
+            color: #64748B;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="header">
+        <a href="../dashboard.html" style="text-decoration:none;color:#2563EB;font-weight:600;">
+            ← Kembali
+        </a>
+        <div class="logo">PinjamIn</div>
+    </header>
+
+    <main class="content">
+
+        <div class="notification-header">
+            <div>
+                <p class="subtitle">Informasi aktivitas akunmu</p>
+                <h2 class="title">Notifikasi</h2>
+            </div>
+            <div style="font-size:25px;">🔔</div>
+        </div>
+
+        <div id="notificationList"></div>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="../dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>Home
+        </a>
+        <a href="equipment.html" class="nav-item">
+            <span class="nav-icon">💻</span>Peralatan
+        </a>
+        <a href="history.html" class="nav-item">
+            <span class="nav-icon">📋</span>Riwayat
+        </a>
+        <a href="profile.html" class="nav-item">
+            <span class="nav-icon">👤</span>Profil
+        </a>
+    </nav>
+
+</div>
+
+<script src="../static/js/app.js"></script>
+
+<script>
+const user = getCurrentUser();
+
+if (!user || user.role !== "mahasiswa") {
+    window.location.href = "login.html";
+}
+
+const notificationList = document.getElementById("notificationList");
+
+function getNotification(booking) {
+    const item = getEquipment(booking.equipmentId);
+    const equipmentName = item ? item.name : booking.equipment;
+
+    const notifications = {
+        "Menunggu": {
+            icon: "⏳",
+            title: "Peminjaman Menunggu Persetujuan",
+            message: `Pengajuan ${equipmentName} sedang menunggu persetujuan admin.`,
+            color: "#FEF3C7",
+            textColor: "#92400E"
+        },
+
+        "Disetujui": {
+            icon: "✓",
+            title: "Peminjaman Disetujui",
+            message: `Pengajuan ${equipmentName} telah disetujui. Silakan ikuti informasi pengambilan dari admin.`,
+            color: "#DCFCE7",
+            textColor: "#166534"
+        },
+
+        "Ditolak": {
+            icon: "✕",
+            title: "Peminjaman Ditolak",
+            message: `Pengajuan ${equipmentName} belum dapat disetujui.`,
+            color: "#FEE2E2",
+            textColor: "#991B1B"
+        },
+
+        "Menunggu Pengembalian": {
+            icon: "📦",
+            title: "Pengembalian Sedang Diperiksa",
+            message: `Pengembalian ${equipmentName} sedang menunggu pemeriksaan admin.`,
+            color: "#DBEAFE",
+            textColor: "#1E40AF"
+        },
+
+        "Dikembalikan": {
+            icon: "✓",
+            title: "Pengembalian Selesai",
+            message: `Pengembalian ${equipmentName} telah selesai diperiksa admin.`,
+            color: "#DCFCE7",
+            textColor: "#166534"
+        }
+    };
+
+    return notifications[booking.status];
+}
+
+function renderNotifications() {
+    const bookings = getMyBookings().slice().reverse();
+
+    if (bookings.length === 0) {
+        notificationList.innerHTML = `
+            <div class="empty-notification">
+                <div class="empty-icon">🔔</div>
+                <h3>Belum Ada Notifikasi</h3>
+                <p>
+                    Informasi aktivitas peminjaman dan pengembalian
+                    akan muncul di sini.
+                </p>
+            </div>
+        `;
+        return;
+    }
+
+    const inspections = getInspections();
+
+    const content = bookings.map(booking => {
+        const notification = getNotification(booking);
+
+        if (!notification) return "";
+
+        const inspection = inspections.find(
+            item => String(item.bookingId) === String(booking.id)
+        );
+
+        return `
+            <div class="notification-card">
+
+                <div class="notification-icon"
+                     style="background:${notification.color};color:${notification.textColor};">
+                    ${notification.icon}
+                </div>
+
+                <div class="notification-content">
+
+                    <h3>${notification.title}</h3>
+
+                    <p>${notification.message}</p>
+
+                    <span class="notification-status"
+                          style="background:${notification.color};color:${notification.textColor};">
+                        ${booking.status}
+                    </span>
+
+                    ${inspection ? `
+                        <div class="inspection-info">
+                            <p>
+                                Hasil pemeriksaan:
+                                <strong>${inspection.condition}</strong>
+                            </p>
+
+                            <p>
+                                Catatan admin:
+                                ${inspection.notes || "Tidak ada catatan"}
+                            </p>
+                        </div>
+                    ` : ""}
+
+                </div>
+
+            </div>
+        `;
+    }).join("");
+
+    notificationList.innerHTML = content || `
+        <div class="empty-notification">
+            <div class="empty-icon">🔔</div>
+            <h3>Belum Ada Notifikasi</h3>
+            <p>Belum ada informasi aktivitas terbaru.</p>
+        </div>
+    `;
+}
+
+renderNotifications();
+</script>
+
+</body>
+</html>

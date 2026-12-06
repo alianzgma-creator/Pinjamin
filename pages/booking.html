@@ -1,0 +1,449 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form Peminjaman - PinjamIn</title>
+
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .booking-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            background: white;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .back-link {
+            color: #2563EB;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .booking-logo {
+            color: #2563EB;
+            font-family: 'Poppins', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .booking-content {
+            padding: 22px 20px 40px;
+        }
+
+        .page-label {
+            color: #2563EB;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .page-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 24px;
+            color: #1E293B;
+            margin-bottom: 7px;
+        }
+
+        .page-description {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .booking-card {
+            background: white;
+            padding: 18px;
+            border-radius: 18px;
+            margin-top: 20px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .card-heading {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            color: #1E293B;
+            margin-bottom: 16px;
+        }
+
+        .equipment-preview {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .equipment-preview img {
+            width: 100px;
+            height: 90px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #EFF6FF;
+        }
+
+        .equipment-preview h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            color: #1E293B;
+            margin-bottom: 5px;
+        }
+
+        .equipment-preview p {
+            color: #64748B;
+            font-size: 13px;
+            margin-bottom: 5px;
+        }
+
+        .stock-label {
+            display: inline-block;
+            color: #15803D;
+            background: #DCFCE7;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #EFF6FF;
+            border-radius: 12px;
+            padding: 13px;
+            margin-top: 16px;
+        }
+
+        .user-avatar {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #DBEAFE;
+            color: #2563EB;
+            font-size: 17px;
+            font-weight: 700;
+        }
+
+        .user-info p {
+            color: #64748B;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .user-info strong {
+            color: #1E293B;
+            font-size: 13px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border: 1px solid #E2E8F0;
+            border-radius: 11px;
+            background: #FFFFFF;
+            color: #1E293B;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 105px;
+            line-height: 1.6;
+        }
+
+        .form-hint {
+            color: #94A3B8;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #2563EB;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 5px;
+        }
+
+        .submit-button:hover {
+            background: #1D4ED8;
+        }
+
+        .notice {
+            display: flex;
+            gap: 10px;
+            padding: 13px;
+            background: #FFFBEB;
+            border: 1px solid #FDE68A;
+            border-radius: 12px;
+            color: #92400E;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 16px;
+        }
+
+        .not-found {
+            text-align: center;
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 360px) {
+            .equipment-preview img {
+                width: 82px;
+                height: 82px;
+            }
+
+            .page-title {
+                font-size: 21px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="booking-header">
+        <a href="equipment.html" class="back-link">← Kembali</a>
+        <div class="booking-logo">PinjamIn</div>
+    </header>
+
+    <main class="booking-content">
+
+        <p class="page-label">PENGAJUAN PEMINJAMAN</p>
+        <h1 class="page-title">Form Peminjaman</h1>
+        <p class="page-description">
+            Lengkapi informasi berikut untuk mengajukan peminjaman peralatan.
+        </p>
+
+        <div id="equipmentInfo" class="booking-card">
+            <p class="page-description">Memuat informasi peralatan...</p>
+        </div>
+
+        <form id="bookingForm" class="booking-card">
+
+            <h3 class="card-heading">Detail Peminjaman</h3>
+
+            <div class="form-group">
+                <label for="date">Tanggal Peminjaman</label>
+                <input type="date" id="date" required>
+                <p class="form-hint">Pilih tanggal mulai peminjaman.</p>
+            </div>
+
+            <div class="form-group">
+                <label for="duration">Durasi Peminjaman</label>
+                <select id="duration" required>
+                    <option value="">Pilih durasi</option>
+                    <option value="1 Hari">1 Hari</option>
+                    <option value="2 Hari">2 Hari</option>
+                    <option value="3 Hari">3 Hari</option>
+                    <option value="5 Hari">5 Hari</option>
+                    <option value="7 Hari">7 Hari</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="purpose">Keperluan Peminjaman</label>
+                <textarea
+                    id="purpose"
+                    rows="4"
+                    placeholder="Contoh: Digunakan untuk presentasi tugas kuliah..."
+                    required
+                ></textarea>
+                <p class="form-hint">
+                    Jelaskan tujuan penggunaan peralatan.
+                </p>
+            </div>
+
+            <button type="submit" class="submit-button">
+                Kirim Pengajuan →
+            </button>
+
+            <div class="notice">
+                <span>ⓘ</span>
+                <span>
+                    Pengajuan akan diproses oleh admin. Pastikan informasi
+                    yang kamu masukkan sudah benar.
+                </span>
+            </div>
+
+        </form>
+
+    </main>
+</div>
+
+<script src="../static/js/app.js"></script>
+
+<script>
+const user = getCurrentUser();
+
+if (!user || user.role !== "mahasiswa") {
+    window.location.href = "login.html";
+}
+
+const params = new URLSearchParams(window.location.search);
+const equipmentId = params.get("id");
+const equipment = getEquipment(equipmentId);
+
+const equipmentInfo = document.getElementById("equipmentInfo");
+const bookingForm = document.getElementById("bookingForm");
+const dateInput = document.getElementById("date");
+
+const equipmentPhotos = {
+    "Laptop": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=900",
+    "Tablet": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=900",
+    "Kalkulator": "https://images.unsplash.com/photo-1587145820266-a5951ee6f620?w=900",
+    "Proyektor": "https://images.unsplash.com/photo-1528395874238-34ebe249b3f2?w=900",
+    "Pointer": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=900",
+    "Keyboard": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=900",
+    "Mouse": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=900",
+    "Speaker": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=900",
+    "Flashdisk": "https://images.unsplash.com/photo-1618410320928-25228d811631?w=900",
+    "USB Hub": "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=900",
+    "Adaptor": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=900"
+};
+
+const today = new Date();
+
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().slice(0, 10);
+
+dateInput.min = localToday;
+dateInput.value = localToday;
+
+if (!equipment || Number(equipment.stock) <= 0) {
+
+    equipmentInfo.innerHTML = `
+        <div class="not-found">
+            <div style="font-size:40px;margin-bottom:12px;">📦</div>
+            <h3 style="color:#1E293B;margin-bottom:8px;">
+                Peralatan Tidak Tersedia
+            </h3>
+            <p>
+                Peralatan tidak ditemukan atau stok sedang habis.
+                Silakan kembali ke daftar peralatan.
+            </p>
+            <a href="equipment.html"
+               style="display:block;margin-top:16px;color:#2563EB;text-decoration:none;font-weight:600;">
+                ← Kembali ke Daftar Peralatan
+            </a>
+        </div>
+    `;
+
+    bookingForm.style.display = "none";
+
+} else {
+
+    const imageUrl = equipmentPhotos[equipment.name] ||
+        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900";
+
+    equipmentInfo.innerHTML = `
+        <h3 class="card-heading">Peralatan yang Dipinjam</h3>
+
+        <div class="equipment-preview">
+            <img
+                src="${imageUrl}"
+                alt="${equipment.name}"
+                onerror="this.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900'"
+            >
+
+            <div>
+                <h3>${equipment.name}</h3>
+                <p>${equipment.category}</p>
+                <span class="stock-label">
+                    Stok: ${equipment.stock} unit
+                </span>
+            </div>
+        </div>
+
+        <div class="user-info">
+            <div class="user-avatar">
+                ${(user.name || "M").charAt(0).toUpperCase()}
+            </div>
+            <div>
+                <p>Pengajuan atas nama</p>
+                <strong>${user.name || "Mahasiswa"}</strong>
+                <p style="margin-top:4px;">${user.email || ""}</p>
+            </div>
+        </div>
+    `;
+}
+
+bookingForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!equipment || Number(equipment.stock) <= 0) return;
+
+    const date = dateInput.value;
+    const duration = document.getElementById("duration").value;
+    const purpose = document.getElementById("purpose").value.trim();
+
+    if (!date || date < localToday || !duration || !purpose) {
+        alert("Periksa kembali data peminjaman.");
+        return;
+    }
+
+    const result = createBooking(
+        equipment.id,
+        date,
+        duration,
+        purpose
+    );
+
+    if (result.success) {
+        window.location.href =
+            "confirmation.html?id=" + encodeURIComponent(result.booking.id);
+    } else {
+        alert(result.message);
+    }
+});
+</script>
+
+</body>
+</html>

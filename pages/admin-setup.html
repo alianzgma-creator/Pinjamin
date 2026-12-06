@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Buat Akun Admin - PinjamIn</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+    <header class="header">
+        <a href="login.html" style="text-decoration:none;color:#2563EB;">← Kembali</a>
+        <div class="logo">PinjamIn</div>
+    </header>
+
+    <main class="content" style="padding-top:35px;">
+        <div style="text-align:center;margin-bottom:25px;">
+            <div style="font-size:50px;">🛡️</div>
+            <h2 class="title" style="margin-top:10px;">Buat Akun Admin</h2>
+            <p class="subtitle">Formulir pembuatan akun pengelola PinjamIn.</p>
+        </div>
+
+        <form id="adminForm" class="card">
+            <div class="form-group">
+                <label for="name">Nama Admin</label>
+                <input type="text" id="name" placeholder="Masukkan nama admin" required>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email Admin</label>
+                <input type="email" id="email" placeholder="Masukkan email" required>
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="Minimal 6 karakter" minlength="6" required>
+            </div>
+
+            <p id="message" style="display:none;font-size:13px;margin-bottom:10px;"></p>
+
+            <button type="submit" class="btn">Buat Akun Admin</button>
+        </form>
+
+        <p style="font-size:12px;color:#6B7280;text-align:center;margin-top:15px;">
+            Halaman pengaturan khusus untuk demonstrasi prototype.
+        </p>
+    </main>
+</div>
+
+<script src="../static/js/app.js"></script>
+<script>
+document.getElementById("adminForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const message = document.getElementById("message");
+
+    if (password.length < 6) {
+        showResult("Password minimal 6 karakter.", false);
+        return;
+    }
+
+    const result = createAdminAccount(name, email, password);
+
+    showResult(result.message, result.success);
+
+    if (result.success) {
+        this.reset();
+        setTimeout(() => {
+            window.location.href = "login.html";
+        }, 1200);
+    }
+    
+    function showResult(text, success) {
+        message.textContent = text;
+        message.style.display = "block";
+        message.style.color = success ? "#16A34A" : "#DC2626";
+    }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,225 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding 1 - PinjamIn</title>
+
+    <link rel="stylesheet" href="../static/css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .app {
+            min-height: 100vh;
+            padding-bottom: 0 !important;
+        }
+
+        .onboarding {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 25px 24px 20px;
+            background:
+                radial-gradient(circle at top left, #EFF6FF, transparent 40%),
+                #FFFFFF;
+        }
+
+        .onboarding-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .small-brand {
+            color: #2563EB;
+            font-family: 'Poppins', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .skip {
+            color: #64748B;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .illustration {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px 0;
+        }
+
+        .image-container {
+            width: 100%;
+            max-width: 340px;
+            height: 285px;
+            overflow: hidden;
+            border-radius: 25px;
+            background: #DBEAFE;
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12);
+            margin-bottom: 30px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .step-label {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 30px;
+            background: #DBEAFE;
+            color: #2563EB;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+        }
+
+        .illustration h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 23px;
+            line-height: 1.4;
+            color: #172554;
+            margin: 0 0 12px;
+            max-width: 330px;
+        }
+
+        .illustration p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 300px;
+            margin: 0;
+        }
+
+        .onboarding-footer {
+            padding-bottom: 15px;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #D1D5DB;
+        }
+
+        .dot.active {
+            width: 26px;
+            border-radius: 10px;
+            background: #2563EB;
+        }
+
+        .next-button {
+            width: 100%;
+            padding: 16px;
+            border: none;
+            border-radius: 14px;
+            background: #2563EB;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 7px 18px rgba(37, 99, 235, 0.18);
+        }
+
+        .next-button:hover {
+            background: #1D4ED8;
+        }
+
+        @media (max-height: 700px) {
+            .image-container {
+                height: 220px;
+                margin-bottom: 20px;
+            }
+
+            .illustration {
+                padding: 15px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+    <main class="onboarding">
+
+        <header class="onboarding-top">
+            <div class="small-brand">PinjamIn</div>
+            <a href="login.html" class="skip">Lewati</a>
+        </header>
+
+        <section class="illustration">
+
+            <div class="image-container">
+                <img
+                    src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?auto=format&fit=crop&w=900&q=85"
+                    alt="Mahasiswa sedang belajar bersama di lingkungan kampus"
+                >
+            </div>
+
+            <div class="step-label">
+                KENALI PINJAMIN
+            </div>
+
+            <h2>Pinjam Peralatan dengan Mudah</h2>
+
+            <p>
+                Temukan berbagai peralatan yang tersedia
+                untuk mendukung kegiatan kuliah, praktikum,
+                dan tugas perkuliahanmu.
+            </p>
+
+        </section>
+
+        <footer class="onboarding-footer">
+
+            <div class="dots">
+                <span class="dot active"></span>
+                <span class="dot"></span>
+                <span class="dot"></span>
+            </div>
+
+            <a href="onboarding-2.html" style="text-decoration:none;">
+                <button class="next-button">
+                    Selanjutnya
+                </button>
+            </a>
+
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

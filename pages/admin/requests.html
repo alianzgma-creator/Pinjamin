@@ -1,0 +1,453 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Permintaan Peminjaman - PinjamIn</title>
+    <link rel="stylesheet" href="../../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .page-heading {
+            margin-bottom: 22px;
+        }
+
+        .page-heading .subtitle {
+            color: #64748B;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .summary-card {
+            background: linear-gradient(135deg, #2563EB, #1D4ED8);
+            color: white;
+            border-radius: 18px;
+            padding: 20px;
+            margin-bottom: 22px;
+        }
+
+        .summary-label {
+            font-size: 13px;
+            opacity: .9;
+        }
+
+        .summary-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 34px;
+            font-weight: 700;
+            margin: 5px 0;
+        }
+
+        .filter-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 15px;
+            margin-bottom: 18px;
+        }
+
+        .filter-card label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .filter-card select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #CBD5E1;
+            border-radius: 10px;
+            background: white;
+            font-family: 'Inter', sans-serif;
+            outline: none;
+        }
+
+        .request-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 17px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, .04);
+        }
+
+        .request-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .equipment-icon {
+            width: 52px;
+            height: 52px;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #EFF6FF;
+            border-radius: 14px;
+            font-size: 27px;
+        }
+
+        .request-name {
+            font-weight: 700;
+            color: #1E293B;
+            font-size: 14px;
+        }
+
+        .request-id {
+            font-size: 11px;
+            color: #94A3B8;
+            margin-top: 4px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-pending {
+            color: #B45309;
+            background: #FEF3C7;
+        }
+
+        .status-approved {
+            color: #15803D;
+            background: #DCFCE7;
+        }
+
+        .status-rejected {
+            color: #B91C1C;
+            background: #FEE2E2;
+        }
+
+        .status-other {
+            color: #475569;
+            background: #F1F5F9;
+        }
+
+        .request-info {
+            background: #F8FAFC;
+            border-radius: 12px;
+            padding: 12px;
+            margin-bottom: 14px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 12px;
+            margin-bottom: 9px;
+        }
+
+        .info-row:last-child {
+            margin-bottom: 0;
+        }
+
+        .info-label {
+            color: #64748B;
+        }
+
+        .info-value {
+            color: #1E293B;
+            font-weight: 600;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .request-actions {
+            display: grid;
+            gap: 9px;
+        }
+
+        .request-actions button,
+        .request-actions a {
+            width: 100%;
+            box-sizing: border-box;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 10px;
+            padding: 11px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .detail-button {
+            color: #2563EB;
+            border: 1px solid #BFDBFE;
+            background: #EFF6FF;
+        }
+
+        .approve-button {
+            color: white;
+            background: #2563EB;
+            border: none;
+        }
+
+        .reject-button {
+            color: white;
+            background: #DC2626;
+            border: none;
+        }
+
+        .empty-state {
+            text-align: center;
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 16px;
+            padding: 35px 20px;
+        }
+
+        .empty-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .empty-state p {
+            color: #94A3B8;
+            font-size: 12px;
+        }
+
+        .result-label {
+            color: #64748B;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <header class="header">
+        <div class="logo">PinjamIn Admin</div>
+        <a href="profile.html" style="text-decoration:none;font-size:23px;">👤</a>
+    </header>
+
+    <main class="content">
+        <div class="page-heading">
+            <p class="subtitle">MANAJEMEN PEMINJAMAN</p>
+            <h2 class="title">Permintaan Peminjaman</h2>
+            <p class="subtitle">Periksa dan kelola permintaan dari mahasiswa.</p>
+        </div>
+
+        <div class="summary-card">
+            <div class="summary-label">Permintaan Menunggu Persetujuan</div>
+            <div class="summary-number" id="pendingCount">0</div>
+            <div class="summary-label">Permintaan membutuhkan pemeriksaan admin</div>
+        </div>
+
+        <div class="filter-card">
+            <label for="filter">Filter Status Permintaan</label>
+            <select id="filter">
+                <option value="Semua">Semua Permintaan</option>
+                <option value="Menunggu">Menunggu</option>
+                <option value="Disetujui">Disetujui</option>
+                <option value="Ditolak">Ditolak</option>
+            </select>
+        </div>
+
+        <p class="result-label" id="resultCount">Memuat permintaan...</p>
+
+        <div id="requestList"></div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>Dashboard
+        </a>
+        <a href="equipment.html" class="nav-item">
+            <span class="nav-icon">💻</span>Peralatan
+        </a>
+        <a href="requests.html" class="nav-item active">
+            <span class="nav-icon">📋</span>Permintaan
+        </a>
+        <a href="profile.html" class="nav-item">
+            <span class="nav-icon">👤</span>Profil
+        </a>
+    </nav>
+</div>
+
+<script src="../../static/js/app.js"></script>
+
+<script>
+const user = getCurrentUser();
+
+if (!user || user.role !== "admin") {
+    window.location.href = "../login.html";
+}
+
+const requestList = document.getElementById("requestList");
+const filter = document.getElementById("filter");
+
+function getStatusClass(status) {
+    if (status === "Menunggu") return "status-pending";
+    if (status === "Disetujui") return "status-approved";
+    if (status === "Ditolak") return "status-rejected";
+    return "status-other";
+}
+
+function renderRequests() {
+    const allBookings = getAllBookings() || [];
+
+    const pending = allBookings.filter(item =>
+        item.status === "Menunggu"
+    );
+
+    document.getElementById("pendingCount").textContent = pending.length;
+
+    const selected = filter.value;
+
+    const filtered = selected === "Semua"
+        ? allBookings
+        : allBookings.filter(item => item.status === selected);
+
+    document.getElementById("resultCount").textContent =
+        `${filtered.length} permintaan ditemukan`;
+
+    if (filtered.length === 0) {
+        requestList.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h3>Belum Ada Permintaan</h3>
+                <p>Tidak ada permintaan peminjaman dengan status ini.</p>
+            </div>
+        `;
+        return;
+    }
+
+    requestList.innerHTML = filtered.slice().reverse().map(item => {
+        const equipment = getEquipment(item.equipmentId);
+
+        const equipmentName = equipment
+            ? equipment.name
+            : "Peralatan tidak ditemukan";
+
+        const equipmentIcon = equipment
+            ? equipment.icon
+            : "📦";
+
+        const studentName = item.userName || item.name || "Mahasiswa";
+        const studentEmail = item.userEmail || item.email || "-";
+
+        return `
+            <div class="request-card">
+                <div class="request-top">
+                    <div class="equipment-icon">${equipmentIcon}</div>
+
+                    <div style="flex:1;min-width:0;">
+                        <div class="request-name">${equipmentName}</div>
+                        <div class="request-id">ID: ${item.id}</div>
+                    </div>
+
+                    <span class="status-badge ${getStatusClass(item.status)}">
+                        ${item.status}
+                    </span>
+                </div>
+
+                <div class="request-info">
+                    <div class="info-row">
+                        <span class="info-label">Nama Peminjam</span>
+                        <span class="info-value">${studentName}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Email</span>
+                        <span class="info-value">${studentEmail}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Tanggal</span>
+                        <span class="info-value">${item.date || "-"}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Durasi</span>
+                        <span class="info-value">${item.duration || "-"}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Keperluan</span>
+                        <span class="info-value">${item.purpose || "-"}</span>
+                    </div>
+                </div>
+
+                <div class="request-actions">
+                    <a class="detail-button"
+                       href="request-detail.html?id=${encodeURIComponent(item.id)}">
+                        Lihat Detail
+                    </a>
+
+                    ${item.status === "Menunggu" ? `
+                        <button class="approve-button"
+                            onclick="approveRequest('${item.id}')">
+                            ✓ Setujui Permintaan
+                        </button>
+
+                        <button class="reject-button"
+                            onclick="rejectRequest('${item.id}')">
+                            ✕ Tolak Permintaan
+                        </button>
+                    ` : ""}
+                </div>
+            </div>
+        `;
+    }).join("");
+}
+
+function approveRequest(id) {
+    if (!confirm("Apakah kamu yakin ingin menyetujui permintaan ini?")) {
+        return;
+    }
+
+    const success = updateBookingStatus(id, "Disetujui");
+
+    if (success === false) {
+        alert("Gagal memperbarui status permintaan.");
+        return;
+    }
+
+    alert("Permintaan berhasil disetujui.");
+    renderRequests();
+}
+
+function rejectRequest(id) {
+    if (!confirm("Apakah kamu yakin ingin menolak permintaan ini?")) {
+        return;
+    }
+
+    const success = updateBookingStatus(id, "Ditolak");
+
+    if (success === false) {
+        alert("Gagal memperbarui status permintaan.");
+        return;
+    }
+
+    alert("Permintaan berhasil ditolak.");
+    renderRequests();
+}
+
+filter.addEventListener("change", renderRequests);
+
+renderRequests();
+</script>
+
+</body>
+</html>

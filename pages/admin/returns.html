@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemeriksaan Pengembalian - PinjamIn Admin</title>
+    <link rel="stylesheet" href="../../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .page-heading {
+            margin: 22px 0;
+        }
+
+        .page-heading h2 {
+            margin: 6px 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 23px;
+        }
+
+        .return-summary {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            padding: 22px;
+            border-radius: 18px;
+            margin-bottom: 24px;
+        }
+
+        .return-summary p {
+            margin: 0;
+            font-size: 13px;
+            opacity: .9;
+        }
+
+        .return-summary h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 32px;
+            margin: 8px 0 0;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 17px;
+            margin-bottom: 14px;
+        }
+
+        .return-card {
+            background: white;
+            border: 1px solid #e8edf5;
+            border-radius: 16px;
+            padding: 17px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, .04);
+        }
+
+        .return-card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            margin-bottom: 15px;
+        }
+
+        .return-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 13px;
+            background: #eff6ff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 23px;
+            flex-shrink: 0;
+        }
+
+        .return-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            margin: 2px 0 5px;
+        }
+
+        .return-card .muted {
+            color: #64748b;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .return-status {
+            display: inline-block;
+            background: #fff7ed;
+            color: #c2410c;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-top: 8px;
+        }
+
+        .return-info {
+            background: #f8fafc;
+            border-radius: 12px;
+            padding: 13px;
+            margin: 14px 0;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 7px 0;
+            font-size: 12px;
+            border-bottom: 1px solid #e9eef5;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row span:first-child {
+            color: #64748b;
+        }
+
+        .info-row strong {
+            color: #334155;
+            text-align: right;
+            font-weight: 600;
+            max-width: 60%;
+            overflow-wrap: anywhere;
+        }
+
+        .condition-note {
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 35px 20px;
+            text-align: center;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 38px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            margin-bottom: 7px;
+        }
+
+        .empty-state p {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .btn-check {
+            display: block;
+            width: 100%;
+            background: #2563eb;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            border: none;
+            border-radius: 11px;
+            padding: 13px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .btn-check:active {
+            transform: scale(.98);
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="header">
+        <div class="logo">PinjamIn Admin</div>
+        <a href="profile.html" style="text-decoration:none;font-size:23px;">👤</a>
+    </header>
+
+    <main class="content">
+
+        <div class="page-heading">
+            <p class="subtitle">MANAJEMEN BARANG</p>
+            <h2>Pemeriksaan Pengembalian</h2>
+            <p class="subtitle">
+                Periksa kondisi barang yang telah dikembalikan oleh mahasiswa.
+            </p>
+        </div>
+
+        <div class="return-summary">
+            <p>Pengembalian Menunggu Pemeriksaan</p>
+            <h2 id="returnCount">0</h2>
+        </div>
+
+        <h3 class="section-title">Daftar Pengembalian</h3>
+
+        <div id="returnList"></div>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>Dashboard
+        </a>
+        <a href="equipment.html" class="nav-item">
+            <span class="nav-icon">💻</span>Peralatan
+        </a>
+        <a href="requests.html" class="nav-item">
+            <span class="nav-icon">📋</span>Permintaan
+        </a>
+        <a href="profile.html" class="nav-item">
+            <span class="nav-icon">👤</span>Profil
+        </a>
+    </nav>
+
+</div>
+
+<script src="../../static/js/app.js"></script>
+
+<script>
+const user = getCurrentUser();
+
+if (!user || user.role !== "admin") {
+    window.location.href = "../login.html";
+}
+
+const returnList = document.getElementById("returnList");
+const returnCount = document.getElementById("returnCount");
+
+function renderReturns() {
+    const returns = getAllBookings().filter(
+        booking => booking.status === "Menunggu Pengembalian"
+    );
+
+    returnCount.textContent = returns.length;
+
+    if (returns.length === 0) {
+        returnList.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">📦</div>
+                <h3>Belum Ada Pengembalian</h3>
+                <p>
+                    Saat ini belum ada barang yang menunggu pemeriksaan.
+                    Daftar pengembalian akan muncul setelah mahasiswa
+                    mengajukan pengembalian barang.
+                </p>
+            </div>
+        `;
+        return;
+    }
+
+    returnList.innerHTML = returns.map(booking => {
+        const equipment = getEquipment(booking.equipmentId);
+        const itemName = equipment ? equipment.name : booking.equipment;
+        const request = booking.returnRequest || {};
+
+        return `
+            <div class="return-card">
+
+                <div class="return-card-header">
+                    <div class="return-icon">
+                        ${equipment ? equipment.icon || "📦" : "📦"}
+                    </div>
+
+                    <div style="flex:1;min-width:0;">
+                        <h3>${itemName || "Peralatan"}</h3>
+                        <p class="muted">
+                            ID Peminjaman: ${booking.id}
+                        </p>
+                        <span class="return-status">
+                            Menunggu Pemeriksaan
+                        </span>
+                    </div>
+                </div>
+
+                <div class="return-info">
+                    <div class="info-row">
+                        <span>Nama Peminjam</span>
+                        <strong>${booking.user || "-"}</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Tanggal Pinjam</span>
+                        <strong>${booking.date || "-"}</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Tanggal Pengembalian</span>
+                        <strong>${request.date || "-"}</strong>
+                    </div>
+
+                    <div class="info-row">
+                        <span>Kondisi Barang</span>
+                        <strong>${request.condition || "-"}</strong>
+                    </div>
+                </div>
+
+                <div class="condition-note">
+                    <strong>Catatan Mahasiswa:</strong><br>
+                    ${request.notes || "Tidak ada catatan dari mahasiswa."}
+                </div>
+
+                <a
+                    href="condition.html?id=${encodeURIComponent(booking.id)}"
+                    class="btn-check"
+                >
+                    Periksa Kondisi Barang →
+                </a>
+
+            </div>
+        `;
+    }).join("");
+}
+
+renderReturns();
+</script>
+
+</body>
+</html>

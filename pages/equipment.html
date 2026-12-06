@@ -1,0 +1,450 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daftar Peralatan - PinjamIn</title>
+
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #F4F7FC;
+        }
+
+        .app {
+            background: #F8FAFC;
+            padding-bottom: 85px;
+        }
+
+        .equipment-header {
+            background: white;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .brand {
+            font-family: Poppins, sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+            color: #2563EB;
+        }
+
+        .notification-button {
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #EFF6FF;
+            border-radius: 13px;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .page-heading {
+            margin-bottom: 20px;
+        }
+
+        .page-heading p {
+            color: #64748B;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .page-heading h2 {
+            font-family: Poppins, sans-serif;
+            font-size: 22px;
+            color: #172554;
+        }
+
+        .search-wrapper {
+            position: relative;
+            margin-bottom: 18px;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px 15px 14px 42px;
+            border: 1px solid #E2E8F0;
+            border-radius: 13px;
+            background: white;
+            font-family: Inter, sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .search-wrapper input:focus {
+            border-color: #2563EB;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+        }
+
+        .filter-heading {
+            font-size: 13px;
+            font-weight: 700;
+            color: #334155;
+            margin-bottom: 11px;
+        }
+
+        .filter-container {
+            display: flex;
+            gap: 8px;
+            overflow-x: auto;
+            padding-bottom: 15px;
+            scrollbar-width: none;
+        }
+
+        .filter-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .filter {
+            padding: 9px 15px;
+            border: 1px solid #E2E8F0;
+            background: white;
+            color: #64748B;
+            border-radius: 22px;
+            white-space: nowrap;
+            font-size: 11px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .filter.active {
+            background: #2563EB;
+            color: white;
+            border-color: #2563EB;
+        }
+
+        .result-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 8px 0 14px;
+        }
+
+        .result-heading h3 {
+            font-family: Poppins, sans-serif;
+            font-size: 15px;
+            color: #172554;
+        }
+
+        .result-count {
+            color: #64748B;
+            font-size: 11px;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+        }
+
+        .equipment-card {
+            min-width: 0;
+            overflow: hidden;
+            background: white;
+            border: 1px solid #E8EDF5;
+            border-radius: 16px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, .04);
+            padding-bottom: 12px;
+        }
+
+        .equipment-photo {
+            display: block;
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            background: #E2E8F0;
+        }
+
+        .equipment-info {
+            padding: 11px 11px 0;
+        }
+
+        .equipment-info h3 {
+            font-family: Poppins, sans-serif;
+            font-size: 13px;
+            color: #172554;
+            margin-bottom: 4px;
+        }
+
+        .equipment-category {
+            color: #64748B;
+            font-size: 10px;
+            margin-bottom: 9px;
+        }
+
+        .stock-label {
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 11px;
+        }
+
+        .stock-available {
+            color: #16A34A;
+        }
+
+        .stock-empty {
+            color: #DC2626;
+        }
+
+        .detail-button {
+            display: block;
+            padding: 9px;
+            background: #EFF6FF;
+            color: #2563EB;
+            text-align: center;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .empty-result {
+            grid-column: 1 / -1;
+            background: white;
+            border: 1px solid #E8EDF5;
+            border-radius: 15px;
+            padding: 30px 15px;
+            text-align: center;
+            color: #64748B;
+            font-size: 12px;
+        }
+
+        .bottom-nav {
+            background: white;
+            border-top: 1px solid #E8EDF5;
+        }
+
+        @media (max-width: 350px) {
+            .equipment-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .equipment-photo {
+                height: 160px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="equipment-header">
+        <div class="brand">PinjamIn</div>
+
+        <a href="notifications.html" class="notification-button">
+            🔔
+        </a>
+    </header>
+
+    <main class="content">
+
+        <section class="page-heading">
+            <p>Temukan kebutuhan perkuliahanmu</p>
+            <h2>Daftar Peralatan</h2>
+        </section>
+
+        <div class="search-wrapper">
+            <span class="search-icon">🔍</span>
+            <input
+                type="text"
+                id="search"
+                placeholder="Cari laptop, tablet, kalkulator..."
+            >
+        </div>
+
+        <p class="filter-heading">Kategori Peralatan</p>
+
+        <div class="filter-container">
+            <button class="filter active" data-category="Semua">Semua</button>
+            <button class="filter" data-category="Elektronik">Elektronik</button>
+            <button class="filter" data-category="Komputer">Komputer</button>
+            <button class="filter" data-category="Aksesoris">Aksesoris</button>
+            <button class="filter" data-category="Presentasi">Presentasi</button>
+            <button class="filter" data-category="Audio">Audio</button>
+            <button class="filter" data-category="Penyimpanan">Penyimpanan</button>
+            <button class="filter" data-category="Alat Tulis">Alat Tulis</button>
+        </div>
+
+        <div class="result-heading">
+            <h3>Semua Peralatan</h3>
+            <span class="result-count" id="resultCount"></span>
+        </div>
+
+        <div class="equipment-grid" id="equipmentList"></div>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="../dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            Home
+        </a>
+
+        <a href="equipment.html" class="nav-item active">
+            <span class="nav-icon">💻</span>
+            Peralatan
+        </a>
+
+        <a href="history.html" class="nav-item">
+            <span class="nav-icon">📋</span>
+            Riwayat
+        </a>
+
+        <a href="profile.html" class="nav-item">
+            <span class="nav-icon">👤</span>
+            Profil
+        </a>
+    </nav>
+
+</div>
+
+<script src="../static/js/app.js"></script>
+
+<script>
+const equipmentList = document.getElementById("equipmentList");
+const searchInput = document.getElementById("search");
+const filterButtons = document.querySelectorAll(".filter");
+const resultCount = document.getElementById("resultCount");
+
+let selectedCategory = "Semua";
+
+const equipmentPhotos = {
+    "Laptop": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",
+    "Tablet": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600",
+    "Kalkulator": "https://images.unsplash.com/photo-1587145820266-a5951ee6f620?w=600",
+    "Proyektor": "https://images.unsplash.com/photo-1528395874238-34ebe249b3f2?w=600",
+    "Pointer": "https://jmlab.eu/wp-content/uploads/2022/09/61tj9Z4Z3uL.jpg",
+    "Keyboard": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600",
+    "Mouse": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=600",
+    "Speaker": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600",
+    "Flashdisk": "https://media.verbatim.com.au/wp-content/uploads/2025/04/01141939/32040-32041-32042-32043-Dynamic-scaled.jpg",
+    "USB Hub": "https://sabrent.com/cdn/shop/products/Main-LongCable2_2048x.jpg?v=1635797947",
+    "Adaptor": "https://static-01.daraz.com.np/p/590e5893df9dd4ad8e94454ec75e9ee0.jpg"
+};
+
+const fallbackPhoto =
+    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600";
+
+function getEquipmentPhoto(name) {
+    const normalizedName = String(name || "").trim().toLowerCase();
+
+    // Deteksi USB Hub termasuk variasi penulisan nama
+    if (
+        normalizedName.includes("usb") &&
+        normalizedName.includes("hub")
+    ) {
+        return equipmentPhotos["USB Hub"];
+    }
+
+    const matchedKey = Object.keys(equipmentPhotos).find(
+        key => key.toLowerCase() === normalizedName
+    );
+
+    return matchedKey
+        ? equipmentPhotos[matchedKey]
+        : fallbackPhoto;
+}
+
+function renderEquipment() {
+    const keyword = searchInput.value.trim().toLowerCase();
+
+    const filtered = getEquipmentList().filter(item => {
+        const itemName = String(item.name || "");
+        const itemCategory = String(item.category || "");
+
+        const matchesSearch =
+            itemName.toLowerCase().includes(keyword) ||
+            itemCategory.toLowerCase().includes(keyword);
+
+        const matchesCategory =
+            selectedCategory === "Semua" ||
+            itemCategory === selectedCategory;
+
+        return matchesSearch && matchesCategory;
+    });
+
+    resultCount.textContent = filtered.length + " peralatan";
+
+    if (filtered.length === 0) {
+        equipmentList.innerHTML = `
+            <div class="empty-result">
+                <div style="font-size:32px;margin-bottom:10px;">🔍</div>
+                <strong>Peralatan tidak ditemukan</strong>
+                <p style="margin-top:6px;">
+                    Coba kata kunci atau kategori lainnya.
+                </p>
+            </div>
+        `;
+        return;
+    }
+
+    equipmentList.innerHTML = filtered.map(item => {
+        const isAvailable = Number(item.stock) > 0;
+        const photo = getEquipmentPhoto(item.name);
+
+        return `
+            <article class="equipment-card">
+                <img
+                    class="equipment-photo"
+                    src="${photo}"
+                    alt="${item.name}"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='${fallbackPhoto}'"
+                >
+
+                <div class="equipment-info">
+                    <h3>${item.name}</h3>
+                    <p class="equipment-category">${item.category}</p>
+
+                    <p class="stock-label ${isAvailable ? "stock-available" : "stock-empty"}">
+                        ${isAvailable
+                            ? "Stok tersedia: " + item.stock + " unit"
+                            : "Stok sedang habis"}
+                    </p>
+
+                    <a
+                        href="detail.html?id=${encodeURIComponent(item.id)}"
+                        class="detail-button"
+                    >
+                        Lihat Detail
+                    </a>
+                </div>
+            </article>
+        `;
+    }).join("");
+}
+
+filterButtons.forEach(button => {
+    button.addEventListener("click", () => {
+        filterButtons.forEach(item => item.classList.remove("active"));
+
+        button.classList.add("active");
+        selectedCategory = button.dataset.category;
+
+        renderEquipment();
+    });
+});
+
+searchInput.addEventListener("input", renderEquipment);
+
+renderEquipment();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,434 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Admin - PinjamIn</title>
+
+    <link rel="stylesheet" href="../../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .admin-welcome {
+            padding: 22px;
+            margin-top: 20px;
+            border-radius: 18px;
+            color: white;
+            background: linear-gradient(135deg, #1D4ED8, #3B82F6);
+        }
+
+        .admin-welcome p {
+            font-size: 12px;
+            color: #DBEAFE;
+            margin-bottom: 7px;
+        }
+
+        .admin-welcome h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            margin-bottom: 7px;
+        }
+
+        .admin-welcome .welcome-desc {
+            font-size: 11px;
+            line-height: 1.6;
+        }
+
+        .section-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 25px 0 14px;
+        }
+
+        .section-heading h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            color: #1E293B;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 12px;
+        }
+
+        .stat-card {
+            padding: 16px;
+            border: 1px solid #E5E7EB;
+            border-radius: 16px;
+            background: white;
+        }
+
+        .stat-icon {
+            width: 39px;
+            height: 39px;
+            display: grid;
+            place-items: center;
+            border-radius: 12px;
+            font-size: 19px;
+            margin-bottom: 13px;
+        }
+
+        .stat-label {
+            color: #64748B;
+            font-size: 11px;
+            line-height: 1.5;
+        }
+
+        .stat-number {
+            font-family: 'Poppins', sans-serif;
+            font-size: 25px;
+            font-weight: 700;
+            color: #1E293B;
+            margin-top: 3px;
+        }
+
+        .management-card {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 15px;
+            margin-bottom: 11px;
+            border: 1px solid #E5E7EB;
+            border-radius: 15px;
+            background: white;
+            text-decoration: none;
+            color: inherit;
+            transition: 0.2s;
+        }
+
+        .management-card:active {
+            background: #F8FAFC;
+        }
+
+        .management-icon {
+            width: 45px;
+            height: 45px;
+            flex-shrink: 0;
+            display: grid;
+            place-items: center;
+            border-radius: 13px;
+            background: #EFF6FF;
+            font-size: 21px;
+        }
+
+        .management-info {
+            flex: 1;
+        }
+
+        .management-info strong {
+            font-size: 12px;
+            color: #1E293B;
+        }
+
+        .management-info p {
+            margin-top: 5px;
+            font-size: 10px;
+            color: #64748B;
+            line-height: 1.5;
+        }
+
+        .management-arrow {
+            color: #94A3B8;
+            font-size: 20px;
+        }
+
+        .recent-card {
+            padding: 15px;
+            margin-bottom: 11px;
+            border: 1px solid #E5E7EB;
+            border-radius: 14px;
+            background: white;
+        }
+
+        .recent-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .recent-name {
+            font-size: 12px;
+            font-weight: 700;
+            color: #1E293B;
+        }
+
+        .recent-date {
+            margin-top: 6px;
+            font-size: 10px;
+            color: #64748B;
+        }
+
+        .recent-status {
+            padding: 5px 8px;
+            border-radius: 20px;
+            font-size: 9px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .empty-recent {
+            padding: 22px;
+            text-align: center;
+            border: 1px dashed #CBD5E1;
+            border-radius: 15px;
+            color: #64748B;
+            background: white;
+            font-size: 12px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            margin: 22px 0 10px;
+            padding: 14px;
+            border: 1px solid #FECACA;
+            border-radius: 12px;
+            background: #FEF2F2;
+            color: #DC2626;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <div>
+            <div class="logo">PinjamIn</div>
+            <p class="subtitle">Panel Administrator</p>
+        </div>
+
+        <a href="profile.html"
+           style="width:40px;height:40px;display:grid;place-items:center;background:#EFF6FF;border-radius:50%;text-decoration:none;font-size:20px;">
+            👤
+        </a>
+    </header>
+
+    <main class="content">
+
+        <section class="admin-welcome">
+            <p>SELAMAT DATANG KEMBALI,</p>
+            <h2 id="adminName">Admin!</h2>
+            <p class="welcome-desc">
+                Pantau dan kelola seluruh aktivitas peminjaman
+                peralatan melalui dashboard administrator.
+            </p>
+        </section>
+
+        <div class="section-heading">
+            <h3>Ringkasan Aktivitas</h3>
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#DBEAFE;">💻</div>
+                <p class="stat-label">Total Peralatan</p>
+                <h2 class="stat-number" id="totalEquipment">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#F3E8FF;">📋</div>
+                <p class="stat-label">Total Peminjaman</p>
+                <h2 class="stat-number" id="totalBookings">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#FEF3C7;">⏳</div>
+                <p class="stat-label">Menunggu Persetujuan</p>
+                <h2 class="stat-number" id="pendingBookings">0</h2>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background:#DCFCE7;">📦</div>
+                <p class="stat-label">Menunggu Pengembalian</p>
+                <h2 class="stat-number" id="pendingReturns">0</h2>
+            </div>
+
+        </div>
+
+        <div class="section-heading">
+            <h3>Menu Pengelolaan</h3>
+        </div>
+
+        <a href="equipment.html" class="management-card">
+            <div class="management-icon">💻</div>
+            <div class="management-info">
+                <strong>Data Peralatan</strong>
+                <p>Kelola stok dan informasi peralatan</p>
+            </div>
+            <span class="management-arrow">›</span>
+        </a>
+
+        <a href="requests.html" class="management-card">
+            <div class="management-icon">📋</div>
+            <div class="management-info">
+                <strong>Permintaan Peminjaman</strong>
+                <p>Periksa dan kelola permintaan mahasiswa</p>
+            </div>
+            <span class="management-arrow">›</span>
+        </a>
+
+        <a href="borrowings.html" class="management-card">
+            <div class="management-icon">📚</div>
+            <div class="management-info">
+                <strong>Data Peminjaman</strong>
+                <p>Lihat seluruh data peminjaman</p>
+            </div>
+            <span class="management-arrow">›</span>
+        </a>
+
+        <a href="returns.html" class="management-card">
+            <div class="management-icon">📦</div>
+            <div class="management-info">
+                <strong>Pemeriksaan Pengembalian</strong>
+                <p>Periksa kondisi peralatan yang dikembalikan</p>
+            </div>
+            <span class="management-arrow">›</span>
+        </a>
+
+        <a href="notifications.html" class="management-card">
+            <div class="management-icon">🔔</div>
+            <div class="management-info">
+                <strong>Notifikasi</strong>
+                <p>Lihat pemberitahuan aktivitas admin</p>
+            </div>
+            <span class="management-arrow">›</span>
+        </a>
+
+        <div class="section-heading">
+            <h3>Peminjaman Terbaru</h3>
+        </div>
+
+        <div id="recentBookings"></div>
+
+        <button class="logout-btn" onclick="handleLogout()">
+            ↪ Keluar dari Akun
+        </button>
+
+    </main>
+
+    <nav class="bottom-nav">
+
+        <a href="dashboard.html" class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            Dashboard
+        </a>
+
+        <a href="equipment.html" class="nav-item">
+            <span class="nav-icon">💻</span>
+            Peralatan
+        </a>
+
+        <a href="requests.html" class="nav-item">
+            <span class="nav-icon">📋</span>
+            Permintaan
+        </a>
+
+        <a href="profile.html" class="nav-item">
+            <span class="nav-icon">👤</span>
+            Profil
+        </a>
+
+    </nav>
+
+</div>
+
+<script src="../../static/js/app.js"></script>
+
+<script>
+const user = getCurrentUser();
+
+if (!user || user.role !== "admin") {
+    window.location.href = "../login.html";
+} else {
+    document.getElementById("adminName").textContent =
+        user.name || "Admin";
+}
+
+const bookings = getAllBookings();
+const equipmentList = getEquipmentList();
+
+document.getElementById("totalEquipment").textContent =
+    equipmentList.length;
+
+document.getElementById("totalBookings").textContent =
+    bookings.length;
+
+document.getElementById("pendingBookings").textContent =
+    bookings.filter(item => item.status === "Menunggu").length;
+
+document.getElementById("pendingReturns").textContent =
+    bookings.filter(item => item.status === "Menunggu Pengembalian").length;
+
+const recent = bookings.slice().reverse().slice(0, 5);
+const recentContainer = document.getElementById("recentBookings");
+
+const statusColors = {
+    "Menunggu": ["#FEF3C7", "#92400E"],
+    "Disetujui": ["#DCFCE7", "#166534"],
+    "Ditolak": ["#FEE2E2", "#991B1B"],
+    "Menunggu Pengembalian": ["#DBEAFE", "#1E40AF"],
+    "Dikembalikan": ["#DCFCE7", "#166534"]
+};
+
+if (recent.length === 0) {
+    recentContainer.innerHTML = `
+        <div class="empty-recent">
+            <div style="font-size:30px;margin-bottom:10px;">📋</div>
+            Belum ada aktivitas peminjaman.
+        </div>
+    `;
+} else {
+    recentContainer.innerHTML = recent.map(item => {
+        const equipment = equipmentList.find(
+            data => String(data.id) === String(item.equipmentId)
+        );
+
+        const equipmentName = equipment
+            ? equipment.name
+            : (item.equipment || "Peralatan");
+
+        const colors = statusColors[item.status] ||
+            ["#F1F5F9", "#475569"];
+
+        return `
+            <div class="recent-card">
+
+                <div class="recent-top">
+                    <div>
+                        <div class="recent-name">${equipmentName}</div>
+                        <p class="recent-date">
+                            Tanggal peminjaman: ${item.date || "-"}
+                        </p>
+                    </div>
+
+                    <span class="recent-status"
+                          style="background:${colors[0]};color:${colors[1]};">
+                        ${item.status}
+                    </span>
+                </div>
+
+            </div>
+        `;
+    }).join("");
+}
+
+function handleLogout() {
+    if (confirm("Apakah kamu yakin ingin keluar dari akun?")) {
+        logoutUser();
+        window.location.href = "../../index.html";
+    }
+}
+</script>
+
+</body>
+</html>

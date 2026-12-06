@@ -1,0 +1,334 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - PinjamIn</title>
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #F4F7FC;
+        }
+
+        .login-page {
+            max-width: 430px;
+            min-height: 100vh;
+            margin: auto;
+            background: white;
+            overflow: hidden;
+        }
+
+        .login-header {
+            padding: 22px 24px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            color: #2563EB;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .brand {
+            color: #2563EB;
+            font-family: Poppins, sans-serif;
+            font-weight: 700;
+            font-size: 21px;
+        }
+
+        .login-hero {
+            margin: 14px 24px 0;
+            height: 190px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            background: #DBEAFE;
+        }
+
+        .login-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(15, 40, 90, .65), transparent 75%);
+        }
+
+        .hero-text {
+            position: absolute;
+            bottom: 17px;
+            left: 18px;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .login-content {
+            padding: 26px 24px 35px;
+        }
+
+        .login-title {
+            font-family: Poppins, sans-serif;
+            font-size: 25px;
+            color: #172554;
+            margin-bottom: 7px;
+        }
+
+        .login-subtitle {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .login-card {
+            background: white;
+            border: 1px solid #E5EAF2;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, .05);
+        }
+
+        .login-card .form-group {
+            margin-bottom: 17px;
+        }
+
+        .login-card label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .login-card input,
+        .login-card select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border: 1px solid #DCE3ED;
+            border-radius: 11px;
+            background: #F8FAFC;
+            color: #1E293B;
+            font-family: Inter, sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .login-card input:focus,
+        .login-card select:focus {
+            border-color: #2563EB;
+            background: white;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 65px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #2563EB;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-button {
+            width: 100%;
+            border: none;
+            border-radius: 11px;
+            padding: 14px;
+            margin-top: 5px;
+            background: #2563EB;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: Inter, sans-serif;
+        }
+
+        .login-button:hover {
+            background: #1D4ED8;
+        }
+
+        .register-text {
+            text-align: center;
+            color: #64748B;
+            font-size: 13px;
+            margin-top: 23px;
+        }
+
+        .register-text a {
+            color: #2563EB;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .login-footer {
+            text-align: center;
+            color: #94A3B8;
+            font-size: 11px;
+            padding: 0 20px 22px;
+        }
+
+        @media (min-width: 500px) {
+            body {
+                padding: 25px 0;
+            }
+
+            .login-page {
+                min-height: auto;
+                border-radius: 24px;
+                box-shadow: 0 10px 40px rgba(15, 23, 42, .08);
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="login-page">
+
+    <header class="login-header">
+        <a href="../index.html" class="back-link">← Kembali</a>
+        <div class="brand">P. PinjamIn</div>
+    </header>
+
+    <section class="login-hero">
+        <img
+            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900"
+            alt="Mahasiswa sedang belajar bersama"
+        >
+        <div class="hero-overlay"></div>
+        <div class="hero-text">Peminjaman fasilitas kampus jadi lebih mudah</div>
+    </section>
+
+    <main class="login-content">
+
+        <h2 class="login-title">Selamat Datang!</h2>
+        <p class="login-subtitle">
+            Masuk ke akun PinjamIn untuk melanjutkan aktivitas peminjamanmu.
+        </p>
+
+        <form id="loginForm" class="login-card">
+
+            <div class="form-group">
+                <label for="role">Masuk Sebagai</label>
+                <select id="role" required>
+                    <option value="mahasiswa">Mahasiswa</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Masukkan email"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Masukkan password"
+                        required
+                    >
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword"
+                    >Lihat</button>
+                </div>
+            </div>
+
+            <p id="errorMessage"
+               style="color:#DC2626;font-size:13px;display:none;margin-bottom:12px;">
+            </p>
+
+            <button type="submit" class="login-button">Masuk</button>
+
+        </form>
+
+        <p class="register-text">
+            Belum punya akun?
+            <a href="register.html">Daftar Sekarang</a>
+        </p>
+
+    </main>
+
+    <footer class="login-footer">
+        © 2026 PinjamIn · Sistem Peminjaman Peralatan Kampus
+    </footer>
+
+</div>
+
+<script src="../static/js/app.js"></script>
+
+<script>
+const loginForm = document.getElementById("loginForm");
+const errorMessage = document.getElementById("errorMessage");
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
+
+togglePassword.addEventListener("click", function() {
+    const isHidden = passwordInput.type === "password";
+
+    passwordInput.type = isHidden ? "text" : "password";
+    togglePassword.textContent = isHidden ? "Sembunyi" : "Lihat";
+});
+
+loginForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const role = document.getElementById("role").value;
+    const email = document.getElementById("email").value;
+    const password = passwordInput.value;
+
+    const result = loginUser(email, password);
+
+    if (!result.success) {
+        errorMessage.textContent = result.message;
+        errorMessage.style.display = "block";
+        return;
+    }
+
+    if (result.role !== role) {
+        logoutUser();
+        errorMessage.textContent = "Jenis akun tidak sesuai dengan pilihan.";
+        errorMessage.style.display = "block";
+        return;
+    }
+
+    if (result.role === "admin") {
+        window.location.href = "admin/dashboard.html";
+    } else {
+        window.location.href = "../dashboard.html";
+    }
+});
+</script>
+
+</body>
+</html>

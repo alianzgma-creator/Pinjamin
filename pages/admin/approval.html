@@ -1,0 +1,402 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Persetujuan Peminjaman - PinjamIn</title>
+    <link rel="stylesheet" href="../../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F4F7FB;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .app {
+            max-width: 480px;
+            min-height: 100vh;
+            margin: auto;
+            background: #F8FAFC;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            background: white;
+            border-bottom: 1px solid #E5EAF1;
+        }
+
+        .back-link {
+            color: #2563EB;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .logo {
+            color: #2563EB;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+        }
+
+        .content {
+            padding: 24px 20px 35px;
+        }
+
+        .eyebrow {
+            color: #2563EB;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .title {
+            margin: 8px 0;
+            color: #172033;
+            font-family: 'Poppins', sans-serif;
+            font-size: 23px;
+        }
+
+        .subtitle {
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .card {
+            margin-top: 20px;
+            padding: 20px;
+            background: white;
+            border: 1px solid #E8EDF4;
+            border-radius: 18px;
+            box-shadow: 0 5px 18px rgba(15, 23, 42, 0.04);
+        }
+
+        .card-heading {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .icon-box {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 46px;
+            height: 46px;
+            border-radius: 14px;
+            background: #EFF6FF;
+            font-size: 22px;
+        }
+
+        .card-heading h3 {
+            margin: 0;
+            color: #1E293B;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+        }
+
+        .card-heading p {
+            margin: 4px 0 0;
+            color: #94A3B8;
+            font-size: 12px;
+        }
+
+        .info-item {
+            padding: 13px 0;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .info-label {
+            display: block;
+            margin-bottom: 6px;
+            color: #94A3B8;
+            font-size: 12px;
+        }
+
+        .info-value {
+            color: #1E293B;
+            font-size: 14px;
+            font-weight: 600;
+            overflow-wrap: anywhere;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 11px;
+            border-radius: 20px;
+            background: #FEF3C7;
+            color: #B45309;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .decision-title {
+            margin: 0;
+            color: #1E293B;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+        }
+
+        .decision-description {
+            margin: 7px 0 18px;
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            width: 100%;
+            min-height: 48px;
+            margin-top: 10px;
+            border: none;
+            border-radius: 12px;
+            background: #2563EB;
+            color: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-reject {
+            background: #DC2626;
+        }
+
+        .btn-outline {
+            display: block;
+            margin-top: 18px;
+            padding: 14px;
+            border: 1px solid #CBD5E1;
+            border-radius: 12px;
+            background: white;
+            color: #475569;
+            text-align: center;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .btn:disabled {
+            background: #CBD5E1;
+            cursor: not-allowed;
+        }
+
+        .notice {
+            margin-top: 14px;
+            padding: 13px;
+            border-radius: 12px;
+            background: #EFF6FF;
+            color: #1D4ED8;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .empty-state {
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 42px;
+        }
+
+        .empty-state h2 {
+            margin: 12px 0 6px;
+            color: #1E293B;
+            font-family: 'Poppins', sans-serif;
+            font-size: 19px;
+        }
+
+        @media (max-width: 360px) {
+            .content {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <header class="header">
+        <a href="requests.html" class="back-link">← Kembali</a>
+        <div class="logo">PinjamIn</div>
+    </header>
+
+    <main class="content">
+        <p class="eyebrow">Manajemen Peminjaman</p>
+        <h2 class="title">Persetujuan Peminjaman</h2>
+        <p class="subtitle">
+            Periksa detail permintaan sebelum menentukan keputusan.
+        </p>
+
+        <section class="card" id="summaryCard">
+            <div class="card-heading">
+                <div class="icon-box">📋</div>
+                <div>
+                    <h3>Ringkasan Permintaan</h3>
+                    <p>Informasi pengajuan peminjaman</p>
+                </div>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">ID Peminjaman</span>
+                <div class="info-value" id="bookingId">-</div>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Nama Peralatan</span>
+                <div class="info-value" id="equipmentName">-</div>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Tanggal Peminjaman</span>
+                <div class="info-value" id="bookingDate">-</div>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Durasi</span>
+                <div class="info-value" id="bookingDuration">-</div>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Keperluan</span>
+                <div class="info-value" id="bookingPurpose">-</div>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Status Saat Ini</span>
+                <span class="status-badge" id="bookingStatus">-</span>
+            </div>
+        </section>
+
+        <section class="card" id="decisionCard">
+            <h3 class="decision-title">Keputusan Admin</h3>
+            <p class="decision-description">
+                Pilih tindakan berdasarkan hasil pemeriksaan permintaan.
+            </p>
+
+            <button class="btn" id="approveButton"
+                onclick="decide('Disetujui')">
+                ✓ Setujui Peminjaman
+            </button>
+
+            <button class="btn btn-reject" id="rejectButton"
+                onclick="decide('Ditolak')">
+                ✕ Tolak Peminjaman
+            </button>
+
+            <div class="notice">
+                Pastikan informasi peminjaman sudah diperiksa sebelum
+                memberikan keputusan.
+            </div>
+        </section>
+
+        <a href="requests.html" class="btn-outline">
+            Kembali ke Daftar Permintaan
+        </a>
+    </main>
+</div>
+
+<script src="../../static/js/app.js"></script>
+<script>
+const currentUser = getCurrentUser();
+
+if (!currentUser || currentUser.role !== "admin") {
+    location.href = "../login.html";
+}
+
+const id = new URLSearchParams(location.search).get("id");
+
+let booking = getAllBookings().find(
+    item => String(item.id) === String(id)
+);
+
+if (!booking) {
+    document.querySelector("main").innerHTML = `
+        <div class="card empty-state">
+            <div class="empty-icon">📭</div>
+            <h2>Data Tidak Ditemukan</h2>
+            <p class="subtitle">
+                Permintaan peminjaman tidak tersedia atau sudah dihapus.
+            </p>
+            <a href="requests.html" class="btn-outline">
+                Kembali ke Permintaan
+            </a>
+        </div>
+    `;
+} else {
+    const equipment = getEquipment(booking.equipmentId);
+
+    document.getElementById("bookingId").textContent =
+        booking.id ?? "-";
+
+    document.getElementById("equipmentName").textContent =
+        equipment ? equipment.name : "Peralatan tidak ditemukan";
+
+    document.getElementById("bookingDate").textContent =
+        booking.date || "-";
+
+    document.getElementById("bookingDuration").textContent =
+        booking.duration || "-";
+
+    document.getElementById("bookingPurpose").textContent =
+        booking.purpose || "-";
+
+    document.getElementById("bookingStatus").textContent =
+        booking.status || "-";
+
+    if (booking.status !== "Menunggu") {
+        document.getElementById("approveButton").disabled = true;
+        document.getElementById("approveButton").textContent =
+            "Keputusan Sudah Diberikan";
+
+        document.getElementById("rejectButton").style.display = "none";
+
+        document.querySelector(".notice").textContent =
+            "Permintaan ini sudah memiliki keputusan dan tidak dapat diproses kembali.";
+    }
+}
+
+function decide(status) {
+    if (!booking || booking.status !== "Menunggu") return;
+
+    const message = status === "Disetujui"
+        ? "Apakah kamu yakin ingin menyetujui peminjaman ini?"
+        : "Apakah kamu yakin ingin menolak peminjaman ini?";
+
+    if (!confirm(message)) return;
+
+    const success = updateBookingStatus(booking.id, status);
+
+    if (success === false) {
+        alert("Keputusan gagal disimpan. Silakan coba kembali.");
+        return;
+    }
+
+    alert(
+        status === "Disetujui"
+            ? "Peminjaman berhasil disetujui."
+            : "Peminjaman berhasil ditolak."
+    );
+
+    location.href = "requests.html";
+}
+</script>
+
+</body>
+</html>

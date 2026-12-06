@@ -1,0 +1,557 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Peminjaman - PinjamIn Admin</title>
+    <link rel="stylesheet" href="../../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F4F7FB;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .app {
+            max-width: 480px;
+            min-height: 100vh;
+            margin: auto;
+            background: #F8FAFC;
+            padding-bottom: 85px;
+        }
+
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 20px;
+            background: white;
+            border-bottom: 1px solid #E8EDF4;
+        }
+
+        .logo {
+            color: #2563EB;
+            font-family: 'Poppins', sans-serif;
+            font-weight: 700;
+            font-size: 18px;
+        }
+
+        .profile-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            border-radius: 13px;
+            background: #EFF6FF;
+            text-decoration: none;
+            font-size: 19px;
+        }
+
+        .content {
+            padding: 24px 20px;
+        }
+
+        .eyebrow {
+            color: #2563EB;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .title {
+            margin: 8px 0;
+            color: #172033;
+            font-family: 'Poppins', sans-serif;
+            font-size: 23px;
+        }
+
+        .subtitle {
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .summary-card {
+            position: relative;
+            overflow: hidden;
+            margin-top: 22px;
+            padding: 22px;
+            border-radius: 18px;
+            background: linear-gradient(135deg, #2563EB, #1D4ED8);
+            color: white;
+        }
+
+        .summary-card::after {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            right: -35px;
+            top: -45px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.10);
+        }
+
+        .summary-label {
+            color: #DBEAFE;
+            font-size: 13px;
+        }
+
+        .summary-number {
+            margin: 8px 0 0;
+            font-family: 'Poppins', sans-serif;
+            font-size: 34px;
+        }
+
+        .search-box {
+            margin-top: 24px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            min-height: 47px;
+            padding: 12px 14px;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            background: white;
+            color: #1E293B;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37,99,235,0.08);
+        }
+
+        .list-heading {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin: 22px 0 12px;
+        }
+
+        .list-heading h3 {
+            margin: 0;
+            color: #1E293B;
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+        }
+
+        .result-count {
+            color: #64748B;
+            font-size: 12px;
+        }
+
+        .booking-card {
+            margin-bottom: 14px;
+            padding: 17px;
+            border: 1px solid #E8EDF4;
+            border-radius: 17px;
+            background: white;
+            box-shadow: 0 4px 14px rgba(15,23,42,0.035);
+        }
+
+        .booking-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .equipment-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 48px;
+            height: 48px;
+            flex-shrink: 0;
+            border-radius: 14px;
+            background: #EFF6FF;
+            font-size: 24px;
+        }
+
+        .equipment-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .equipment-info strong {
+            display: block;
+            color: #1E293B;
+            font-size: 14px;
+        }
+
+        .booking-id {
+            margin-top: 5px;
+            color: #94A3B8;
+            font-size: 11px;
+        }
+
+        .booking-divider {
+            height: 1px;
+            margin: 15px 0;
+            background: #F1F5F9;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin: 10px 0;
+            font-size: 12px;
+        }
+
+        .detail-label {
+            color: #94A3B8;
+            flex-shrink: 0;
+        }
+
+        .detail-value {
+            color: #334155;
+            font-weight: 600;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .purpose {
+            margin-top: 12px;
+        }
+
+        .purpose-label {
+            color: #94A3B8;
+            font-size: 12px;
+        }
+
+        .purpose-text {
+            margin: 6px 0 0;
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 6px 10px;
+            border-radius: 20px;
+            background: #F1F5F9;
+            color: #475569;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .status.menunggu {
+            background: #FEF3C7;
+            color: #B45309;
+        }
+
+        .status.disetujui {
+            background: #DCFCE7;
+            color: #15803D;
+        }
+
+        .status.ditolak {
+            background: #FEE2E2;
+            color: #B91C1C;
+        }
+
+        .status.pengembalian {
+            background: #DBEAFE;
+            color: #1D4ED8;
+        }
+
+        .status.dikembalikan {
+            background: #EDE9FE;
+            color: #6D28D9;
+        }
+
+        .detail-link {
+            display: block;
+            margin-top: 16px;
+            padding: 12px;
+            border: 1px solid #BFDBFE;
+            border-radius: 11px;
+            color: #2563EB;
+            text-align: center;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            padding: 28px 18px;
+            border: 1px solid #E8EDF4;
+            border-radius: 16px;
+            background: white;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 38px;
+        }
+
+        .empty-state h3 {
+            margin: 12px 0 5px;
+            color: #1E293B;
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+        }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            display: flex;
+            justify-content: space-around;
+            width: 100%;
+            max-width: 480px;
+            padding: 10px 5px calc(10px + env(safe-area-inset-bottom));
+            border-top: 1px solid #E8EDF4;
+            background: white;
+            transform: translateX(-50%);
+            z-index: 10;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+            color: #94A3B8;
+            text-decoration: none;
+            font-size: 10px;
+            font-weight: 500;
+        }
+
+        .nav-item.active {
+            color: #2563EB;
+            font-weight: 700;
+        }
+
+        .nav-icon {
+            font-size: 19px;
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="header">
+        <div class="logo">PinjamIn Admin</div>
+        <a href="profile.html" class="profile-link">👤</a>
+    </header>
+
+    <main class="content">
+        <p class="eyebrow">Manajemen Transaksi</p>
+        <h2 class="title">Data Peminjaman</h2>
+        <p class="subtitle">
+            Pantau seluruh aktivitas peminjaman peralatan.
+        </p>
+
+        <section class="summary-card">
+            <div class="summary-label">Total Transaksi Peminjaman</div>
+            <h2 class="summary-number" id="totalBookings">0</h2>
+        </section>
+
+        <section class="search-box">
+            <div class="form-group">
+                <label for="search">Cari Peminjaman</label>
+                <input
+                    type="text"
+                    id="search"
+                    placeholder="Cari ID atau nama peralatan..."
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="filter">Filter Status</label>
+                <select id="filter">
+                    <option value="Semua">Semua Status</option>
+                    <option value="Menunggu">Menunggu</option>
+                    <option value="Disetujui">Disetujui</option>
+                    <option value="Ditolak">Ditolak</option>
+                    <option value="Menunggu Pengembalian">Menunggu Pengembalian</option>
+                    <option value="Dikembalikan">Dikembalikan</option>
+                </select>
+            </div>
+        </section>
+
+        <div class="list-heading">
+            <h3>Daftar Peminjaman</h3>
+            <span class="result-count" id="resultCount">0 transaksi</span>
+        </div>
+
+        <div id="bookingList"></div>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            Dashboard
+        </a>
+
+        <a href="equipment.html" class="nav-item">
+            <span class="nav-icon">💻</span>
+            Peralatan
+        </a>
+
+        <a href="requests.html" class="nav-item active">
+            <span class="nav-icon">📋</span>
+            Permintaan
+        </a>
+
+        <a href="profile.html" class="nav-item">
+            <span class="nav-icon">👤</span>
+            Profil
+        </a>
+    </nav>
+
+</div>
+
+<script src="../../static/js/app.js"></script>
+
+<script>
+const currentUser = getCurrentUser();
+
+if (!currentUser || currentUser.role !== "admin") {
+    location.href = "../login.html";
+}
+
+const bookingList = document.getElementById("bookingList");
+const search = document.getElementById("search");
+const filter = document.getElementById("filter");
+
+function getStatusClass(status) {
+    const classes = {
+        "Menunggu": "menunggu",
+        "Disetujui": "disetujui",
+        "Ditolak": "ditolak",
+        "Menunggu Pengembalian": "pengembalian",
+        "Dikembalikan": "dikembalikan"
+    };
+
+    return classes[status] || "";
+}
+
+function renderBookings() {
+    const bookings = getAllBookings();
+
+    document.getElementById("totalBookings").textContent =
+        bookings.length;
+
+    const keyword = search.value.trim().toLowerCase();
+    const selectedStatus = filter.value;
+
+    const filtered = bookings.filter(item => {
+        const equipment = getEquipment(item.equipmentId);
+        const equipmentName = equipment ? equipment.name : "Peralatan";
+
+        const matchesSearch =
+            String(item.id).toLowerCase().includes(keyword) ||
+            equipmentName.toLowerCase().includes(keyword);
+
+        const matchesStatus =
+            selectedStatus === "Semua" ||
+            item.status === selectedStatus;
+
+        return matchesSearch && matchesStatus;
+    });
+
+    document.getElementById("resultCount").textContent =
+        filtered.length + " transaksi";
+
+    if (filtered.length === 0) {
+        bookingList.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">📭</div>
+                <h3>Data Tidak Ditemukan</h3>
+                <p class="subtitle">
+                    Belum ada data peminjaman yang sesuai dengan pencarian atau filter.
+                </p>
+            </div>
+        `;
+        return;
+    }
+
+    bookingList.innerHTML = filtered.slice().reverse().map(item => {
+        const equipment = getEquipment(item.equipmentId);
+        const equipmentName = equipment ? equipment.name : "Peralatan";
+        const equipmentIcon = equipment ? equipment.icon : "📦";
+
+        return `
+            <article class="booking-card">
+                <div class="booking-top">
+                    <div class="equipment-icon">${equipmentIcon}</div>
+
+                    <div class="equipment-info">
+                        <strong>${equipmentName}</strong>
+                        <div class="booking-id">ID: ${item.id}</div>
+                    </div>
+                </div>
+
+                <div class="booking-divider"></div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Tanggal Peminjaman</span>
+                    <span class="detail-value">${item.date || "-"}</span>
+                </div>
+
+                <div class="detail-row">
+                    <span class="detail-label">Durasi</span>
+                    <span class="detail-value">${item.duration || "-"}</span>
+                </div>
+
+                <div class="purpose">
+                    <div class="purpose-label">Keperluan</div>
+                    <p class="purpose-text">${item.purpose || "-"}</p>
+                </div>
+
+                <div style="margin-top:14px;">
+                    <span class="status ${getStatusClass(item.status)}">
+                        ${item.status || "Tidak diketahui"}
+                    </span>
+                </div>
+
+                <a
+                    href="request-detail.html?id=${encodeURIComponent(item.id)}"
+                    class="detail-link"
+                >
+                    Lihat Detail Peminjaman →
+                </a>
+            </article>
+        `;
+    }).join("");
+}
+
+search.addEventListener("input", renderBookings);
+filter.addEventListener("change", renderBookings);
+
+renderBookings();
+</script>
+
+</body>
+</html>
