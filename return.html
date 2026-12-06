@@ -1,0 +1,513 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pengembalian Barang - PinjamIn</title>
+
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .return-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            background: white;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .back-link {
+            color: #2563EB;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .return-logo {
+            color: #2563EB;
+            font-family: 'Poppins', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .return-content {
+            padding: 22px 20px 40px;
+        }
+
+        .page-label {
+            color: #2563EB;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .page-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 23px;
+            color: #1E293B;
+            margin-bottom: 7px;
+        }
+
+        .page-description {
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .return-card {
+            background: white;
+            padding: 19px;
+            border-radius: 18px;
+            margin-top: 18px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .card-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            color: #1E293B;
+            margin-bottom: 16px;
+        }
+
+        .booking-item {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 13px;
+            background: #F8FAFC;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .booking-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #DBEAFE;
+            border-radius: 12px;
+            font-size: 23px;
+            flex-shrink: 0;
+        }
+
+        .booking-item h3 {
+            color: #1E293B;
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .booking-item p {
+            color: #64748B;
+            font-size: 12px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid #F1F5F9;
+            font-size: 13px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #64748B;
+        }
+
+        .info-value {
+            color: #334155;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .approved-label {
+            display: inline-block;
+            padding: 5px 9px;
+            background: #DCFCE7;
+            color: #15803D;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .form-group {
+            margin-bottom: 19px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border: 1px solid #E2E8F0;
+            border-radius: 11px;
+            background: white;
+            color: #1E293B;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .form-hint {
+            color: #94A3B8;
+            font-size: 11px;
+            margin-top: 7px;
+            line-height: 1.5;
+        }
+
+        .condition-options {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .condition-option {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 10px;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            font-size: 12px;
+            color: #475569;
+            cursor: pointer;
+        }
+
+        .condition-option input {
+            accent-color: #2563EB;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #2563EB;
+            color: white;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .submit-button:hover {
+            background: #1D4ED8;
+        }
+
+        .notice {
+            display: flex;
+            gap: 10px;
+            padding: 13px;
+            background: #EFF6FF;
+            border-radius: 11px;
+            color: #1D4ED8;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 16px;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 25px 15px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Poppins', sans-serif;
+            color: #1E293B;
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .back-button {
+            display: block;
+            margin-top: 17px;
+            padding: 13px;
+            background: #2563EB;
+            color: white;
+            text-decoration: none;
+            border-radius: 11px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="return-header">
+        <a href="history.html" class="back-link">← Kembali</a>
+        <div class="return-logo">PinjamIn</div>
+    </header>
+
+    <main class="return-content">
+
+        <p class="page-label">PROSES PENGEMBALIAN</p>
+
+        <h1 class="page-title">Pengembalian Barang</h1>
+
+        <p class="page-description">
+            Lengkapi informasi untuk mengajukan pengembalian peralatan yang telah kamu pinjam.
+        </p>
+
+        <div id="bookingInfo" class="return-card">
+            <p class="page-description">Memuat informasi peminjaman...</p>
+        </div>
+
+        <form id="returnForm" class="return-card">
+
+            <h3 class="card-title">Informasi Pengembalian</h3>
+
+            <div class="form-group">
+                <label for="date">Tanggal Pengembalian</label>
+                <input type="date" id="date" required>
+                <p class="form-hint">
+                    Masukkan tanggal saat barang dikembalikan.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label>Kondisi Barang</label>
+
+                <div class="condition-options">
+                    <label class="condition-option">
+                        <input type="radio" name="condition" value="Baik" required>
+                        <span>Baik</span>
+                    </label>
+
+                    <label class="condition-option">
+                        <input type="radio" name="condition" value="Rusak Ringan">
+                        <span>Rusak Ringan</span>
+                    </label>
+
+                    <label class="condition-option">
+                        <input type="radio" name="condition" value="Rusak Berat">
+                        <span>Rusak Berat</span>
+                    </label>
+
+                    <label class="condition-option">
+                        <input type="radio" name="condition" value="Tidak Lengkap">
+                        <span>Tidak Lengkap</span>
+                    </label>
+                </div>
+
+                <p class="form-hint">
+                    Pilih kondisi barang sesuai keadaan saat dikembalikan.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Catatan Pengembalian</label>
+
+                <textarea
+                    id="notes"
+                    rows="4"
+                    placeholder="Tambahkan catatan jika diperlukan..."
+                ></textarea>
+
+                <p class="form-hint">
+                    Catatan bersifat opsional.
+                </p>
+            </div>
+
+            <button type="submit" class="submit-button">
+                Kirim Pengajuan Pengembalian →
+            </button>
+
+            <div class="notice">
+                <span>ⓘ</span>
+                <span>
+                    Pengembalian akan diperiksa oleh admin sebelum status
+                    peminjaman dinyatakan selesai.
+                </span>
+            </div>
+
+        </form>
+
+    </main>
+</div>
+
+<script src="../static/js/app.js"></script>
+
+<script>
+const user = getCurrentUser();
+
+if (!user || user.role !== "mahasiswa") {
+    window.location.href = "login.html";
+}
+
+const params = new URLSearchParams(window.location.search);
+const bookingId = params.get("id");
+
+const booking = getMyBookings().find(
+    item => String(item.id) === String(bookingId)
+);
+
+const bookingInfo = document.getElementById("bookingInfo");
+const returnForm = document.getElementById("returnForm");
+const dateInput = document.getElementById("date");
+
+const today = new Date();
+
+const localToday = new Date(
+    today.getTime() - today.getTimezoneOffset() * 60000
+).toISOString().slice(0, 10);
+
+dateInput.max = localToday;
+dateInput.value = localToday;
+
+if (!booking || booking.status !== "Disetujui") {
+
+    bookingInfo.innerHTML = `
+        <div class="empty-state">
+            <div style="font-size:42px;margin-bottom:12px;">📦</div>
+
+            <h3>Pengajuan Tidak Tersedia</h3>
+
+            <p>
+                Hanya peminjaman yang sudah disetujui yang dapat
+                diajukan untuk dikembalikan.
+            </p>
+
+            <a href="history.html" class="back-button">
+                Kembali ke Riwayat
+            </a>
+        </div>
+    `;
+
+    returnForm.style.display = "none";
+
+} else {
+
+    const equipment = getEquipment(booking.equipmentId);
+    const equipmentName = equipment
+        ? equipment.name
+        : booking.equipment || "Peralatan";
+
+    bookingInfo.innerHTML = `
+        <h3 class="card-title">Informasi Peminjaman</h3>
+
+        <div class="booking-item">
+            <div class="booking-icon">📦</div>
+
+            <div>
+                <h3>${equipmentName}</h3>
+                <p>ID Peminjaman: ${booking.id}</p>
+            </div>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Tanggal Pinjam</span>
+            <span class="info-value">${booking.date || "-"}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Durasi</span>
+            <span class="info-value">${booking.duration || "-"}</span>
+        </div>
+
+        <div class="info-row">
+            <span class="info-label">Status</span>
+            <span class="info-value">
+                <span class="approved-label">Disetujui</span>
+            </span>
+        </div>
+    `;
+}
+
+returnForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!booking || booking.status !== "Disetujui") return;
+
+    const date = dateInput.value;
+
+    const conditionInput = document.querySelector(
+        'input[name="condition"]:checked'
+    );
+
+    const condition = conditionInput
+        ? conditionInput.value
+        : "";
+
+    const notes = document.getElementById("notes").value.trim();
+
+    if (!date || date > localToday || !condition) {
+        alert("Periksa kembali tanggal dan kondisi barang.");
+        return;
+    }
+
+    const bookings = getAllBookings();
+
+    const selectedBooking = bookings.find(
+        item => String(item.id) === String(bookingId)
+    );
+
+    if (!selectedBooking || selectedBooking.status !== "Disetujui") {
+        alert("Status peminjaman sudah berubah. Silakan periksa riwayat.");
+        window.location.href = "history.html";
+        return;
+    }
+
+    selectedBooking.returnRequest = {
+        date,
+        condition,
+        notes,
+        submittedAt: new Date().toISOString()
+    };
+
+    selectedBooking.status = "Menunggu Pengembalian";
+
+    saveData(BOOKING_KEY, bookings);
+
+    alert("Pengajuan pengembalian berhasil dikirim.");
+
+    window.location.href = "history.html";
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,478 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riwayat Peminjaman - PinjamIn</title>
+
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .history-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px 20px;
+            background: white;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .history-logo {
+            color: #2563EB;
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+            font-weight: 700;
+        }
+
+        .notification-link {
+            width: 38px;
+            height: 38px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #EFF6FF;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 18px;
+        }
+
+        .history-content {
+            padding: 22px 20px 105px;
+        }
+
+        .page-label {
+            color: #2563EB;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            margin-bottom: 7px;
+        }
+
+        .page-title {
+            font-family: 'Poppins', sans-serif;
+            color: #1E293B;
+            font-size: 23px;
+            margin-bottom: 7px;
+        }
+
+        .page-description {
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .filter-card {
+            background: white;
+            padding: 16px;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .filter-card label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 9px;
+        }
+
+        .filter-card select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            background: white;
+            color: #334155;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .result-count {
+            color: #64748B;
+            font-size: 12px;
+            margin-bottom: 12px;
+        }
+
+        .history-card {
+            background: white;
+            border-radius: 17px;
+            padding: 17px;
+            margin-bottom: 14px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .history-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+        }
+
+        .equipment-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            color: #1E293B;
+            margin-bottom: 5px;
+        }
+
+        .booking-id {
+            color: #94A3B8;
+            font-size: 11px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 6px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+            text-align: center;
+            max-width: 125px;
+        }
+
+        .history-divider {
+            border: none;
+            border-top: 1px solid #F1F5F9;
+            margin: 15px 0;
+        }
+
+        .history-info {
+            display: grid;
+            gap: 11px;
+        }
+
+        .info-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            font-size: 12px;
+        }
+
+        .info-label {
+            color: #64748B;
+            flex-shrink: 0;
+        }
+
+        .info-value {
+            color: #334155;
+            font-weight: 600;
+            text-align: right;
+            overflow-wrap: anywhere;
+        }
+
+        .history-note {
+            margin-top: 14px;
+            padding: 11px;
+            border-radius: 10px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .history-note.blue {
+            color: #1D4ED8;
+            background: #EFF6FF;
+        }
+
+        .history-note.green {
+            color: #15803D;
+            background: #DCFCE7;
+        }
+
+        .history-note.red {
+            color: #B91C1C;
+            background: #FEE2E2;
+        }
+
+        .return-button {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            background: #2563EB;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .empty-state {
+            background: white;
+            border-radius: 17px;
+            padding: 30px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 42px;
+            margin-bottom: 12px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            color: #1E293B;
+            margin-bottom: 8px;
+        }
+
+        .empty-state p {
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .browse-button {
+            display: inline-block;
+            margin-top: 16px;
+            padding: 11px 18px;
+            background: #2563EB;
+            color: white;
+            border-radius: 10px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="history-header">
+        <div class="history-logo">PinjamIn</div>
+
+        <a href="notifications.html" class="notification-link">
+            🔔
+        </a>
+    </header>
+
+    <main class="history-content">
+
+        <p class="page-label">AKTIVITAS SAYA</p>
+
+        <h1 class="page-title">Riwayat Peminjaman</h1>
+
+        <p class="page-description">
+            Pantau seluruh aktivitas dan perkembangan pengajuan peminjamanmu.
+        </p>
+
+        <div class="filter-card">
+            <label for="statusFilter">Filter Status</label>
+
+            <select id="statusFilter">
+                <option value="Semua">Semua Status</option>
+                <option value="Menunggu">Menunggu</option>
+                <option value="Disetujui">Disetujui</option>
+                <option value="Ditolak">Ditolak</option>
+                <option value="Menunggu Pengembalian">Menunggu Pengembalian</option>
+                <option value="Dikembalikan">Dikembalikan</option>
+            </select>
+        </div>
+
+        <p class="result-count" id="resultCount"></p>
+
+        <div id="historyList"></div>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="../dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>Home
+        </a>
+
+        <a href="equipment.html" class="nav-item">
+            <span class="nav-icon">💻</span>Peralatan
+        </a>
+
+        <a href="history.html" class="nav-item active">
+            <span class="nav-icon">📋</span>Riwayat
+        </a>
+
+        <a href="profile.html" class="nav-item">
+            <span class="nav-icon">👤</span>Profil
+        </a>
+    </nav>
+
+</div>
+
+<script src="../static/js/app.js"></script>
+
+<script>
+const user = getCurrentUser();
+
+if (!user || user.role !== "mahasiswa") {
+    window.location.href = "login.html";
+}
+
+const historyList = document.getElementById("historyList");
+const statusFilter = document.getElementById("statusFilter");
+const resultCount = document.getElementById("resultCount");
+
+function getStatusColor(status) {
+    const colors = {
+        "Menunggu": ["#FEF3C7", "#92400E"],
+        "Disetujui": ["#DCFCE7", "#166534"],
+        "Ditolak": ["#FEE2E2", "#991B1B"],
+        "Menunggu Pengembalian": ["#DBEAFE", "#1E40AF"],
+        "Dikembalikan": ["#DCFCE7", "#166534"]
+    };
+
+    return colors[status] || ["#F1F5F9", "#475569"];
+}
+
+function renderHistory() {
+    const selectedStatus = statusFilter.value;
+
+    let bookings = getMyBookings().slice().reverse();
+
+    if (selectedStatus !== "Semua") {
+        bookings = bookings.filter(
+            item => item.status === selectedStatus
+        );
+    }
+
+    resultCount.textContent =
+        `${bookings.length} data peminjaman ditemukan`;
+
+    if (bookings.length === 0) {
+        historyList.innerHTML = `
+            <div class="empty-state">
+                <div class="empty-icon">📋</div>
+
+                <h3>Belum Ada Riwayat</h3>
+
+                <p>
+                    Data peminjaman dengan status ini belum tersedia.
+                    Pengajuan yang kamu buat akan muncul di sini.
+                </p>
+
+                <a href="equipment.html" class="browse-button">
+                    Lihat Peralatan
+                </a>
+            </div>
+        `;
+
+        return;
+    }
+
+    historyList.innerHTML = bookings.map(booking => {
+        const equipment = getEquipment(booking.equipmentId);
+
+        const equipmentName = equipment
+            ? equipment.name
+            : booking.equipment || "Peralatan";
+
+        const colors = getStatusColor(booking.status);
+
+        let statusNote = "";
+
+        if (booking.status === "Menunggu") {
+            statusNote = `
+                <div class="history-note blue">
+                    Pengajuan sedang menunggu pemeriksaan admin.
+                </div>
+            `;
+        } else if (booking.status === "Disetujui") {
+            statusNote = `
+                <div class="history-note green">
+                    Pengajuan disetujui. Silakan ikuti informasi pengambilan barang dari admin.
+                </div>
+            `;
+        } else if (booking.status === "Ditolak") {
+            statusNote = `
+                <div class="history-note red">
+                    Pengajuan belum dapat disetujui. Silakan periksa informasi dari admin.
+                </div>
+            `;
+        } else if (booking.status === "Menunggu Pengembalian") {
+            statusNote = `
+                <div class="history-note blue">
+                    Pengembalian sedang menunggu pemeriksaan admin.
+                </div>
+            `;
+        } else if (booking.status === "Dikembalikan") {
+            statusNote = `
+                <div class="history-note green">
+                    Barang telah selesai dikembalikan.
+                </div>
+            `;
+        }
+
+        return `
+            <div class="history-card">
+
+                <div class="history-top">
+                    <div>
+                        <h3 class="equipment-name">
+                            ${equipmentName}
+                        </h3>
+
+                        <p class="booking-id">
+                            ID: ${booking.id}
+                        </p>
+                    </div>
+
+                    <span class="status-badge"
+                        style="background:${colors[0]};color:${colors[1]};">
+                        ${booking.status}
+                    </span>
+                </div>
+
+                <hr class="history-divider">
+
+                <div class="history-info">
+
+                    <div class="info-item">
+                        <span class="info-label">Tanggal Peminjaman</span>
+                        <span class="info-value">${booking.date || "-"}</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Durasi</span>
+                        <span class="info-value">${booking.duration || "-"}</span>
+                    </div>
+
+                    <div class="info-item">
+                        <span class="info-label">Keperluan</span>
+                        <span class="info-value">${booking.purpose || "-"}</span>
+                    </div>
+
+                </div>
+
+                ${statusNote}
+
+                ${
+                    booking.status === "Disetujui"
+                    ? `
+                        <a href="return.html?id=${encodeURIComponent(booking.id)}"
+                           class="return-button">
+                            Ajukan Pengembalian →
+                        </a>
+                    `
+                    : ""
+                }
+
+            </div>
+        `;
+    }).join("");
+}
+
+statusFilter.addEventListener("change", renderHistory);
+
+renderHistory();
+</script>
+
+</body>
+</html>

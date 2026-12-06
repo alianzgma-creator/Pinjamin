@@ -1,0 +1,415 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Peralatan - PinjamIn Admin</title>
+
+    <link rel="stylesheet" href="../../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .page-intro {
+            margin-top: 18px;
+        }
+
+        .add-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 14px;
+            margin-top: 20px;
+            background: #2563EB;
+            color: white;
+            border-radius: 12px;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .search-box {
+            margin: 20px 0;
+        }
+
+        .search-box label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 13px 15px;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            background: white;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .search-box input:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px #DBEAFE;
+        }
+
+        .inventory-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 16px;
+            margin-bottom: 15px;
+            background: #EFF6FF;
+            border-radius: 13px;
+        }
+
+        .inventory-summary p {
+            font-size: 11px;
+            color: #64748B;
+        }
+
+        .inventory-summary strong {
+            color: #1D4ED8;
+            font-family: 'Poppins', sans-serif;
+            font-size: 20px;
+        }
+
+        .inventory-card {
+            padding: 15px;
+            margin-bottom: 13px;
+            background: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 16px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .equipment-image {
+            width: 88px;
+            height: 88px;
+            flex-shrink: 0;
+            overflow: hidden;
+            display: grid;
+            place-items: center;
+            background: #EFF6FF;
+            border-radius: 13px;
+        }
+
+        .equipment-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .equipment-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .equipment-info h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 13px;
+            color: #1E293B;
+            margin-bottom: 5px;
+        }
+
+        .equipment-category {
+            font-size: 10px;
+            color: #64748B;
+            margin-bottom: 8px;
+        }
+
+        .stock-badge {
+            display: inline-block;
+            padding: 5px 8px;
+            border-radius: 7px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .equipment-actions {
+            display: flex;
+            gap: 9px;
+            margin-top: 15px;
+        }
+
+        .equipment-actions a,
+        .equipment-actions button {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 11px;
+            border-radius: 10px;
+            font-family: 'Inter', sans-serif;
+            font-size: 11px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .edit-button {
+            border: 1px solid #BFDBFE;
+            background: #EFF6FF;
+            color: #1D4ED8;
+        }
+
+        .delete-button {
+            border: none;
+            background: #FEF2F2;
+            color: #DC2626;
+        }
+
+        .empty-state {
+            padding: 35px 20px;
+            text-align: center;
+            background: white;
+            border: 1px dashed #CBD5E1;
+            border-radius: 16px;
+        }
+
+        .empty-state div {
+            font-size: 38px;
+            margin-bottom: 10px;
+        }
+
+        .empty-state h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            color: #334155;
+            margin-bottom: 6px;
+        }
+
+        .empty-state p {
+            font-size: 11px;
+            color: #64748B;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <div>
+            <div class="logo">PinjamIn Admin</div>
+            <p class="subtitle">Panel Administrator</p>
+        </div>
+
+        <a href="profile.html"
+           style="text-decoration:none;font-size:23px;">
+            👤
+        </a>
+    </header>
+
+    <main class="content">
+
+        <div class="page-intro">
+            <p class="subtitle">Manajemen inventaris</p>
+            <h2 class="title">Data Peralatan</h2>
+            <p class="subtitle" style="margin-top:6px;">
+                Kelola seluruh peralatan yang tersedia untuk dipinjam.
+            </p>
+        </div>
+
+        <a href="add-equipment.html" class="add-button">
+            <span style="font-size:18px;">+</span>
+            Tambah Peralatan
+        </a>
+
+        <div class="search-box">
+            <label for="search">Cari Peralatan</label>
+            <input
+                type="text"
+                id="search"
+                placeholder="Cari nama atau kategori peralatan..."
+            >
+        </div>
+
+        <div class="inventory-summary">
+            <div>
+                <p>Total jenis peralatan</p>
+                <strong id="totalEquipment">0</strong>
+            </div>
+
+            <span style="font-size:27px;">💻</span>
+        </div>
+
+        <div id="equipmentList"></div>
+
+    </main>
+
+    <nav class="bottom-nav">
+
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>
+            Dashboard
+        </a>
+
+        <a href="equipment.html" class="nav-item active">
+            <span class="nav-icon">💻</span>
+            Peralatan
+        </a>
+
+        <a href="requests.html" class="nav-item">
+            <span class="nav-icon">📋</span>
+            Permintaan
+        </a>
+
+        <a href="profile.html" class="nav-item">
+            <span class="nav-icon">👤</span>
+            Profil
+        </a>
+
+    </nav>
+
+</div>
+
+<script src="../../static/js/app.js"></script>
+
+<script>
+const user = getCurrentUser();
+
+if (!user || user.role !== "admin") {
+    window.location.href = "../login.html";
+}
+
+const equipmentContainer = document.getElementById("equipmentList");
+const search = document.getElementById("search");
+const totalEquipment = document.getElementById("totalEquipment");
+
+const equipmentImages = {
+    "Laptop": "photo-1496181133206-80ce9b88a853",
+    "Tablet": "photo-1544244015-0df4b3ffc6b0",
+    "Proyektor": "photo-1478720568477-152d9b164e26",
+    "Kamera": "photo-1516035069371-29a1b244cc32",
+    "Tripod": "photo-1617005082133-548c4dd27f35",
+    "Mouse": "photo-1527864550417-7fd91fc51a46",
+    "Keyboard": "photo-1587829741301-dc798b83add3",
+    "Speaker": "photo-1608043152269-423dbba4e7e1"
+};
+
+function getEquipmentImage(name) {
+    const photoId = equipmentImages[name];
+
+    if (!photoId) return "";
+
+    return `https://images.unsplash.com/${photoId}?auto=format&fit=crop&w=300&q=80`;
+}
+
+function renderEquipment() {
+    const keyword = search.value.trim().toLowerCase();
+
+    const allEquipment = getEquipmentList();
+
+    const filtered = allEquipment.filter(item =>
+        (item.name || "").toLowerCase().includes(keyword) ||
+        (item.category || "").toLowerCase().includes(keyword)
+    );
+
+    totalEquipment.textContent = allEquipment.length;
+
+    if (filtered.length === 0) {
+        equipmentContainer.innerHTML = `
+            <div class="empty-state">
+                <div>🔍</div>
+                <h3>Peralatan Tidak Ditemukan</h3>
+                <p>Coba gunakan kata kunci pencarian lainnya.</p>
+            </div>
+        `;
+        return;
+    }
+
+    equipmentContainer.innerHTML = filtered.map(item => {
+        const image = getEquipmentImage(item.name);
+
+        const stock = Number(item.stock) || 0;
+
+        const stockColor = stock > 0
+            ? ["#DCFCE7", "#166534"]
+            : ["#FEE2E2", "#991B1B"];
+
+        return `
+            <div class="inventory-card">
+
+                <div style="display:flex;align-items:center;gap:14px;">
+
+                    <div class="equipment-image">
+                        ${
+                            image
+                            ? `<img src="${image}" alt="${item.name}"
+                                onerror="this.style.display='none';this.parentElement.textContent='${item.icon || "💻"}';">`
+                            : `<span style="font-size:35px;">${item.icon || "💻"}</span>`
+                        }
+                    </div>
+
+                    <div class="equipment-info">
+                        <h3>${item.name}</h3>
+
+                        <p class="equipment-category">
+                            ${item.category || "Tanpa kategori"}
+                        </p>
+
+                        <span class="stock-badge"
+                              style="background:${stockColor[0]};color:${stockColor[1]};">
+                            Stok: ${stock}
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="equipment-actions">
+
+                    <a class="edit-button"
+                       href="edit-equipment.html?id=${encodeURIComponent(item.id)}">
+                        ✏️ Edit
+                    </a>
+
+                    <button class="delete-button"
+                            onclick="removeEquipment('${String(item.id).replace(/'/g, "\\'")}')">
+                        🗑️ Hapus
+                    </button>
+
+                </div>
+
+            </div>
+        `;
+    }).join("");
+}
+
+function removeEquipment(id) {
+    const item = getEquipment(id);
+
+    if (!item) {
+        alert("Peralatan tidak ditemukan.");
+        return;
+    }
+
+    const isDefault = defaultEquipmentData.some(
+        equipment => String(equipment.id) === String(id)
+    );
+
+    if (isDefault) {
+        alert("Peralatan bawaan tidak dapat dihapus dari prototype ini.");
+        return;
+    }
+
+    if (confirm("Yakin ingin menghapus " + item.name + "?")) {
+        deleteEquipment(id);
+        renderEquipment();
+        alert("Peralatan berhasil dihapus.");
+    }
+}
+
+search.addEventListener("input", renderEquipment);
+
+renderEquipment();
+</script>
+
+</body>
+</html>

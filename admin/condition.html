@@ -1,0 +1,386 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pemeriksaan Kondisi - PinjamIn Admin</title>
+
+    <link rel="stylesheet" href="../../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .page-heading {
+            margin: 22px 0;
+        }
+
+        .page-heading h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 23px;
+            margin: 6px 0;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #e8edf5;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, .04);
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            margin: 0 0 15px;
+        }
+
+        .equipment-info {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 14px;
+            background: #eff6ff;
+            border-radius: 13px;
+            margin-bottom: 16px;
+        }
+
+        .equipment-icon {
+            width: 50px;
+            height: 50px;
+            background: white;
+            border-radius: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 25px;
+            flex-shrink: 0;
+        }
+
+        .equipment-info h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 15px;
+            margin: 0 0 4px;
+        }
+
+        .equipment-info p {
+            color: #64748b;
+            font-size: 12px;
+            margin: 0;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eef2f7;
+            font-size: 12px;
+        }
+
+        .info-row:last-child {
+            border-bottom: none;
+        }
+
+        .info-row span {
+            color: #64748b;
+        }
+
+        .info-row strong {
+            color: #334155;
+            text-align: right;
+            max-width: 60%;
+            overflow-wrap: anywhere;
+        }
+
+        .student-condition {
+            background: #fff7ed;
+            color: #9a3412;
+            border-radius: 12px;
+            padding: 13px;
+            margin-top: 15px;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #dbe3ee;
+            border-radius: 11px;
+            padding: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            background: #fff;
+            color: #334155;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, .1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 105px;
+        }
+
+        .form-hint {
+            color: #94a3b8;
+            font-size: 11px;
+            margin-top: 7px;
+        }
+
+        .inspection-notice {
+            background: #f0f9ff;
+            color: #075985;
+            padding: 13px;
+            border-radius: 11px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .btn-save {
+            width: 100%;
+            padding: 14px;
+            background: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 11px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-save:active {
+            transform: scale(.98);
+        }
+
+        .empty-state {
+            background: white;
+            border: 1px dashed #cbd5e1;
+            border-radius: 16px;
+            padding: 28px 18px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .empty-state .empty-icon {
+            font-size: 36px;
+            margin-bottom: 10px;
+        }
+
+        .back-link {
+            color: #2563eb;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="header">
+        <a href="returns.html" class="back-link">← Kembali</a>
+        <div class="logo">PinjamIn Admin</div>
+    </header>
+
+    <main class="content">
+
+        <div class="page-heading">
+            <p class="subtitle">MANAJEMEN PENGEMBALIAN</p>
+            <h2>Pemeriksaan Kondisi</h2>
+            <p class="subtitle">
+                Catat hasil pemeriksaan barang yang dikembalikan mahasiswa.
+            </p>
+        </div>
+
+        <div id="bookingInfo" class="section-card"></div>
+
+        <form id="inspectionForm" class="section-card">
+
+            <h3 class="section-title">Hasil Pemeriksaan</h3>
+
+            <div class="inspection-notice">
+                <strong>Perhatian</strong><br>
+                Periksa kondisi barang terlebih dahulu sebelum menyimpan hasil pemeriksaan.
+            </div>
+
+            <div class="form-group">
+                <label for="date">Tanggal Pemeriksaan</label>
+                <input type="date" id="date" required>
+            </div>
+
+            <div class="form-group">
+                <label for="condition">Kondisi Barang</label>
+                <select id="condition" required>
+                    <option value="">Pilih kondisi barang</option>
+                    <option value="Baik">Baik</option>
+                    <option value="Rusak Ringan">Rusak Ringan</option>
+                    <option value="Rusak Berat">Rusak Berat</option>
+                    <option value="Tidak Lengkap">Tidak Lengkap</option>
+                </select>
+                    <p class="form-hint">
+                        Pilih kondisi berdasarkan hasil pemeriksaan admin.
+                    </p>
+            </div>
+
+            <div class="form-group">
+                <label for="notes">Catatan Pemeriksaan</label>
+                <textarea
+                    id="notes"
+                    rows="4"
+                    placeholder="Tuliskan hasil pemeriksaan barang..."
+                ></textarea>
+                <p class="form-hint">
+                    Contoh: Barang lengkap dan berfungsi dengan baik.
+                </p>
+            </div>
+
+            <button type="submit" class="btn-save">
+                Simpan Hasil Pemeriksaan
+            </button>
+
+        </form>
+
+    </main>
+</div>
+
+<script src="../../static/js/app.js"></script>
+
+<script>
+const user = getCurrentUser();
+
+if (!user || user.role !== "admin") {
+    window.location.href = "../login.html";
+}
+
+const params = new URLSearchParams(window.location.search);
+const bookingId = params.get("id");
+
+const booking = getAllBookings().find(
+    item => String(item.id) === String(bookingId)
+);
+
+const bookingInfo = document.getElementById("bookingInfo");
+const form = document.getElementById("inspectionForm");
+
+if (!booking || booking.status !== "Menunggu Pengembalian") {
+    bookingInfo.innerHTML = `
+        <div class="empty-state">
+            <div class="empty-icon">📦</div>
+            <strong>Data Pengembalian Tidak Tersedia</strong>
+            <p>
+                Data tidak ditemukan atau sudah selesai diperiksa.
+                Silakan kembali ke halaman pengembalian.
+            </p>
+        </div>
+    `;
+
+    form.style.display = "none";
+
+} else {
+    const equipment = getEquipment(booking.equipmentId);
+    const itemName = equipment ? equipment.name : booking.equipment;
+    const request = booking.returnRequest || {};
+
+    bookingInfo.innerHTML = `
+        <h3 class="section-title">Informasi Peminjaman</h3>
+
+        <div class="equipment-info">
+            <div class="equipment-icon">
+                ${equipment ? equipment.icon || "📦" : "📦"}
+            </div>
+
+            <div>
+                <h3>${itemName || "Peralatan"}</h3>
+                <p>ID Peminjaman: ${booking.id}</p>
+            </div>
+        </div>
+
+        <div class="info-row">
+            <span>Nama Peminjam</span>
+            <strong>${booking.user || "-"}</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Email</span>
+            <strong>${booking.email || "-"}</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Tanggal Pinjam</span>
+            <strong>${booking.date || "-"}</strong>
+        </div>
+
+        <div class="info-row">
+            <span>Tanggal Pengembalian</span>
+            <strong>${request.date || "-"}</strong>
+        </div>
+
+        <div class="student-condition">
+            <strong>Kondisi menurut mahasiswa:</strong><br>
+            ${request.condition || "-"}
+            <br><br>
+            <strong>Catatan mahasiswa:</strong><br>
+            ${request.notes || "Tidak ada catatan."}
+        </div>
+    `;
+
+    const today = new Date();
+    const localDate = new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 10);
+
+    document.getElementById("date").value = localDate;
+    document.getElementById("date").max = localDate;
+}
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!booking || booking.status !== "Menunggu Pengembalian") {
+        return;
+    }
+
+    const date = document.getElementById("date").value;
+    const condition = document.getElementById("condition").value;
+    const notes = document.getElementById("notes").value.trim();
+
+    if (!date || !condition) {
+        alert("Lengkapi tanggal dan kondisi barang.");
+        return;
+    }
+
+    saveInspection(bookingId, condition, notes, date);
+
+    alert("Hasil pemeriksaan berhasil disimpan.");
+    window.location.href = "returns.html";
+});
+</script>
+
+</body>
+</html>

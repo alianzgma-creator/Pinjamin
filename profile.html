@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Saya - PinjamIn</title>
+
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .profile-card {
+            text-align: center;
+            padding: 28px 20px;
+            margin-top: 20px;
+            background: linear-gradient(145deg, #EFF6FF, #FFFFFF);
+            border: 1px solid #DBEAFE;
+            border-radius: 20px;
+        }
+
+        .profile-avatar {
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 14px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: #DBEAFE;
+            color: #2563EB;
+            font-family: 'Poppins', sans-serif;
+            font-size: 30px;
+            font-weight: 700;
+        }
+
+        .profile-name {
+            font-family: 'Poppins', sans-serif;
+            font-size: 18px;
+            font-weight: 600;
+            color: #1E293B;
+        }
+
+        .profile-email {
+            margin-top: 5px;
+            font-size: 12px;
+            color: #64748B;
+            word-break: break-word;
+        }
+
+        .account-badge {
+            display: inline-block;
+            margin-top: 13px;
+            padding: 6px 13px;
+            background: #DBEAFE;
+            color: #1D4ED8;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .section-card {
+            margin-top: 16px;
+            padding: 19px;
+            background: #FFFFFF;
+            border: 1px solid #E5E7EB;
+            border-radius: 16px;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 17px;
+            color: #1F2937;
+        }
+
+        .info-item {
+            padding: 12px 0;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .info-item:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .info-label {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 11px;
+            color: #94A3B8;
+        }
+
+        .info-value {
+            font-size: 13px;
+            color: #1E293B;
+            font-weight: 600;
+            word-break: break-word;
+        }
+
+        .menu-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 14px 0;
+            text-decoration: none;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 500;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .menu-link:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .menu-link span:last-child {
+            color: #94A3B8;
+            font-size: 18px;
+        }
+
+        .logout-btn {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            border: none;
+            border-radius: 12px;
+            background: #FEF2F2;
+            color: #DC2626;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .logout-btn:hover {
+            background: #FEE2E2;
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="header">
+        <a href="../dashboard.html" style="text-decoration:none;color:#2563EB;font-weight:600;">
+            ← Kembali
+        </a>
+        <div class="logo">PinjamIn</div>
+    </header>
+
+    <main class="content">
+
+        <p class="subtitle">Pengaturan akun</p>
+        <h2 class="title">Profil Saya</h2>
+
+        <div class="profile-card">
+            <div class="profile-avatar" id="profileAvatar">M</div>
+
+            <h2 class="profile-name" id="profileName">Mahasiswa</h2>
+
+            <p class="profile-email" id="profileEmail">
+                email@example.com
+            </p>
+
+            <span class="account-badge">✓ Mahasiswa</span>
+        </div>
+
+        <div class="section-card">
+            <h3 class="section-title">Informasi Akun</h3>
+
+            <div class="info-item">
+                <span class="info-label">Nama Lengkap</span>
+                <strong class="info-value" id="infoName">-</strong>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Alamat Email</span>
+                <strong class="info-value" id="infoEmail">-</strong>
+            </div>
+
+            <div class="info-item">
+                <span class="info-label">Jenis Akun</span>
+                <strong class="info-value">Mahasiswa</strong>
+            </div>
+        </div>
+
+        <div class="section-card">
+            <h3 class="section-title">Menu Akun</h3>
+
+            <a href="history.html" class="menu-link">
+                <span>📋 Riwayat Peminjaman</span>
+                <span>›</span>
+            </a>
+
+            <a href="notifications.html" class="menu-link">
+                <span>🔔 Notifikasi</span>
+                <span>›</span>
+            </a>
+        </div>
+
+        <button class="logout-btn" id="logoutButton">
+            ↪ Keluar dari Akun
+        </button>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="../dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>Home
+        </a>
+
+        <a href="equipment.html" class="nav-item">
+            <span class="nav-icon">💻</span>Peralatan
+        </a>
+
+        <a href="history.html" class="nav-item">
+            <span class="nav-icon">📋</span>Riwayat
+        </a>
+
+        <a href="profile.html" class="nav-item active">
+            <span class="nav-icon">👤</span>Profil
+        </a>
+    </nav>
+
+</div>
+
+<script src="../static/js/app.js"></script>
+
+<script>
+const user = getCurrentUser();
+
+if (!user || user.role !== "mahasiswa") {
+    window.location.href = "login.html";
+} else {
+    document.getElementById("profileName").textContent = user.name || "Mahasiswa";
+    document.getElementById("profileEmail").textContent = user.email || "-";
+
+    document.getElementById("infoName").textContent = user.name || "-";
+    document.getElementById("infoEmail").textContent = user.email || "-";
+
+    const initials = (user.name || "M")
+        .trim()
+        .split(/\s+/)
+        .map(word => word.charAt(0))
+        .join("")
+        .substring(0, 2)
+        .toUpperCase();
+
+    document.getElementById("profileAvatar").textContent = initials;
+}
+
+document.getElementById("logoutButton").addEventListener("click", function() {
+    if (confirm("Yakin ingin keluar dari akun?")) {
+        logoutUser();
+        window.location.href = "login.html";
+    }
+});
+</script>
+
+</body>
+</html>

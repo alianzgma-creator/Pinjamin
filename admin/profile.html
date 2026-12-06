@@ -1,0 +1,279 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profil Admin - PinjamIn</title>
+
+    <link rel="stylesheet" href="../../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .page-heading {
+            margin: 22px 0;
+        }
+
+        .page-heading h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 23px;
+            margin: 6px 0;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, #2563eb, #1d4ed8);
+            color: white;
+            border-radius: 18px;
+            padding: 28px 18px;
+            text-align: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(37, 99, 235, .15);
+        }
+
+        .profile-avatar {
+            width: 82px;
+            height: 82px;
+            border-radius: 50%;
+            background: rgba(255,255,255,.2);
+            border: 3px solid rgba(255,255,255,.5);
+            margin: 0 auto 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 39px;
+        }
+
+        .profile-card h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 19px;
+            margin: 0 0 6px;
+        }
+
+        .profile-card p {
+            font-size: 12px;
+            opacity: .9;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .admin-badge {
+            display: inline-block;
+            margin-top: 13px;
+            padding: 7px 13px;
+            background: rgba(255,255,255,.18);
+            border: 1px solid rgba(255,255,255,.25);
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .section-card {
+            background: white;
+            border: 1px solid #e8edf5;
+            border-radius: 16px;
+            padding: 18px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, .04);
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            margin: 0 0 17px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .form-group label {
+            display: block;
+            color: #475569;
+            font-size: 12px;
+            font-weight: 600;
+            margin-bottom: 7px;
+        }
+
+        .form-group input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            background: #f8fafc;
+            color: #334155;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+        }
+
+        .form-group input:read-only {
+            cursor: default;
+        }
+
+        .account-note {
+            background: #eff6ff;
+            color: #1e40af;
+            border-radius: 11px;
+            padding: 13px;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-bottom: 18px;
+        }
+
+        .btn-dashboard,
+        .btn-logout {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 14px;
+            border-radius: 11px;
+            font-family: 'Inter', sans-serif;
+            font-size: 13px;
+            font-weight: 700;
+            text-align: center;
+            cursor: pointer;
+            margin-top: 12px;
+        }
+
+        .btn-dashboard {
+            background: white;
+            color: #2563eb;
+            border: 1px solid #2563eb;
+            text-decoration: none;
+        }
+
+        .btn-logout {
+            background: #dc2626;
+            color: white;
+            border: none;
+        }
+
+        .btn-logout:active,
+        .btn-dashboard:active {
+            transform: scale(.98);
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="header">
+        <div class="logo">PinjamIn Admin</div>
+        <span style="font-size:23px;">👤</span>
+    </header>
+
+    <main class="content">
+
+        <div class="page-heading">
+            <p class="subtitle">PENGATURAN AKUN</p>
+            <h2>Profil Admin</h2>
+            <p class="subtitle">
+                Informasi akun dan pengaturan administrator.
+            </p>
+        </div>
+
+        <div class="profile-card">
+            <div class="profile-avatar">👨‍💼</div>
+
+            <h3 id="adminName">Administrator</h3>
+            <p id="adminEmail">admin@pinjamin.com</p>
+
+            <span class="admin-badge">
+                ✓ Administrator
+            </span>
+        </div>
+
+        <div class="section-card">
+
+            <h3 class="section-title">Informasi Akun</h3>
+
+            <div class="form-group">
+                <label for="name">Nama Admin</label>
+                <input type="text" id="name" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="email">Alamat Email</label>
+                <input type="email" id="email" readonly>
+            </div>
+
+            <div class="form-group">
+                <label for="role">Hak Akses</label>
+                <input type="text" id="role" value="Administrator" readonly>
+            </div>
+
+        </div>
+
+        <div class="account-note">
+            <strong>Informasi:</strong><br>
+            Akun ini memiliki hak akses administrator untuk mengelola
+            peralatan, permintaan peminjaman, pengembalian, dan transaksi
+            pada aplikasi PinjamIn.
+        </div>
+
+        <a href="dashboard.html" class="btn-dashboard">
+            ← Kembali ke Dashboard
+        </a>
+
+        <button type="button" class="btn-logout" id="logoutButton">
+            Keluar dari Akun
+        </button>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>Dashboard
+        </a>
+
+        <a href="equipment.html" class="nav-item">
+            <span class="nav-icon">💻</span>Peralatan
+        </a>
+
+        <a href="requests.html" class="nav-item">
+            <span class="nav-icon">📋</span>Permintaan
+        </a>
+
+        <a href="profile.html" class="nav-item active">
+            <span class="nav-icon">👤</span>Profil
+        </a>
+    </nav>
+
+</div>
+
+<script src="../../static/js/app.js"></script>
+
+<script>
+const admin = getCurrentUser();
+
+if (!admin || admin.role !== "admin") {
+    window.location.href = "../login.html";
+} else {
+    document.getElementById("adminName").textContent =
+        admin.name || "Administrator";
+
+    document.getElementById("adminEmail").textContent =
+        admin.email || "-";
+
+    document.getElementById("name").value =
+        admin.name || "";
+
+    document.getElementById("email").value =
+        admin.email || "";
+}
+
+document.getElementById("logoutButton").addEventListener("click", function() {
+    if (confirm("Apakah kamu yakin ingin keluar dari akun admin?")) {
+        logoutUser();
+        window.location.href = "../../index.html";
+    }
+});
+</script>
+
+</body>
+</html>

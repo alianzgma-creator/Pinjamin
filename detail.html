@@ -1,0 +1,320 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detail Peralatan - PinjamIn</title>
+
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .detail-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 20px;
+            background: white;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .back-link {
+            color: #2563EB;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .detail-logo {
+            color: #2563EB;
+            font-family: 'Poppins', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .detail-content {
+            padding: 20px;
+            padding-bottom: 100px;
+        }
+
+        .detail-card {
+            background: white;
+            border-radius: 18px;
+            padding: 18px;
+            margin-bottom: 16px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, 0.04);
+        }
+
+        .equipment-image {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 14px;
+            background: #EFF6FF;
+        }
+
+        .equipment-status {
+            display: inline-block;
+            padding: 7px 12px;
+            border-radius: 20px;
+            background: #DCFCE7;
+            color: #15803D;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .equipment-status.empty {
+            background: #FEE2E2;
+            color: #DC2626;
+        }
+
+        .equipment-name {
+            margin: 13px 0 5px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 23px;
+            color: #1E293B;
+        }
+
+        .equipment-category {
+            color: #64748B;
+            font-size: 14px;
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 17px;
+            margin-bottom: 18px;
+            color: #1E293B;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #F1F5F9;
+            font-size: 14px;
+        }
+
+        .info-row:last-of-type {
+            border-bottom: none;
+        }
+
+        .info-label {
+            color: #64748B;
+        }
+
+        .info-value {
+            color: #1E293B;
+            font-weight: 600;
+            text-align: right;
+        }
+
+        .description-title {
+            margin: 18px 0 8px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .description-text {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        .borrow-button {
+            display: block;
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 12px;
+            background: #2563EB;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+            box-sizing: border-box;
+        }
+
+        .borrow-button:hover {
+            background: #1D4ED8;
+        }
+
+        .borrow-button.disabled {
+            background: #9CA3AF;
+            cursor: not-allowed;
+        }
+
+        .not-found {
+            text-align: center;
+            padding: 35px 20px;
+        }
+
+        .not-found-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        .not-found h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 19px;
+            margin-bottom: 10px;
+        }
+
+        .not-found p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        @media (max-width: 360px) {
+            .equipment-image {
+                height: 190px;
+            }
+
+            .equipment-name {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="detail-header">
+        <a href="equipment.html" class="back-link">← Kembali</a>
+        <div class="detail-logo">PinjamIn</div>
+    </header>
+
+    <main class="detail-content" id="detailContent">
+        <p class="subtitle">Memuat detail peralatan...</p>
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="../dashboard.html" class="nav-item">
+            <span class="nav-icon">🏠</span>Home
+        </a>
+        <a href="equipment.html" class="nav-item active">
+            <span class="nav-icon">💻</span>Peralatan
+        </a>
+        <a href="history.html" class="nav-item">
+            <span class="nav-icon">📋</span>Riwayat
+        </a>
+        <a href="profile.html" class="nav-item">
+            <span class="nav-icon">👤</span>Profil
+        </a>
+    </nav>
+
+</div>
+
+<script src="../static/js/app.js"></script>
+
+<script>
+const params = new URLSearchParams(window.location.search);
+const equipmentId = params.get("id");
+const equipment = getEquipment(equipmentId);
+const detailContent = document.getElementById("detailContent");
+
+const equipmentPhotos = {
+    "Laptop": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=900",
+    "Tablet": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=900",
+    "Kalkulator": "https://images.unsplash.com/photo-1587145820266-a5951ee6f620?w=900",
+    "Proyektor": "https://images.unsplash.com/photo-1528395874238-34ebe249b3f2?w=900",
+    "Pointer": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=900",
+    "Keyboard": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=900",
+    "Mouse": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=900",
+    "Speaker": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=900",
+    "Flashdisk": "https://images.unsplash.com/photo-1618410320928-25228d811631?w=900",
+    "USB Hub": "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=900",
+    "Adaptor": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=900"
+};
+
+if (!equipment) {
+    detailContent.innerHTML = `
+        <div class="detail-card not-found">
+            <div class="not-found-icon">🔍</div>
+            <h2>Peralatan Tidak Ditemukan</h2>
+            <p>Peralatan mungkin sudah dihapus atau tidak tersedia. Silakan kembali ke daftar peralatan.</p>
+            <a href="equipment.html" class="borrow-button">
+                Kembali ke Daftar Peralatan
+            </a>
+        </div>
+    `;
+} else {
+    const stockAvailable = Number(equipment.stock) > 0;
+    const imageUrl = equipmentPhotos[equipment.name] ||
+        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900";
+
+    detailContent.innerHTML = `
+        <div class="detail-card">
+            <img
+                src="${imageUrl}"
+                alt="${equipment.name}"
+                class="equipment-image"
+                onerror="this.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900'"
+            >
+
+            <div style="margin-top:18px;">
+                <span class="equipment-status ${stockAvailable ? "" : "empty"}">
+                    ${stockAvailable ? "● Tersedia" : "● Stok Habis"}
+                </span>
+
+                <h1 class="equipment-name">${equipment.name}</h1>
+                <p class="equipment-category">${equipment.category}</p>
+            </div>
+        </div>
+
+        <div class="detail-card">
+            <h3 class="section-title">Informasi Peralatan</h3>
+
+            <div class="info-row">
+                <span class="info-label">Nama Peralatan</span>
+                <span class="info-value">${equipment.name}</span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Kategori</span>
+                <span class="info-value">${equipment.category}</span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Stok Tersedia</span>
+                <span class="info-value">${equipment.stock} unit</span>
+            </div>
+
+            <h4 class="description-title">Deskripsi</h4>
+            <p class="description-text">
+                ${equipment.description || "Informasi peralatan belum ditambahkan."}
+            </p>
+        </div>
+
+        ${
+            stockAvailable
+            ? `
+                <a href="booking.html?id=${encodeURIComponent(equipment.id)}"
+                   class="borrow-button">
+                    Pinjam Peralatan →
+                </a>
+            `
+            : `
+                <button class="borrow-button disabled" disabled>
+                    Stok Sedang Habis
+                </button>
+            `
+        }
+    `;
+}
+</script>
+
+</body>
+</html>

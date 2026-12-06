@@ -1,0 +1,361 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registrasi - PinjamIn</title>
+
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #F4F7FC;
+        }
+
+        .register-page {
+            max-width: 430px;
+            min-height: 100vh;
+            margin: auto;
+            background: white;
+            overflow: hidden;
+        }
+
+        .register-header {
+            padding: 22px 24px 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .back-link {
+            color: #2563EB;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .brand {
+            color: #2563EB;
+            font-family: Poppins, sans-serif;
+            font-weight: 700;
+            font-size: 21px;
+        }
+
+        .register-hero {
+            margin: 14px 24px 0;
+            height: 175px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            background: #DBEAFE;
+        }
+
+        .register-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(0deg, rgba(15, 40, 90, .65), transparent 75%);
+        }
+
+        .hero-text {
+            position: absolute;
+            bottom: 17px;
+            left: 18px;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .register-content {
+            padding: 25px 24px 30px;
+        }
+
+        .register-title {
+            font-family: Poppins, sans-serif;
+            font-size: 24px;
+            color: #172554;
+            margin-bottom: 7px;
+        }
+
+        .register-subtitle {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 22px;
+        }
+
+        .register-card {
+            background: white;
+            border: 1px solid #E5EAF2;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 8px 25px rgba(15, 23, 42, .05);
+        }
+
+        .register-card .form-group {
+            margin-bottom: 16px;
+        }
+
+        .register-card label {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .register-card input {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 13px 14px;
+            border: 1px solid #DCE3ED;
+            border-radius: 11px;
+            background: #F8FAFC;
+            color: #1E293B;
+            font-family: Inter, sans-serif;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .register-card input:focus {
+            border-color: #2563EB;
+            background: white;
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #2563EB;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .register-button {
+            width: 100%;
+            border: none;
+            border-radius: 11px;
+            padding: 14px;
+            margin-top: 5px;
+            background: #2563EB;
+            color: white;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: Inter, sans-serif;
+        }
+
+        .register-button:hover {
+            background: #1D4ED8;
+        }
+
+        .login-text {
+            text-align: center;
+            color: #64748B;
+            font-size: 13px;
+            margin-top: 22px;
+        }
+
+        .login-text a {
+            color: #2563EB;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        .register-footer {
+            text-align: center;
+            color: #94A3B8;
+            font-size: 11px;
+            padding: 0 20px 22px;
+        }
+
+        @media (min-width: 500px) {
+            body {
+                padding: 25px 0;
+            }
+
+            .register-page {
+                min-height: auto;
+                border-radius: 24px;
+                box-shadow: 0 10px 40px rgba(15, 23, 42, .08);
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="register-page">
+
+    <header class="register-header">
+        <a href="login.html" class="back-link">← Kembali</a>
+        <div class="brand">P. PinjamIn</div>
+    </header>
+
+    <section class="register-hero">
+        <img
+            src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=900"
+            alt="Mahasiswa sedang belajar bersama"
+        >
+        <div class="hero-overlay"></div>
+        <div class="hero-text">Mulai pengalaman peminjaman yang lebih praktis</div>
+    </section>
+
+    <main class="register-content">
+
+        <h2 class="register-title">Buat Akun Baru</h2>
+        <p class="register-subtitle">
+            Daftarkan dirimu untuk mulai menggunakan layanan PinjamIn.
+        </p>
+
+        <form id="registerForm" class="register-card">
+
+            <div class="form-group">
+                <label for="name">Nama Lengkap</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Masukkan nama lengkap"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input
+                    type="email"
+                    id="email"
+                    placeholder="Masukkan email aktif"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="password">Password</label>
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Minimal 6 karakter"
+                        minlength="6"
+                        required
+                    >
+                    <button type="button" class="toggle-password" data-target="password">
+                        Lihat
+                    </button>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirmPassword">Konfirmasi Password</label>
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Ulangi password"
+                        minlength="6"
+                        required
+                    >
+                    <button type="button" class="toggle-password" data-target="confirmPassword">
+                        Lihat
+                    </button>
+                </div>
+            </div>
+
+            <p id="message" style="font-size:13px;display:none;margin-bottom:12px;"></p>
+
+            <button type="submit" class="register-button">
+                Daftar Sekarang
+            </button>
+
+        </form>
+
+        <p class="login-text">
+            Sudah punya akun?
+            <a href="login.html">Masuk</a>
+        </p>
+
+    </main>
+
+    <footer class="register-footer">
+        © 2026 PinjamIn · Sistem Peminjaman Peralatan Kampus
+    </footer>
+
+</div>
+
+<script src="../static/js/app.js"></script>
+
+<script>
+const registerForm = document.getElementById("registerForm");
+const message = document.getElementById("message");
+
+document.querySelectorAll(".toggle-password").forEach(button => {
+    button.addEventListener("click", function() {
+        const target = document.getElementById(this.dataset.target);
+        const isHidden = target.type === "password";
+
+        target.type = isHidden ? "text" : "password";
+        this.textContent = isHidden ? "Sembunyi" : "Lihat";
+    });
+});
+
+registerForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (password.length < 6) {
+        showResult("Password minimal 6 karakter.", false);
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        showResult("Konfirmasi password tidak cocok.", false);
+        return;
+    }
+
+    const result = registerUser(name, email, password);
+
+    if (!result.success) {
+        showResult(result.message, false);
+        return;
+    }
+
+    showResult("Registrasi berhasil! Mengalihkan ke halaman login...", true);
+    registerForm.reset();
+
+    setTimeout(() => {
+        window.location.href = "login.html";
+    }, 1200);
+});
+
+function showResult(text, success) {
+    message.textContent = text;
+    message.style.display = "block";
+    message.style.color = success ? "#16A34A" : "#DC2626";
+}
+</script>
+
+</body>
+</html>

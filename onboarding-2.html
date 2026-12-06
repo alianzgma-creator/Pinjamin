@@ -1,0 +1,250 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Onboarding 2 - PinjamIn</title>
+
+    <link rel="stylesheet" href="../static/css/style.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #FFFFFF;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .app {
+            min-height: 100vh;
+            padding-bottom: 0 !important;
+        }
+
+        .onboarding {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 25px 24px 20px;
+            background:
+                radial-gradient(circle at top right, #EFF6FF, transparent 40%),
+                #FFFFFF;
+        }
+
+        .top-link {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .top-link a {
+            color: #64748B;
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .small-brand {
+            color: #2563EB;
+            font-family: 'Poppins', sans-serif;
+            font-size: 19px;
+            font-weight: 700;
+        }
+
+        .illustration {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 25px 0;
+        }
+
+        .image-container {
+            width: 100%;
+            max-width: 340px;
+            height: 285px;
+            overflow: hidden;
+            border-radius: 25px;
+            background: #DBEAFE;
+            box-shadow: 0 12px 30px rgba(37, 99, 235, 0.12);
+            margin-bottom: 30px;
+        }
+
+        .image-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        .step-label {
+            display: inline-block;
+            padding: 7px 13px;
+            border-radius: 30px;
+            background: #DBEAFE;
+            color: #2563EB;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            margin-bottom: 14px;
+        }
+
+        .illustration h2 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 23px;
+            line-height: 1.4;
+            color: #172554;
+            margin: 0 0 12px;
+            max-width: 330px;
+        }
+
+        .illustration p {
+            color: #64748B;
+            font-size: 14px;
+            line-height: 1.8;
+            max-width: 300px;
+            margin: 0;
+        }
+
+        .footer {
+            padding-bottom: 15px;
+        }
+
+        .dots {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            background: #D1D5DB;
+        }
+
+        .dot.active {
+            width: 26px;
+            border-radius: 10px;
+            background: #2563EB;
+        }
+
+        .footer-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .footer-actions a {
+            flex: 1;
+            text-decoration: none;
+        }
+
+        .footer-actions button {
+            width: 100%;
+            padding: 15px 10px;
+            border-radius: 13px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .back-button {
+            background: white;
+            color: #2563EB;
+            border: 1px solid #BFDBFE;
+        }
+
+        .next-button {
+            background: #2563EB;
+            color: white;
+            border: none;
+            box-shadow: 0 6px 15px rgba(37, 99, 235, 0.17);
+        }
+
+        @media (max-height: 700px) {
+            .image-container {
+                height: 220px;
+                margin-bottom: 20px;
+            }
+
+            .illustration {
+                padding: 15px 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+    <main class="onboarding">
+
+        <header class="top-link">
+            <div class="small-brand">PinjamIn</div>
+            <a href="login.html">Lewati</a>
+        </header>
+
+        <section class="illustration">
+
+            <div class="image-container">
+                <img
+                    src="https://images.unsplash.com/photo-1587614382346-4ec70e388b28?auto=format&fit=crop&w=900&q=85"
+                    alt="Peralatan kerja dan perlengkapan belajar"
+                >
+            </div>
+
+            <div class="step-label">
+                MUDAH DAN PRAKTIS
+            </div>
+
+            <h2>Ajukan Peminjaman dengan Cepat</h2>
+
+            <p>
+                Pilih peralatan yang kamu butuhkan,
+                tentukan tanggal peminjaman, lalu
+                kirim pengajuan melalui PinjamIn.
+            </p>
+
+        </section>
+
+        <footer class="footer">
+
+            <div class="dots">
+                <span class="dot"></span>
+                <span class="dot active"></span>
+                <span class="dot"></span>
+            </div>
+
+            <div class="footer-actions">
+
+                <a href="onboarding-1.html">
+                    <button class="back-button">
+                        Kembali
+                    </button>
+                </a>
+
+                <a href="onboarding-3.html">
+                    <button class="next-button">
+                        Selanjutnya
+                    </button>
+                </a>
+
+            </div>
+
+        </footer>
+
+    </main>
+</div>
+
+</body>
+</html>

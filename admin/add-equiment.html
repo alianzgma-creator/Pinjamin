@@ -1,0 +1,316 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tambah Peralatan - PinjamIn</title>
+
+    <link rel="stylesheet" href="../../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .page-intro {
+            margin-top: 18px;
+            margin-bottom: 20px;
+        }
+
+        .form-card {
+            padding: 20px;
+            background: white;
+            border: 1px solid #E5E7EB;
+            border-radius: 17px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #334155;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 13px 14px;
+            border: 1px solid #E2E8F0;
+            border-radius: 11px;
+            background: #FFFFFF;
+            color: #1E293B;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px #DBEAFE;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+            line-height: 1.6;
+        }
+
+        .form-hint {
+            margin-top: 6px;
+            color: #94A3B8;
+            font-size: 10px;
+            line-height: 1.5;
+        }
+
+        .icon-preview {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-top: 10px;
+            padding: 12px;
+            background: #F8FAFC;
+            border-radius: 11px;
+        }
+
+        .icon-preview-box {
+            width: 45px;
+            height: 45px;
+            display: grid;
+            place-items: center;
+            background: #DBEAFE;
+            border-radius: 11px;
+            font-size: 24px;
+        }
+
+        .icon-preview p {
+            font-size: 11px;
+            color: #64748B;
+        }
+
+        .form-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .form-actions button,
+        .form-actions a {
+            width: 100%;
+            min-height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 11px;
+            font-family: 'Inter', sans-serif;
+            font-size: 12px;
+            font-weight: 700;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .save-button {
+            border: none;
+            background: #2563EB;
+            color: white;
+        }
+
+        .cancel-button {
+            border: 1px solid #E2E8F0;
+            background: white;
+            color: #475569;
+        }
+
+        .form-note {
+            padding: 12px;
+            margin-bottom: 18px;
+            border-radius: 11px;
+            background: #EFF6FF;
+            color: #1E40AF;
+            font-size: 11px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="app">
+
+    <header class="header">
+        <a href="equipment.html"
+           style="text-decoration:none;color:#2563EB;font-weight:600;">
+            ← Kembali
+        </a>
+
+        <div class="logo">PinjamIn</div>
+    </header>
+
+    <main class="content">
+
+        <div class="page-intro">
+            <p class="subtitle">Manajemen inventaris</p>
+            <h2 class="title">Tambah Peralatan</h2>
+            <p class="subtitle" style="margin-top:6px;">
+                Lengkapi informasi peralatan yang akan ditambahkan ke inventaris.
+            </p>
+        </div>
+
+        <div class="form-note">
+            💡 Pastikan nama, kategori, dan jumlah stok peralatan sudah benar sebelum disimpan.
+        </div>
+
+        <form id="equipmentForm" class="form-card">
+
+            <div class="form-group">
+                <label for="name">Nama Peralatan</label>
+                <input
+                    type="text"
+                    id="name"
+                    placeholder="Contoh: Webcam"
+                    maxlength="60"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="category">Kategori Peralatan</label>
+                <select id="category" required>
+                    <option value="">Pilih kategori</option>
+                    <option value="Elektronik">Elektronik</option>
+                    <option value="Komputer">Komputer</option>
+                    <option value="Aksesoris">Aksesoris</option>
+                    <option value="Presentasi">Presentasi</option>
+                    <option value="Audio">Audio</option>
+                    <option value="Penyimpanan">Penyimpanan</option>
+                    <option value="Alat Tulis">Alat Tulis</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="icon">Ikon Peralatan</label>
+
+                <input
+                    type="text"
+                    id="icon"
+                    placeholder="Contoh: 📷"
+                    maxlength="10"
+                    required
+                >
+
+                <p class="form-hint">
+                    Gunakan emoji yang menggambarkan peralatan.
+                </p>
+
+                <div class="icon-preview">
+                    <div class="icon-preview-box" id="iconPreview">💻</div>
+                    <p>Pratinjau ikon peralatan</p>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="stock">Jumlah Stok</label>
+                <input
+                    type="number"
+                    id="stock"
+                    min="0"
+                    max="9999"
+                    placeholder="Masukkan jumlah stok"
+                    required
+                >
+                <p class="form-hint">
+                    Masukkan jumlah unit yang tersedia.
+                </p>
+            </div>
+
+            <div class="form-group">
+                <label for="description">Deskripsi Peralatan</label>
+                <textarea
+                    id="description"
+                    maxlength="500"
+                    placeholder="Tuliskan informasi atau keterangan singkat peralatan..."
+                ></textarea>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="save-button">
+                    Simpan Peralatan
+                </button>
+
+                <a href="equipment.html" class="cancel-button">
+                    Batal
+                </a>
+            </div>
+
+        </form>
+
+    </main>
+
+</div>
+
+<script src="../../static/js/app.js"></script>
+
+<script>
+const user = getCurrentUser();
+
+if (!user || user.role !== "admin") {
+    window.location.href = "../login.html";
+}
+
+const form = document.getElementById("equipmentForm");
+const iconInput = document.getElementById("icon");
+const iconPreview = document.getElementById("iconPreview");
+
+iconInput.addEventListener("input", function() {
+    iconPreview.textContent = this.value.trim() || "💻";
+});
+
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const category = document.getElementById("category").value;
+    const icon = iconInput.value.trim();
+    const stockValue = document.getElementById("stock").value;
+    const description = document.getElementById("description").value.trim();
+
+    const stock = Number(stockValue);
+
+    if (
+        !name ||
+        !category ||
+        !icon ||
+        stockValue === "" ||
+        !Number.isInteger(stock) ||
+        stock < 0 ||
+        stock > 9999
+    ) {
+        alert("Periksa kembali data peralatan.");
+        return;
+    }
+
+    const duplicate = getEquipmentList().some(
+        item => item.name.toLowerCase() === name.toLowerCase()
+    );
+
+    if (duplicate) {
+        alert("Nama peralatan sudah tersedia. Gunakan nama lain.");
+        return;
+    }
+
+    addEquipment(name, category, icon, stock, description);
+
+    alert("Peralatan berhasil ditambahkan!");
+
+    window.location.href = "equipment.html";
+});
+</script>
+
+</body>
+</html>

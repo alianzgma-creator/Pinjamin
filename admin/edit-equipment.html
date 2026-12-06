@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Peralatan - PinjamIn</title>
+    <link rel="stylesheet" href="../../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        .edit-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 28px;
+        }
+
+        .back-link {
+            color: #2563EB;
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .page-heading {
+            margin-bottom: 22px;
+        }
+
+        .page-heading .subtitle {
+            color: #64748B;
+            font-size: 13px;
+            margin-bottom: 7px;
+        }
+
+        .page-heading .title {
+            margin-bottom: 7px;
+        }
+
+        .edit-card {
+            background: #FFFFFF;
+            border: 1px solid #E2E8F0;
+            border-radius: 18px;
+            padding: 20px;
+            box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+        }
+
+        .preview-icon {
+            width: 58px;
+            height: 58px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #EFF6FF;
+            border-radius: 16px;
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #334155;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+            border: 1px solid #CBD5E1;
+            border-radius: 11px;
+            padding: 12px 13px;
+            font-family: 'Inter', sans-serif;
+            font-size: 14px;
+            color: #1E293B;
+            background: #FFFFFF;
+            outline: none;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #2563EB;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.10);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-hint {
+            display: block;
+            color: #94A3B8;
+            font-size: 11px;
+            margin-top: 6px;
+        }
+
+        .button-group {
+            display: grid;
+            gap: 10px;
+            margin-top: 24px;
+        }
+
+        .button-group .btn {
+            width: 100%;
+            border-radius: 11px;
+            padding: 13px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .cancel-button {
+            display: block;
+            text-align: center;
+            text-decoration: none;
+            color: #475569;
+            background: #F1F5F9;
+            border-radius: 11px;
+            padding: 13px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .cancel-button:hover {
+            background: #E2E8F0;
+        }
+
+        .info-note {
+            background: #EFF6FF;
+            border: 1px solid #DBEAFE;
+            border-radius: 12px;
+            padding: 13px;
+            color: #1D4ED8;
+            font-size: 12px;
+            line-height: 1.6;
+            margin-top: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app">
+    <header class="header edit-header">
+        <a href="equipment.html" class="back-link">← Kembali</a>
+        <div class="logo">PinjamIn</div>
+    </header>
+
+    <main class="content">
+        <div class="page-heading">
+            <p class="subtitle">MANAJEMEN INVENTARIS</p>
+            <h2 class="title">Edit Peralatan</h2>
+            <p class="subtitle">Perbarui informasi peralatan yang tersedia.</p>
+        </div>
+
+        <div class="edit-card">
+            <div class="preview-icon" id="iconPreview">📦</div>
+
+            <form id="editForm">
+                <div class="form-group">
+                    <label for="name">Nama Peralatan</label>
+                    <input type="text" id="name" placeholder="Contoh: Laptop ASUS" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="category">Kategori</label>
+                    <select id="category" required>
+                        <option value="Elektronik">Elektronik</option>
+                        <option value="Komputer">Komputer</option>
+                        <option value="Aksesoris">Aksesoris</option>
+                        <option value="Presentasi">Presentasi</option>
+                        <option value="Audio">Audio</option>
+                        <option value="Penyimpanan">Penyimpanan</option>
+                        <option value="Alat Tulis">Alat Tulis</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="icon">Ikon Peralatan</label>
+                    <input type="text" id="icon" placeholder="Contoh: 💻" required>
+                    <span class="form-hint">Masukkan emoji yang mewakili peralatan.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="stock">Jumlah Stok</label>
+                    <input type="number" id="stock" min="0" max="9999" placeholder="Masukkan jumlah stok" required>
+                    <span class="form-hint">Masukkan jumlah stok yang tersedia.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Deskripsi</label>
+                    <textarea id="description" rows="4" placeholder="Tuliskan keterangan peralatan..."></textarea>
+                </div>
+
+                <div class="button-group">
+                    <button type="submit" class="btn">Simpan Perubahan</button>
+                    <a href="equipment.html" class="cancel-button">Batal</a>
+                </div>
+            </form>
+        </div>
+
+        <div class="info-note">
+            ℹ️ Pastikan informasi peralatan sudah benar sebelum menyimpan perubahan.
+        </div>
+    </main>
+</div>
+
+<script src="../../static/js/app.js"></script>
+<script>
+const user = getCurrentUser();
+
+if (!user || user.role !== "admin") {
+    window.location.href = "../login.html";
+}
+
+const params = new URLSearchParams(window.location.search);
+const equipmentId = params.get("id");
+const equipment = getEquipment(equipmentId);
+
+const nameInput = document.getElementById("name");
+const categoryInput = document.getElementById("category");
+const iconInput = document.getElementById("icon");
+const stockInput = document.getElementById("stock");
+const descriptionInput = document.getElementById("description");
+const iconPreview = document.getElementById("iconPreview");
+
+if (!equipment) {
+    alert("Peralatan tidak ditemukan.");
+    window.location.href = "equipment.html";
+} else {
+    nameInput.value = equipment.name;
+    categoryInput.value = equipment.category;
+    iconInput.value = equipment.icon;
+    stockInput.value = equipment.stock;
+    descriptionInput.value = equipment.description || "";
+    iconPreview.textContent = equipment.icon || "📦";
+}
+
+iconInput.addEventListener("input", function() {
+    iconPreview.textContent = this.value.trim() || "📦";
+});
+
+document.getElementById("editForm").addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    if (!equipment) return;
+
+    const name = nameInput.value.trim();
+    const category = categoryInput.value;
+    const icon = iconInput.value.trim();
+    const stock = Number(stockInput.value);
+    const description = descriptionInput.value.trim();
+
+    if (!name || !category || !icon ||
+        !Number.isInteger(stock) || stock < 0 || stock > 9999) {
+        alert("Periksa kembali data peralatan.");
+        return;
+    }
+
+    const duplicate = getEquipmentList().some(item =>
+        String(item.id) !== String(equipmentId) &&
+        item.name.toLowerCase() === name.toLowerCase()
+    );
+
+    if (duplicate) {
+        alert("Nama peralatan sudah digunakan.");
+        return;
+    }
+
+    const isDefault = defaultEquipmentData.some(item =>
+        String(item.id) === String(equipmentId)
+    );
+
+    if (isDefault) {
+        alert("Peralatan bawaan belum dapat diedit. Fitur edit tersedia untuk peralatan tambahan.");
+        return;
+    }
+
+    const success = editEquipment(equipmentId, {
+        name,
+        category,
+        icon,
+        stock,
+        description
+    });
+
+    if (success) {
+        alert("Perubahan berhasil disimpan!");
+        window.location.href = "equipment.html";
+    } else {
+        alert("Gagal menyimpan perubahan.");
+    }
+});
+</script>
+
+</body>
+</html>

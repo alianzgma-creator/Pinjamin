@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Konfirmasi Peminjaman - PinjamIn</title>
+
+    <link rel="stylesheet" href="../static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #F8FAFC;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .confirmation-header {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 19px;
+            background: white;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .confirmation-logo {
+            color: #2563EB;
+            font-family: 'Poppins', sans-serif;
+            font-size: 21px;
+            font-weight: 700;
+        }
+
+        .confirmation-content {
+            padding: 25px 20px 40px;
+        }
+
+        .success-card {
+            background: white;
+            border-radius: 20px;
+            padding: 28px 20px;
+            text-align: center;
+            box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+        }
+
+        .success-icon {
+            width: 82px;
+            height: 82px;
+            margin: 0 auto 17px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #DCFCE7;
+            border-radius: 50%;
+            font-size: 40px;
+        }
+
+        .success-label {
+            display: inline-block;
+            background: #DCFCE7;
+            color: #15803D;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .success-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            color: #1E293B;
+            margin-bottom: 9px;
+        }
+
+        .success-description {
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.7;
+        }
+
+        .detail-card {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            margin-top: 17px;
+            box-shadow: 0 3px 14px rgba(15, 23, 42, 0.04);
+        }
+
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 16px;
+            color: #1E293B;
+            margin-bottom: 18px;
+        }
+
+        .booking-id {
+            padding: 14px;
+            background: #EFF6FF;
+            border-radius: 12px;
+            margin-bottom: 18px;
+        }
+
+        .booking-id p {
+            color: #64748B;
+            font-size: 11px;
+            margin-bottom: 5px;
+        }
+
+        .booking-id strong {
+            color: #2563EB;
+            font-size: 16px;
+            letter-spacing: 0.5px;
+        }
+
+        .detail-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 13px 0;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .detail-row:last-child {
+            border-bottom: none;
+        }
+
+        .detail-label {
+            color: #64748B;
+            font-size: 13px;
+        }
+
+        .detail-value {
+            color: #1E293B;
+            font-size: 13px;
+            font-weight: 600;
+            text-align: right;
+            max-width: 58%;
+            overflow-wrap: anywhere;
+        }
+
+        .status-pending {
+            display: inline-block;
+            background: #FEF3C7;
+            color: #B45309;
+            padding: 6px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .steps-card {
+            background: white;
+            border-radius: 18px;
+            padding: 20px;
+            margin-top: 17px;
+        }
+
+        .step-item {
+            display: flex;
+            gap: 13px;
+            margin-top: 17px;
+        }
+
+        .step-number {
+            flex-shrink: 0;
+            width: 28px;
+            height: 28px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #EFF6FF;
+            color: #2563EB;
+            border-radius: 50%;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .step-text strong {
+            display: block;
+            color: #334155;
+            font-size: 13px;
+            margin-bottom: 4px;
+        }
+
+        .step-text p {
+            color: #64748B;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        .action-button {
+            display: block;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 15px;
+            border-radius: 12px;
+            background: #2563EB;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+
+        .action-button.secondary {
+            margin-top: 10px;
+            background: white;
+            color: #2563EB;
+            border: 1px solid #DBEAFE;
+        }
+
+        .not-found {
+            background: white;
+            border-radius: 18px;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .not-found h3 {
+            font-family: 'Poppins', sans-serif;
+            color: #1E293B;
+            margin-bottom: 8px;
+        }
+
+        .not-found p {
+            color: #64748B;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="confirmation-header">
+        <div class="confirmation-logo">PinjamIn</div>
+    </header>
+
+    <main class="confirmation-content">
+
+        <section class="success-card">
+            <div class="success-icon">✓</div>
+
+            <span class="success-label">PENGAJUAN TERSIMPAN</span>
+
+            <h1 class="success-title">Pengajuan Berhasil!</h1>
+
+            <p class="success-description">
+                Pengajuan peminjamanmu sudah berhasil disimpan.
+                Sekarang pengajuan sedang menunggu pemeriksaan admin.
+            </p>
+        </section>
+
+        <section class="detail-card">
+            <h2 class="section-title">Detail Peminjaman</h2>
+
+            <div id="bookingDetails">
+                <p class="success-description">Memuat data peminjaman...</p>
+            </div>
+        </section>
+
+        <section class="steps-card">
+            <h2 class="section-title">Langkah Selanjutnya</h2>
+
+            <div class="step-item">
+                <div class="step-number">1</div>
+                <div class="step-text">
+                    <strong>Menunggu pemeriksaan admin</strong>
+                    <p>Admin akan memeriksa informasi pengajuan peminjamanmu.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number">2</div>
+                <div class="step-text">
+                    <strong>Periksa hasil pengajuan</strong>
+                    <p>Lihat apakah pengajuan diterima atau ditolak oleh admin.</p>
+                </div>
+            </div>
+
+            <div class="step-item">
+                <div class="step-number">3</div>
+                <div class="step-text">
+                    <strong>Pantau melalui riwayat</strong>
+                    <p>Periksa perkembangan peminjaman melalui menu riwayat.</p>
+                </div>
+            </div>
+        </section>
+
+        <a href="history.html" class="action-button">
+            Lihat Riwayat Peminjaman →
+        </a>
+
+        <a href="../dashboard.html" class="action-button secondary">
+            Kembali ke Beranda
+        </a>
+
+    </main>
+</div>
+
+<script src="../static/js/app.js"></script>
+
+<script>
+const user = getCurrentUser();
+
+if (!user || user.role !== "mahasiswa") {
+    window.location.href = "login.html";
+}
+
+const params = new URLSearchParams(window.location.search);
+const bookingId = params.get("id");
+
+const booking = getMyBookings().find(
+    item => String(item.id) === String(bookingId)
+);
+
+const bookingDetails = document.getElementById("bookingDetails");
+
+if (!booking) {
+
+    bookingDetails.innerHTML = `
+        <div class="not-found">
+            <div style="font-size:40px;margin-bottom:12px;">📋</div>
+            <h3>Data Tidak Ditemukan</h3>
+            <p>
+                Data peminjaman tidak ditemukan.
+                Silakan periksa kembali melalui halaman riwayat.
+            </p>
+            <a href="history.html" class="action-button">
+                Buka Riwayat Peminjaman
+            </a>
+        </div>
+    `;
+
+} else {
+
+    const equipment = getEquipment(booking.equipmentId);
+    const equipmentName = equipment
+        ? equipment.name
+        : booking.equipment || "-";
+
+    bookingDetails.innerHTML = `
+        <div class="booking-id">
+            <p>ID PEMINJAMAN</p>
+            <strong>${booking.id}</strong>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Nama Peminjam</span>
+            <span class="detail-value">${booking.user || user.name || "-"}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Peralatan</span>
+            <span class="detail-value">${equipmentName}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Tanggal Peminjaman</span>
+            <span class="detail-value">${booking.date || "-"}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Durasi</span>
+            <span class="detail-value">${booking.duration || "-"}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Keperluan</span>
+            <span class="detail-value">${booking.purpose || "-"}</span>
+        </div>
+
+        <div class="detail-row">
+            <span class="detail-label">Status Pengajuan</span>
+            <span class="detail-value">
+                <span class="status-pending">${booking.status || "Menunggu"}</span>
+            </span>
+        </div>
+    `;
+}
+</script>
+
+</body>
+</html>

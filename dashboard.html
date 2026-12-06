@@ -1,0 +1,517 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beranda - PinjamIn</title>
+
+    <link rel="stylesheet" href="static/css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background: #F4F7FC;
+        }
+
+        .app {
+            background: #F8FAFC;
+            padding-bottom: 85px;
+        }
+
+        .dashboard-header {
+            background: white;
+            padding: 22px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .welcome-label {
+            color: #64748B;
+            font-size: 12px;
+            margin-bottom: 4px;
+        }
+
+        .user-name {
+            color: #172554;
+            font-family: Poppins, sans-serif;
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .notification-button {
+            width: 42px;
+            height: 42px;
+            border-radius: 13px;
+            background: #EFF6FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            font-size: 20px;
+        }
+
+        .hero-banner {
+            height: 205px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 26px;
+            background: #1D4ED8;
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, rgba(15, 35, 75, .92), rgba(15, 35, 75, .25));
+        }
+
+        .hero-content {
+            position: absolute;
+            top: 50%;
+            left: 20px;
+            right: 20px;
+            transform: translateY(-50%);
+            color: white;
+        }
+
+        .hero-label {
+            font-size: 11px;
+            letter-spacing: .7px;
+            opacity: .9;
+            margin-bottom: 8px;
+        }
+
+        .hero-title {
+            font-family: Poppins, sans-serif;
+            font-size: 21px;
+            line-height: 1.4;
+            max-width: 230px;
+            margin-bottom: 7px;
+        }
+
+        .hero-description {
+            font-size: 11px;
+            line-height: 1.5;
+            max-width: 230px;
+            opacity: .9;
+        }
+
+        .hero-button {
+            display: inline-block;
+            background: white;
+            color: #2563EB;
+            padding: 10px 15px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 700;
+            margin-top: 13px;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .section-heading h3 {
+            font-family: Poppins, sans-serif;
+            color: #172554;
+            font-size: 15px;
+        }
+
+        .section-link {
+            color: #2563EB;
+            font-size: 11px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 27px;
+        }
+
+        .category-item {
+            background: white;
+            border: 1px solid #E8EDF5;
+            border-radius: 14px;
+            padding: 14px 5px;
+            text-align: center;
+            text-decoration: none;
+            color: #334155;
+            box-shadow: 0 3px 10px rgba(15, 23, 42, .03);
+        }
+
+        .category-icon {
+            width: 42px;
+            height: 42px;
+            margin: 0 auto 9px;
+            border-radius: 12px;
+            background: #EFF6FF;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .category-item strong {
+            font-size: 10px;
+            display: block;
+        }
+
+        .equipment-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 13px;
+            margin-bottom: 27px;
+        }
+
+        .equipment-card {
+            background: white;
+            border: 1px solid #E8EDF5;
+            border-radius: 16px;
+            overflow: hidden;
+            padding: 0 0 13px;
+            box-shadow: 0 3px 12px rgba(15, 23, 42, .04);
+        }
+
+        .equipment-photo {
+            width: 100%;
+            height: 115px;
+            object-fit: cover;
+            display: block;
+            background: #E2E8F0;
+        }
+
+        .equipment-info {
+            padding: 11px 11px 0;
+        }
+
+        .equipment-info h3 {
+            font-family: Poppins, sans-serif;
+            font-size: 13px;
+            color: #172554;
+            margin-bottom: 4px;
+        }
+
+        .equipment-category {
+            color: #64748B;
+            font-size: 10px;
+            margin-bottom: 8px;
+        }
+
+        .stock-label {
+            color: #16A34A;
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .detail-button {
+            display: block;
+            text-align: center;
+            background: #EFF6FF;
+            color: #2563EB;
+            padding: 9px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .booking-card {
+            background: white;
+            border: 1px solid #E8EDF5;
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .booking-name {
+            color: #172554;
+            font-size: 13px;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .booking-date {
+            color: #64748B;
+            font-size: 11px;
+        }
+
+        .booking-status {
+            background: #FEF3C7;
+            color: #92400E;
+            border-radius: 20px;
+            padding: 6px 9px;
+            font-size: 10px;
+            font-weight: 700;
+            white-space: nowrap;
+        }
+
+        .empty-card {
+            background: white;
+            border: 1px solid #E8EDF5;
+            border-radius: 14px;
+            padding: 20px;
+            text-align: center;
+            color: #64748B;
+            font-size: 12px;
+        }
+
+        .bottom-nav {
+            background: white;
+            border-top: 1px solid #E8EDF5;
+        }
+
+        @media (max-width: 350px) {
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-title {
+                font-size: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+<div class="app">
+
+    <header class="dashboard-header">
+        <div>
+            <p class="welcome-label">Selamat datang,</p>
+            <h2 class="user-name" id="userName">Mahasiswa</h2>
+        </div>
+
+        <div class="header-actions">
+            <a href="pages/notifications.html" class="notification-button">🔔</a>
+        </div>
+    </header>
+
+    <main class="content">
+
+        <section class="hero-banner">
+            <img
+                src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1000"
+                alt="Suasana mahasiswa di lingkungan kampus"
+            >
+
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <p class="hero-label">PINJAMIN · LAYANAN KAMPUS</p>
+
+                <h2 class="hero-title">
+                    Butuh Peralatan untuk Kuliah?
+                </h2>
+
+                <p class="hero-description">
+                    Temukan dan pinjam peralatan kampus dengan mudah.
+                </p>
+
+                <a href="pages/equipment.html" class="hero-button">
+                    Lihat Peralatan →
+                </a>
+            </div>
+        </section>
+
+        <div class="section-heading">
+            <h3>Kategori Peralatan</h3>
+            <a href="pages/equipment.html" class="section-link">Lihat semua</a>
+        </div>
+
+        <div class="category-grid">
+            <a href="pages/equipment.html" class="category-item">
+                <div class="category-icon">💻</div>
+                <strong>Elektronik</strong>
+            </a>
+
+            <a href="pages/equipment.html" class="category-item">
+                <div class="category-icon">⌨️</div>
+                <strong>Aksesoris</strong>
+            </a>
+
+            <a href="pages/equipment.html" class="category-item">
+                <div class="category-icon">📽️</div>
+                <strong>Presentasi</strong>
+            </a>
+
+            <a href="pages/equipment.html" class="category-item">
+                <div class="category-icon">🧮</div>
+                <strong>Alat Tulis</strong>
+            </a>
+        </div>
+
+        <div class="section-heading">
+            <h3>Peralatan Tersedia</h3>
+            <a href="pages/equipment.html" class="section-link">Lihat semua</a>
+        </div>
+
+        <div class="equipment-grid" id="equipmentList"></div>
+
+        <div class="section-heading">
+            <h3>Peminjaman Terbaru</h3>
+            <a href="pages/history.html" class="section-link">Lihat riwayat</a>
+        </div>
+
+        <div id="recentBookings"></div>
+
+    </main>
+
+    <nav class="bottom-nav">
+        <a href="dashboard.html" class="nav-item active">
+            <span class="nav-icon">🏠</span>
+            Home
+        </a>
+
+        <a href="pages/equipment.html" class="nav-item">
+            <span class="nav-icon">💻</span>
+            Peralatan
+        </a>
+
+        <a href="pages/history.html" class="nav-item">
+            <span class="nav-icon">📋</span>
+            Riwayat
+        </a>
+
+        <a href="pages/profile.html" class="nav-item">
+            <span class="nav-icon">👤</span>
+            Profil
+        </a>
+    </nav>
+
+</div>
+
+<script src="static/js/app.js"></script>
+
+<script>
+const user = getCurrentUser();
+
+if (!user || user.role !== "mahasiswa") {
+    window.location.href = "pages/login.html";
+} else {
+    document.getElementById("userName").textContent = user.name;
+}
+
+// Foto berdasarkan nama peralatan
+const equipmentPhotos = {
+    "Laptop": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",
+    "Tablet": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600",
+    "Kalkulator": "https://images.unsplash.com/photo-1587145820266-a5951ee6f620?w=600",
+    "Proyektor": "https://images.unsplash.com/photo-1528395874238-34ebe249b3f2?w=600",
+
+    // Pointer presentasi
+    "Pointer": "https://resource.logitech.com/w_544%2Ch_466%2Car_7%3A6%2Cc_pad%2Cq_auto%2Cf_auto%2Cdpr_1.0/d_transparent.gif/content/dam/logitech/en/products/presenters/r400/gallery/r400-comparison.png",
+
+    "Keyboard": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600",
+    "Mouse": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=600",
+    "Speaker": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600",
+
+    // Flashdisk
+    "Flashdisk": "https://images.unsplash.com/photo-1493946947703-a0e68b050bee?w=600",
+
+    // USB dan kabel USB
+    "USB": "https://images.unsplash.com/photo-1619459072761-496c0812331b?w=600",
+    "Kabel USB": "https://images.unsplash.com/photo-1619459072761-496c0812331b?w=600",
+
+    // Adaptor
+    "Adaptor": "https://images.unsplash.com/photo-1706290134049-c5c72d24146a?w=600",
+    "Adapter": "https://images.unsplash.com/photo-1706290134049-c5c72d24146a?w=600",
+
+    "USB Hub": "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=600"
+};
+
+const fallbackPhoto =
+    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600";
+
+// Menampilkan peralatan
+const equipmentList = document.getElementById("equipmentList");
+
+const availableEquipment = getEquipmentList()
+    .filter(item => Number(item.stock) > 0)
+    .slice(0, 4);
+
+if (availableEquipment.length === 0) {
+    equipmentList.innerHTML = `
+        <div class="empty-card" style="grid-column:1/-1;">
+            Belum ada peralatan tersedia.
+        </div>
+    `;
+} else {
+    equipmentList.innerHTML = availableEquipment.map(item => `
+        <article class="equipment-card">
+            <img
+                class="equipment-photo"
+                src="${equipmentPhotos[item.name] || fallbackPhoto}"
+                alt="${item.name}"
+                loading="lazy"
+                onerror="this.onerror=null;this.src='${fallbackPhoto}'"
+            >
+
+            <div class="equipment-info">
+                <h3>${item.name}</h3>
+                <p class="equipment-category">${item.category}</p>
+                <p class="stock-label">Stok: ${item.stock} unit</p>
+
+                <a
+                    href="pages/detail.html?id=${encodeURIComponent(item.id)}"
+                    class="detail-button"
+                >
+                    Lihat Detail
+                </a>
+            </div>
+        </article>
+    `).join("");
+}
+
+// Menampilkan peminjaman terbaru
+const recentBookings = document.getElementById("recentBookings");
+
+const bookings = getMyBookings().slice(-3).reverse();
+
+if (bookings.length === 0) {
+    recentBookings.innerHTML = `
+        <div class="empty-card">
+            Belum ada aktivitas peminjaman.
+        </div>
+    `;
+} else {
+    recentBookings.innerHTML = bookings.map(item => `
+        <div class="booking-card">
+            <div>
+                <p class="booking-name">${item.equipment}</p>
+                <p class="booking-date">${item.date}</p>
+            </div>
+
+            <span class="booking-status">${item.status}</span>
+        </div>
+    `).join("");
+}
+</script>
+
+</body>
+</html>
