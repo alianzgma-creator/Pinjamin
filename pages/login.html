@@ -285,6 +285,9 @@
 
 </div>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../static/js/supabase-config.js"></script>
 <script src="../static/js/app.js"></script>
 
 <script>
@@ -295,40 +298,48 @@ const togglePassword = document.getElementById("togglePassword");
 
 togglePassword.addEventListener("click", function() {
     const isHidden = passwordInput.type === "password";
-
     passwordInput.type = isHidden ? "text" : "password";
     togglePassword.textContent = isHidden ? "Sembunyi" : "Lihat";
 });
 
-loginForm.addEventListener("submit", function(event) {
+loginForm.addEventListener("submit", async function(event) {
     event.preventDefault();
+
+    errorMessage.style.display = "none";
 
     const role = document.getElementById("role").value;
     const email = document.getElementById("email").value;
     const password = passwordInput.value;
 
-    const result = loginUser(email, password);
+    try {
+        const result = await loginUser(email, password);
 
-    if (!result.success) {
-        errorMessage.textContent = result.message;
+        if (!result.success) {
+            errorMessage.textContent = result.message;
+            errorMessage.style.display = "block";
+            return;
+        }
+
+        if (result.role !== role) {
+            await logoutUser();
+            errorMessage.textContent = "Jenis akun tidak sesuai dengan pilihan.";
+            errorMessage.style.display = "block";
+            return;
+        }
+
+        if (result.role === "admin") {
+            window.location.href = "admin/dashboard.html";
+        } else {
+            window.location.href = "../dashboard.html";
+        }
+    } catch (error) {
+        console.error("Login error:", error);
+        errorMessage.textContent = "Terjadi kesalahan saat login.";
         errorMessage.style.display = "block";
-        return;
-    }
-
-    if (result.role !== role) {
-        logoutUser();
-        errorMessage.textContent = "Jenis akun tidak sesuai dengan pilihan.";
-        errorMessage.style.display = "block";
-        return;
-    }
-
-    if (result.role === "admin") {
-        window.location.href = "admin/dashboard.html";
-    } else {
-        window.location.href = "../dashboard.html";
     }
 });
 </script>
+
 
 </body>
 </html>
