@@ -168,6 +168,11 @@
             background: #1D4ED8;
         }
 
+        .register-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
         .login-text {
             text-align: center;
             color: #64748B;
@@ -234,6 +239,7 @@
                     type="text"
                     id="name"
                     placeholder="Masukkan nama lengkap"
+                    autocomplete="name"
                     required
                 >
             </div>
@@ -244,6 +250,7 @@
                     type="email"
                     id="email"
                     placeholder="Masukkan email aktif"
+                    autocomplete="email"
                     required
                 >
             </div>
@@ -256,6 +263,7 @@
                         id="password"
                         placeholder="Minimal 6 karakter"
                         minlength="6"
+                        autocomplete="new-password"
                         required
                     >
                     <button type="button" class="toggle-password" data-target="password">
@@ -272,6 +280,7 @@
                         id="confirmPassword"
                         placeholder="Ulangi password"
                         minlength="6"
+                        autocomplete="new-password"
                         required
                     >
                     <button type="button" class="toggle-password" data-target="confirmPassword">
@@ -282,7 +291,7 @@
 
             <p id="message" style="font-size:13px;display:none;margin-bottom:12px;"></p>
 
-            <button type="submit" class="register-button">
+            <button type="submit" class="register-button" id="registerButton">
                 Daftar Sekarang
             </button>
 
@@ -300,12 +309,12 @@
     </footer>
 
 </div>
-
 <script src="../static/js/app.js"></script>
 
 <script>
 const registerForm = document.getElementById("registerForm");
 const message = document.getElementById("message");
+const registerButton = document.getElementById("registerButton");
 
 document.querySelectorAll(".toggle-password").forEach(button => {
     button.addEventListener("click", function() {
@@ -317,13 +326,18 @@ document.querySelectorAll(".toggle-password").forEach(button => {
     });
 });
 
-registerForm.addEventListener("submit", function(event) {
+registerForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
     const name = document.getElementById("name").value.trim();
     const email = document.getElementById("email").value.trim();
     const password = document.getElementById("password").value;
     const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (!name || !email || !password || !confirmPassword) {
+        showResult("Semua kolom wajib diisi.", false);
+        return;
+    }
 
     if (password.length < 6) {
         showResult("Password minimal 6 karakter.", false);
@@ -335,19 +349,23 @@ registerForm.addEventListener("submit", function(event) {
         return;
     }
 
-    const result = registerUser(name, email, password);
+    registerButton.disabled = true;
+    registerButton.textContent = "Memproses...";
 
-    if (!result.success) {
-        showResult(result.message, false);
-        return;
+    try {
+        const result = registerUser(name, email, password);
+        showResult(result.message, result.success);
+        if (result.success) {
+            registerForm.reset();
+            setTimeout(() => { window.location.href = "login.html"; }, 1200);
+        }
+    } catch (error) {
+        console.error("Registrasi gagal:", error);
+        showResult("Terjadi kesalahan saat registrasi.", false);
+    } finally {
+        registerButton.disabled = false;
+        registerButton.textContent = "Daftar Sekarang";
     }
-
-    showResult("Registrasi berhasil! Mengalihkan ke halaman login...", true);
-    registerForm.reset();
-
-    setTimeout(() => {
-        window.location.href = "login.html";
-    }, 1200);
 });
 
 function showResult(text, success) {

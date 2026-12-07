@@ -1,630 +1,182 @@
-
-const supabaseDB = window.supabaseClient;
+/* PinjamIn - localStorage edition */
+const APP_KEY = "pinjamin_users";
+const SESSION_KEY = "pinjamin_session";
+const BOOKING_KEY = "pinjamin_bookings";
+const EXTRA_EQUIPMENT_KEY = "pinjamin_extra_equipment";
+const INSPECTION_KEY = "pinjamin_inspections";
+const RETURN_KEY = "pinjamin_returns";
+const NOTIFICATION_KEY = "pinjamin_notifications";
+const EQUIPMENT_KEY = "pinjamin_equipment";
 
 const defaultEquipmentData = [
-    { id: 1, name: "Laptop", category: "Elektronik", icon: "💻", stock: 5 },
-    { id: 2, name: "Tablet", category: "Elektronik", icon: "📱", stock: 4 },
-    { id: 3, name: "Kalkulator", category: "Alat Tulis", icon: "🧮", stock: 8 },
-    { id: 4, name: "Proyektor", category: "Presentasi", icon: "📽️", stock: 3 },
-    { id: 5, name: "Pointer", category: "Presentasi", icon: "🔦", stock: 5 },
-    { id: 6, name: "Keyboard", category: "Aksesoris", icon: "⌨️", stock: 6 },
-    { id: 7, name: "Mouse", category: "Aksesoris", icon: "🖱️", stock: 8 },
-    { id: 8, name: "Speaker", category: "Audio", icon: "🔊", stock: 3 },
-    { id: 9, name: "Flashdisk", category: "Penyimpanan", icon: "💾", stock: 10 },
-    { id: 10, name: "USB Hub", category: "Aksesoris", icon: "🔌", stock: 5 },
-    { id: 11, name: "Adaptor", category: "Aksesoris", icon: "🔋", stock: 7 }
+    { id: 1, name: "Laptop", category: "Elektronik", icon: "💻", stock: 5, description: "Laptop untuk kebutuhan perkuliahan." },
+    { id: 2, name: "Tablet", category: "Elektronik", icon: "📱", stock: 4, description: "Tablet untuk kegiatan akademik." },
+    { id: 3, name: "Kalkulator", category: "Alat Tulis", icon: "🧮", stock: 8, description: "Kalkulator untuk perhitungan." },
+    { id: 4, name: "Proyektor", category: "Presentasi", icon: "📽️", stock: 3, description: "Proyektor untuk presentasi." },
+    { id: 5, name: "Pointer", category: "Presentasi", icon: "🔦", stock: 5, description: "Pointer presentasi." },
+    { id: 6, name: "Keyboard", category: "Aksesoris", icon: "⌨️", stock: 6, description: "Keyboard tambahan." },
+    { id: 7, name: "Mouse", category: "Aksesoris", icon: "🖱️", stock: 8, description: "Mouse tambahan." },
+    { id: 8, name: "Speaker", category: "Audio", icon: "🔊", stock: 3, description: "Speaker untuk kegiatan." },
+    { id: 9, name: "Flashdisk", category: "Penyimpanan", icon: "💾", stock: 10, description: "Media penyimpanan data." },
+    { id: 10, name: "USB Hub", category: "Aksesoris", icon: "🔌", stock: 5, description: "USB hub tambahan." },
+    { id: 11, name: "Adaptor", category: "Aksesoris", icon: "🔋", stock: 7, description: "Adaptor perangkat." }
 ];
 
-let equipmentData = [...defaultEquipmentData];
-
-function checkConnection() {
-    if (!window.supabaseClient) {
-        throw new Error(
-            "Supabase belum terhubung. Periksa supabase-config.js."
-        );
+function loadData(key, fallback = []) {
+    try {
+        const raw = localStorage.getItem(key);
+        return raw === null ? fallback : JSON.parse(raw);
+    } catch (error) {
+        console.error(`Gagal membaca ${key}:`, error);
+        return fallback;
     }
 }
-
+function saveData(key, value) {
+    localStorage.setItem(key, JSON.stringify(value));
+    return true;
+}
+function makeId(prefix = "") {
+    return prefix + Date.now().toString(36) + Math.random().toString(36).slice(2, 6).toUpperCase();
+}
 function escapeHTML(value) {
     return String(value ?? "").replace(/[&<>"']/g, character => ({
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#039;"
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
     })[character]);
 }
 
-async function getCurrentUser() {
-    checkConnection();
-
-    try {
-        const { data: { user }, error } =
-            await supabaseDB.auth.getUser();
-
-        if (error || !user) {
-            return null;
-        }
-
-        const { data: profile, error: profileError } =
-            await supabaseDB
-                .from("profiles")
-                .select("id, name, email, role")
-                .eq("id", user.id)
-                .maybeSingle();
-
-        if (profileError) {
-            console.error("Gagal mengambil profil:", profileError);
-            return null;
-        }
-
-        if (!profile) {
-            console.error("Profil pengguna tidak ditemukan.");
-            return null;
-        }
-
-        return {
-            id: user.id,
-            name: profile.name || user.user_metadata?.name || "",
-            email: profile.email || user.email || "",
-            role: profile.role
-        };
-
-    } catch (error) {
-        console.error("Gagal memeriksa pengguna:", error);
-        return null;
-    }
+let equipmentData = loadData(EQUIPMENT_KEY, null);
+if (!Array.isArray(equipmentData) || equipmentData.length === 0) {
+    equipmentData = [...defaultEquipmentData, ...loadData(EXTRA_EQUIPMENT_KEY, [])];
+    saveData(EQUIPMENT_KEY, equipmentData);
 }
 
-async function requireRole(role) {
-    const user = await getCurrentUser();
-
+function getUsers() { return loadData(APP_KEY, []); }
+function getCurrentUser() {
+    const session = loadData(SESSION_KEY, null);
+    if (!session) return null;
+    return getUsers().find(user => String(user.id) === String(session.id)) || null;
+}
+function requireRole(role) {
+    const user = getCurrentUser();
     if (!user || user.role !== role) {
-        const path = role === "admin"
-            ? "../login.html"
-            : "pages/login.html";
-
-        window.location.href = path;
+        window.location.href = role === "admin" ? "../login.html" : "pages/login.html";
         return false;
     }
-
     return true;
 }
-
-async function registerUser(name, email, password) {
-    checkConnection();
-
-    name = String(name || "").trim();
+function registerUser(name, email, password) {
+    name = String(name || "").trim(); email = String(email || "").trim().toLowerCase();
+    if (!name || !email || !password) return { success: false, message: "Semua kolom wajib diisi." };
+    if (String(password).length < 6) return { success: false, message: "Password minimal 6 karakter." };
+    const users = getUsers();
+    if (users.some(user => user.email.toLowerCase() === email)) return { success: false, message: "Email sudah terdaftar. Silakan gunakan email lain." };
+    const user = { id: makeId("M"), name, email, password: String(password), role: "mahasiswa", createdAt: new Date().toISOString() };
+    users.push(user); saveData(APP_KEY, users);
+    return { success: true, user: { id: user.id, name, email, role: user.role }, message: "Registrasi berhasil. Silakan login." };
+}
+function loginUser(email, password) {
     email = String(email || "").trim().toLowerCase();
-
-    if (!name || !email || !password) {
-        return {
-            success: false,
-            message: "Semua kolom wajib diisi."
-        };
-    }
-
-    if (password.length < 6) {
-        return {
-            success: false,
-            message: "Password minimal 6 karakter."
-        };
-    }
-
-    try {
-        const { data, error } = await supabaseDB.auth.signUp({
-            email,
-            password,
-            options: {
-                data: { name }
-            }
-        });
-
-        if (error) {
-            return {
-                success: false,
-                message: error.message
-            };
-        }
-
-        return {
-            success: true,
-            user: data.user,
-            message: data.session
-                ? "Registrasi berhasil. Silakan login."
-                : "Registrasi berhasil. Silakan periksa email untuk konfirmasi."
-        };
-
-    } catch (error) {
-        console.error("Registrasi gagal:", error);
-
-        return {
-            success: false,
-            message: "Terjadi kesalahan saat registrasi."
-        };
-    }
+    if (!email || !password) return { success: false, message: "Email dan password wajib diisi." };
+    const user = getUsers().find(item => item.email.toLowerCase() === email && item.password === String(password));
+    if (!user) return { success: false, message: "Email atau password salah." };
+    saveData(SESSION_KEY, { id: user.id, loginAt: new Date().toISOString() });
+    return { success: true, role: user.role, user: { id: user.id, name: user.name, email: user.email, role: user.role } };
+}
+function logoutUser() { localStorage.removeItem(SESSION_KEY); return true; }
+function createAdminAccount(name, email, password) {
+    name = String(name || "").trim(); email = String(email || "").trim().toLowerCase();
+    if (!name || !email || !password) return { success: false, message: "Semua kolom wajib diisi." };
+    if (String(password).length < 6) return { success: false, message: "Password minimal 6 karakter." };
+    const users = getUsers();
+    if (users.some(user => user.email.toLowerCase() === email)) return { success: false, message: "Email sudah terdaftar." };
+    if (users.some(user => user.role === "admin")) return { success: false, message: "Akun admin sudah dibuat. Silakan login sebagai admin." };
+    users.push({ id: makeId("A"), name, email, password: String(password), role: "admin", createdAt: new Date().toISOString() });
+    saveData(APP_KEY, users);
+    return { success: true, message: "Akun admin berhasil dibuat. Silakan login." };
 }
 
-async function loginUser(email, password) {
-    checkConnection();
-
-    email = String(email || "").trim().toLowerCase();
-
-    if (!email || !password) {
-        return {
-            success: false,
-            message: "Email dan password wajib diisi."
-        };
-    }
-
-    try {
-        const { data, error } =
-            await supabaseDB.auth.signInWithPassword({
-                email,
-                password
-            });
-
-        if (error) {
-    console.error("Login Supabase gagal:", error);
-
-    return {
-        success: false,
-        message: error.message
-    };
+function getEquipmentList() { equipmentData = loadData(EQUIPMENT_KEY, [...defaultEquipmentData]); return equipmentData; }
+function refreshEquipmentData() { return getEquipmentList(); }
+function getEquipment(id) { return getEquipmentList().find(item => String(item.id) === String(id)) || null; }
+function addEquipment(name, category, icon, stock, description = "") {
+    const items = getEquipmentList();
+    if (items.some(item => item.name.toLowerCase() === String(name).toLowerCase())) return null;
+    const item = { id: Math.max(0, ...items.map(x => Number(x.id) || 0)) + 1, name: String(name).trim(), category, icon, stock: Number(stock), description };
+    items.push(item); saveData(EQUIPMENT_KEY, items); equipmentData = items; return item;
+}
+function editEquipment(id, updatedData) {
+    const items = getEquipmentList(); const index = items.findIndex(item => String(item.id) === String(id));
+    if (index < 0) return false;
+    items[index] = { ...items[index], ...updatedData, id: items[index].id, stock: Number(updatedData.stock) };
+    saveData(EQUIPMENT_KEY, items); equipmentData = items; return true;
+}
+function deleteEquipment(id) {
+    const items = getEquipmentList();
+    if (loadData(BOOKING_KEY, []).some(b => String(b.equipmentId) === String(id) && !["Ditolak", "Dikembalikan"].includes(b.status))) return false;
+    const next = items.filter(item => String(item.id) !== String(id));
+    saveData(EQUIPMENT_KEY, next); equipmentData = next; return next.length !== items.length;
 }
 
-        const { data: profile, error: profileError } =
-            await supabaseDB
-                .from("profiles")
-                .select("id, role, name, email")
-                .eq("id", data.user.id)
-                .maybeSingle();
-
-        if (profileError || !profile) {
-            console.error(
-                "Profil pengguna gagal ditemukan:",
-                profileError
-            );
-
-            await supabaseDB.auth.signOut();
-
-            return {
-                success: false,
-                message: "Profil pengguna tidak ditemukan."
-            };
-        }
-
-        return {
-            success: true,
-            role: profile.role,
-            user: {
-                id: data.user.id,
-                name: profile.name,
-                email: profile.email
-            }
-        };
-
-    } catch (error) {
-        console.error("Login gagal:", error);
-
-        return {
-            success: false,
-            message: "Tidak dapat terhubung ke server. Periksa koneksi internet."
-        };
-    }
+function getAllBookings() { return loadData(BOOKING_KEY, []).slice().sort((a,b) => new Date(b.createdAt || 0) - new Date(a.createdAt || 0)); }
+function getMyBookings() { const user = getCurrentUser(); return user ? getAllBookings().filter(item => String(item.userId) === String(user.id)) : []; }
+function createBooking(equipmentId, date, duration, purpose) {
+    const user = getCurrentUser();
+    if (!user) return { success: false, message: "Silakan login terlebih dahulu." };
+    if (user.role !== "mahasiswa") return { success: false, message: "Hanya mahasiswa yang dapat mengajukan peminjaman." };
+    if (!date || !duration || !String(purpose || "").trim()) return { success: false, message: "Lengkapi semua data peminjaman." };
+    const equipment = getEquipment(equipmentId);
+    if (!equipment) return { success: false, message: "Peralatan tidak ditemukan." };
+    if (Number(equipment.stock) <= 0) return { success: false, message: "Stok peralatan sedang habis." };
+    const booking = { id: makeId("P"), equipmentId: equipment.id, equipment: equipment.name, equipment_name: equipment.name, user: user.name, email: user.email, userId: user.id, userName: user.name, userEmail: user.email, user_name: user.name, user_email: user.email, date, borrowing_date: date, duration: String(duration), purpose: String(purpose).trim(), status: "Menunggu", createdAt: new Date().toISOString(), created_at: new Date().toISOString() };
+    const bookings = loadData(BOOKING_KEY, []); bookings.push(booking); saveData(BOOKING_KEY, bookings);
+    return { success: true, booking };
 }
-
-async function logoutUser() {
-    checkConnection();
-
-    const { error } = await supabaseDB.auth.signOut();
-
-    if (error) {
-        console.error("Logout gagal:", error);
-        return false;
+function updateBookingStatus(id, status) {
+    const bookings = loadData(BOOKING_KEY, []); const index = bookings.findIndex(item => String(item.id) === String(id));
+    if (index < 0) return false;
+    const oldStatus = bookings[index].status;
+    if (oldStatus === status) return true;
+    const equipment = getEquipment(bookings[index].equipmentId);
+    if (status === "Disetujui" && oldStatus !== "Disetujui") {
+        if (!equipment || Number(equipment.stock) < 1) return false;
+        equipment.stock = Number(equipment.stock) - 1; saveData(EQUIPMENT_KEY, getEquipmentList());
     }
-
-    return true;
+    if (status === "Dikembalikan" && oldStatus !== "Dikembalikan" && equipment) {
+        equipment.stock = Number(equipment.stock) + 1; saveData(EQUIPMENT_KEY, getEquipmentList());
+    }
+    bookings[index].status = status; bookings[index].updatedAt = new Date().toISOString();
+    saveData(BOOKING_KEY, bookings); return true;
 }
-
-async function getEquipmentList() {
-    checkConnection();
-
-    const { data, error } = await supabaseDB
-        .from("equipment")
-        .select("*")
-        .order("id");
-
-    if (error) {
-        console.error("Gagal mengambil peralatan:", error);
-        return [];
-    }
-
-    equipmentData = data || [];
-
-    return equipmentData;
+function createReturnRequest(bookingId, date, condition, notes = "") {
+    const user = getCurrentUser(); if (!user || user.role !== "mahasiswa") return { success: false, message: "Silakan login sebagai mahasiswa." };
+    const bookings = loadData(BOOKING_KEY, []); const index = bookings.findIndex(b => String(b.id) === String(bookingId) && String(b.userId) === String(user.id));
+    if (index < 0) return { success: false, message: "Data peminjaman tidak ditemukan." };
+    const booking = bookings[index];
+    if (booking.status !== "Disetujui" && booking.status !== "Diterima") return { success: false, message: "Peminjaman belum dapat dikembalikan." };
+    const returns = loadData(RETURN_KEY, []);
+    if (returns.some(item => String(item.booking_id) === String(bookingId))) return { success: false, message: "Pengajuan pengembalian sudah pernah dibuat." };
+    const request = { id: makeId("R"), booking_id: booking.id, return_date: date, condition, notes, status: "Menunggu", created_at: new Date().toISOString() };
+    returns.push(request); saveData(RETURN_KEY, returns);
+    booking.status = "Menunggu Pengembalian"; booking.returnRequest = { date, condition, notes }; booking.updatedAt = new Date().toISOString();
+    saveData(BOOKING_KEY, bookings);
+    return { success: true, request };
 }
-
-async function refreshEquipmentData() {
-    return await getEquipmentList();
+function getAllReturns() { return loadData(RETURN_KEY, []).filter(item => item.status === "Menunggu"); }
+function saveInspection(bookingId, condition, notes, date) {
+    const user = getCurrentUser(); if (!user || user.role !== "admin") return null;
+    const inspections = loadData(INSPECTION_KEY, []);
+    if (inspections.some(item => String(item.bookingId) === String(bookingId))) return null;
+    const inspection = { bookingId, condition, notes, date, inspectedBy: user.email, createdAt: new Date().toISOString() };
+    inspections.push(inspection); saveData(INSPECTION_KEY, inspections);
+    const bookings = loadData(BOOKING_KEY, []); const index = bookings.findIndex(item => String(item.id) === String(bookingId));
+    if (index < 0 || bookings[index].status !== "Menunggu Pengembalian") return null;
+    bookings[index].inspection = inspection; bookings[index].status = "Dikembalikan"; bookings[index].updatedAt = new Date().toISOString(); saveData(BOOKING_KEY, bookings);
+    const returns = loadData(RETURN_KEY, []); const r = returns.find(item => String(item.booking_id) === String(bookingId)); if (r) r.status = "Diterima"; saveData(RETURN_KEY, returns);
+    const equipment = getEquipment(bookings[index].equipmentId); if (equipment) { equipment.stock = Number(equipment.stock) + 1; saveData(EQUIPMENT_KEY, getEquipmentList()); }
+    return inspection;
 }
-
-async function getEquipment(id) {
-    checkConnection();
-
-    const { data, error } = await supabaseDB
-        .from("equipment")
-        .select("*")
-        .eq("id", id)
-        .maybeSingle();
-
-    if (error) {
-        console.error("Gagal mengambil detail peralatan:", error);
-        return null;
-    }
-
-    return data;
-}
-
-async function createBooking(equipmentId, date, duration, purpose) {
-    checkConnection();
-
-    const user = await getCurrentUser();
-
-    if (!user) {
-        return {
-            success: false,
-            message: "Silakan login terlebih dahulu."
-        };
-    }
-
-    if (user.role !== "mahasiswa") {
-        return {
-            success: false,
-            message: "Hanya mahasiswa yang dapat mengajukan peminjaman."
-        };
-    }
-
-    if (!date || !duration || !purpose) {
-        return {
-            success: false,
-            message: "Lengkapi semua data peminjaman."
-        };
-    }
-
-    const equipment = await getEquipment(equipmentId);
-
-    if (!equipment) {
-        return {
-            success: false,
-            message: "Peralatan tidak ditemukan."
-        };
-    }
-
-    if (Number(equipment.stock) <= 0) {
-        return {
-            success: false,
-            message: "Stok peralatan sedang habis."
-        };
-    }
-
-    const { data, error } = await supabaseDB
-        .from("bookings")
-        .insert({
-            user_id: user.id,
-            equipment_id: equipment.id,
-            equipment_name: equipment.name,
-            user_name: user.name,
-            user_email: user.email,
-            borrowing_date: date,
-            duration: String(duration),
-            purpose: purpose,
-            status: "Menunggu"
-        })
-        .select()
-        .single();
-
-    if (error) {
-        console.error("Gagal membuat peminjaman:", error);
-
-        return {
-            success: false,
-            message: error.message
-        };
-    }
-
-    return {
-        success: true,
-        booking: mapBooking(data)
-    };
-}
-
-function mapBooking(booking) {
-    return {
-        id: booking.id,
-        equipmentId: booking.equipment_id,
-        equipment: booking.equipment_name,
-        equipment_name: booking.equipment_name,
-        user: booking.user_name,
-        email: booking.user_email,
-        userId: booking.user_id,
-        userName: booking.user_name,
-        userEmail: booking.user_email,
-        user_name: booking.user_name,
-        user_email: booking.user_email,
-        date: booking.borrowing_date,
-        borrowing_date: booking.borrowing_date,
-        duration: booking.duration,
-        purpose: booking.purpose,
-        status: booking.status,
-        createdAt: booking.created_at,
-        created_at: booking.created_at
-    };
-}
-
-async function getMyBookings() {
-    checkConnection();
-
-    const user = await getCurrentUser();
-
-    if (!user) {
-        return [];
-    }
-
-    const { data, error } = await supabaseDB
-        .from("bookings")
-        .select("*")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false });
-
-    if (error) {
-        console.error("Gagal mengambil peminjaman:", error);
-        return [];
-    }
-
-    return (data || []).map(mapBooking);
-}
-
-async function getAllBookings() {
-    checkConnection();
-
-    const user = await getCurrentUser();
-
-    if (!user || user.role !== "admin") {
-        console.error("Hanya admin yang dapat melihat semua peminjaman.");
-        return [];
-    }
-
-    const { data, error } = await supabaseDB
-        .from("bookings")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-    if (error) {
-        console.error("Gagal mengambil semua peminjaman:", error);
-        return [];
-    }
-
-    return (data || []).map(mapBooking);
-}
-
-async function updateBookingStatus(id, status) {
-    checkConnection();
-
-    const { error } = await supabaseDB
-        .from("bookings")
-        .update({
-            status: status,
-            updated_at: new Date().toISOString()
-        })
-        .eq("id", id);
-
-    if (error) {
-        console.error("Gagal memperbarui status peminjaman:", error);
-        return false;
-    }
-
-    return true;
-}
-
-async function addEquipment(name, category, icon, stock, description = "") {
-    checkConnection();
-
-    const { data, error } = await supabaseDB
-        .from("equipment")
-        .insert({
-            name,
-            category,
-            icon,
-            stock: Number(stock),
-            description
-        })
-        .select()
-        .single();
-
-    if (error) {
-        console.error("Gagal menambahkan peralatan:", error);
-        return null;
-    }
-
-    return data;
-}
-
-async function editEquipment(id, updatedData) {
-    checkConnection();
-
-    const { error } = await supabaseDB
-        .from("equipment")
-        .update({
-            name: updatedData.name,
-            category: updatedData.category,
-            icon: updatedData.icon,
-            stock: Number(updatedData.stock),
-            description: updatedData.description || ""
-        })
-        .eq("id", id);
-
-    if (error) {
-        console.error("Gagal mengubah peralatan:", error);
-        return false;
-    }
-
-    return true;
-}
-
-async function deleteEquipment(id) {
-    checkConnection();
-
-    const { error } = await supabaseDB
-        .from("equipment")
-        .delete()
-        .eq("id", id);
-
-    if (error) {
-        console.error("Gagal menghapus peralatan:", error);
-        return false;
-    }
-
-    return true;
-}
-
-async function saveInspection(bookingId, condition, notes, date) {
-    checkConnection();
-
-    const user = await getCurrentUser();
-
-    if (!user || user.role !== "admin") {
-        return null;
-    }
-
-    const { data, error } = await supabaseDB
-        .from("inspections")
-        .upsert({
-            booking_id: bookingId,
-            admin_id: user.id,
-            condition,
-            notes,
-            inspection_date: date
-        }, {
-            onConflict: "booking_id"
-        })
-        .select()
-        .single();
-
-    if (error) {
-        console.error("Gagal menyimpan pemeriksaan:", error);
-        return null;
-    }
-
-    const { error: returnError } = await supabaseDB
-        .from("returns")
-        .update({
-            status: "Diterima"
-        })
-        .eq("booking_id", bookingId);
-
-    if (returnError) {
-        console.error("Gagal memperbarui pengajuan pengembalian:", returnError);
-        return null;
-    }
-
-    const statusUpdated = await updateBookingStatus(
-        bookingId,
-        "Dikembalikan"
-    );
-
-    if (!statusUpdated) {
-        return null;
-    }
-
-    return data;
-}
-
-async function getInspections() {
-    checkConnection();
-
-    const { data, error } = await supabaseDB
-        .from("inspections")
-        .select("*")
-        .order("inspection_date", { ascending: false });
-
-    if (error) {
-        console.error("Gagal mengambil pemeriksaan:", error);
-        return [];
-    }
-
-    return data || [];
-}
-
-async function getMyNotifications() {
-    checkConnection();
-
-    const user = await getCurrentUser();
-
-    if (!user) {
-        return [];
-    }
-
-    const { data, error } = await supabaseDB
-        .from("notifications")
-        .select("*")
-        .eq("user_id", user.id)
-        .order("created_at", { ascending: false });
-
-    if (error) {
-        console.error("Gagal mengambil notifikasi:", error);
-        return [];
-    }
-
-    return data || [];
-}
-
-async function createNotification(userId, title, message) {
-    checkConnection();
-
-    const { data, error } = await supabaseDB
-        .from("notifications")
-        .insert({
-            user_id: userId,
-            title,
-            message
-        })
-        .select()
-        .single();
-
-    if (error) {
-        console.error("Gagal membuat notifikasi:", error);
-        return null;
-    }
-
-    return data;
-}
-
-async function markNotificationRead(id) {
-    checkConnection();
-
-    const { error } = await supabaseDB
-        .from("notifications")
-        .update({
-            is_read: true
-        })
-        .eq("id", id);
-
-    if (error) {
-        console.error("Gagal memperbarui notifikasi:", error);
-        return false;
-    }
-
-    return true;
-}
-
-function showMessage(message) {
-    alert(message);
-}
-
-async function createAdminAccount() {
-    return {
-        success: false,
-        message: "Akun admin harus dibuat melalui Supabase Auth dan role admin ditetapkan secara aman di database."
-    };
-}
+function getInspections() { return loadData(INSPECTION_KEY, []); }
+function getMyNotifications() { const user = getCurrentUser(); return user ? loadData(NOTIFICATION_KEY, []).filter(n => String(n.userId) === String(user.id)) : []; }
+function createNotification(userId, title, message) { const list = loadData(NOTIFICATION_KEY, []); const item = { id: makeId("N"), userId, title, message, is_read: false, created_at: new Date().toISOString() }; list.push(item); saveData(NOTIFICATION_KEY, list); return item; }
+function markNotificationRead(id) { const list = loadData(NOTIFICATION_KEY, []); const item = list.find(n => String(n.id) === String(id)); if (!item) return false; item.is_read = true; saveData(NOTIFICATION_KEY, list); return true; }
+function showMessage(message) { alert(message); }

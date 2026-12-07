@@ -283,10 +283,12 @@
 
         <div class="result-heading">
             <h3>Semua Peralatan</h3>
-            <span class="result-count" id="resultCount"></span>
+            <span class="result-count" id="resultCount">Memuat...</span>
         </div>
 
-        <div class="equipment-grid" id="equipmentList"></div>
+        <div class="equipment-grid" id="equipmentList">
+            <div class="empty-result">Sedang mengambil data peralatan...</div>
+        </div>
 
     </main>
 
@@ -313,7 +315,6 @@
     </nav>
 
 </div>
-
 <script src="../static/js/app.js"></script>
 
 <script>
@@ -324,6 +325,7 @@ const resultCount = document.getElementById("resultCount");
 
 let selectedCategory = "Semua";
 
+
 const equipmentPhotos = {
     "Laptop": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",
     "Tablet": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600",
@@ -333,7 +335,7 @@ const equipmentPhotos = {
     "Keyboard": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600",
     "Mouse": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=600",
     "Speaker": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600",
-    "Flashdisk": "https://media.verbatim.com.au/wp-content/uploads/2025/04/01141939/32040-32041-32042-32043-Dynamic-scaled.jpg",
+    "Flashdisk": "https://media.verbatim.com.au/wp-content/uploads/2025/04/01141939/32040-32041-32042-Dynamic-scaled.jpg",
     "USB Hub": "https://sabrent.com/cdn/shop/products/Main-LongCable2_2048x.jpg?v=1635797947",
     "Adaptor": "https://static-01.daraz.com.np/p/590e5893df9dd4ad8e94454ec75e9ee0.jpg"
 };
@@ -341,10 +343,19 @@ const equipmentPhotos = {
 const fallbackPhoto =
     "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600";
 
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
 function getEquipmentPhoto(name) {
     const normalizedName = String(name || "").trim().toLowerCase();
 
-    // Deteksi USB Hub termasuk variasi penulisan nama
     if (
         normalizedName.includes("usb") &&
         normalizedName.includes("hub")
@@ -364,7 +375,7 @@ function getEquipmentPhoto(name) {
 function renderEquipment() {
     const keyword = searchInput.value.trim().toLowerCase();
 
-    const filtered = getEquipmentList().filter(item => {
+    const filtered = equipmentData.filter(item => {
         const itemName = String(item.name || "");
         const itemCategory = String(item.category || "");
 
@@ -403,18 +414,18 @@ function renderEquipment() {
                 <img
                     class="equipment-photo"
                     src="${photo}"
-                    alt="${item.name}"
+                    alt="${escapeHTML(item.name)}"
                     loading="lazy"
                     onerror="this.onerror=null;this.src='${fallbackPhoto}'"
                 >
 
                 <div class="equipment-info">
-                    <h3>${item.name}</h3>
-                    <p class="equipment-category">${item.category}</p>
+                    <h3>${escapeHTML(item.name)}</h3>
+                    <p class="equipment-category">${escapeHTML(item.category)}</p>
 
                     <p class="stock-label ${isAvailable ? "stock-available" : "stock-empty"}">
                         ${isAvailable
-                            ? "Stok tersedia: " + item.stock + " unit"
+                            ? "Stok tersedia: " + escapeHTML(item.stock) + " unit"
                             : "Stok sedang habis"}
                     </p>
 
@@ -430,6 +441,39 @@ function renderEquipment() {
     }).join("");
 }
 
+async function loadEquipment() {
+    try {
+        equipmentList.innerHTML = `
+            <div class="empty-result">Sedang mengambil data peralatan...</div>
+        `;
+
+        equipmentData = await getEquipmentList();
+
+        renderEquipment();
+
+    } catch (error) {
+        console.error("Gagal memuat peralatan:", error);
+
+        resultCount.textContent = "Gagal memuat";
+
+        equipmentList.innerHTML = `
+            <div class="empty-result">
+                <strong>Data peralatan gagal dimuat.</strong>
+                <p style="margin-top:6px;">
+                    Silakan coba muat ulang halaman.
+                </p>
+                <button
+                    onclick="loadEquipment()"
+                    class="detail-button"
+                    style="border:none;margin-top:12px;width:100%;cursor:pointer;"
+                >
+                    Coba Lagi
+                </button>
+            </div>
+        `;
+    }
+}
+
 filterButtons.forEach(button => {
     button.addEventListener("click", () => {
         filterButtons.forEach(item => item.classList.remove("active"));
@@ -443,7 +487,7 @@ filterButtons.forEach(button => {
 
 searchInput.addEventListener("input", renderEquipment);
 
-renderEquipment();
+loadEquipment();
 </script>
 
 </body>

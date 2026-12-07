@@ -4,11 +4,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Permintaan Peminjaman - PinjamIn</title>
+    <title>Permintaan Peminjaman - PinjamIn Admin</title>
+
     <link rel="stylesheet" href="../../static/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
     <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #F4F7FB;
+            font-family: 'Inter', sans-serif;
+        }
+
         .page-heading {
             margin-bottom: 22px;
         }
@@ -39,6 +49,33 @@
             margin: 5px 0;
         }
 
+        .summary-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 22px;
+        }
+
+        .mini-card {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 14px;
+            padding: 15px;
+        }
+
+        .mini-label {
+            color: #64748B;
+            font-size: 11px;
+        }
+
+        .mini-number {
+            margin-top: 6px;
+            color: #1E293B;
+            font-family: 'Poppins', sans-serif;
+            font-size: 22px;
+            font-weight: 700;
+        }
+
         .filter-card {
             background: white;
             border: 1px solid #E2E8F0;
@@ -57,7 +94,6 @@
 
         .filter-card select {
             width: 100%;
-            box-sizing: border-box;
             padding: 12px;
             border: 1px solid #CBD5E1;
             border-radius: 10px;
@@ -110,8 +146,9 @@
             display: inline-block;
             padding: 6px 10px;
             border-radius: 20px;
-            font-size: 11px;
-            font-weight: 600;
+            font-size: 10px;
+            font-weight: 700;
+            text-align: center;
         }
 
         .status-pending {
@@ -127,6 +164,16 @@
         .status-rejected {
             color: #B91C1C;
             background: #FEE2E2;
+        }
+
+        .status-return {
+            color: #1D4ED8;
+            background: #DBEAFE;
+        }
+
+        .status-completed {
+            color: #047857;
+            background: #D1FAE5;
         }
 
         .status-other {
@@ -172,11 +219,10 @@
         .request-actions button,
         .request-actions a {
             width: 100%;
-            box-sizing: border-box;
             text-align: center;
             text-decoration: none;
             border-radius: 10px;
-            padding: 11px;
+            padding: 12px;
             font-family: 'Inter', sans-serif;
             font-size: 13px;
             font-weight: 600;
@@ -224,6 +270,7 @@
         .empty-state p {
             color: #94A3B8;
             font-size: 12px;
+            line-height: 1.6;
         }
 
         .result-label {
@@ -233,56 +280,85 @@
         }
     </style>
 </head>
+
 <body>
 
 <div class="app">
+
     <header class="header">
         <div class="logo">PinjamIn Admin</div>
         <a href="profile.html" style="text-decoration:none;font-size:23px;">👤</a>
     </header>
 
     <main class="content">
+
         <div class="page-heading">
             <p class="subtitle">MANAJEMEN PEMINJAMAN</p>
             <h2 class="title">Permintaan Peminjaman</h2>
-            <p class="subtitle">Periksa dan kelola permintaan dari mahasiswa.</p>
+            <p class="subtitle">
+                Periksa dan kelola seluruh aktivitas peminjaman mahasiswa.
+            </p>
         </div>
 
         <div class="summary-card">
-            <div class="summary-label">Permintaan Menunggu Persetujuan</div>
+            <div class="summary-label">Menunggu Persetujuan</div>
             <div class="summary-number" id="pendingCount">0</div>
-            <div class="summary-label">Permintaan membutuhkan pemeriksaan admin</div>
+            <div class="summary-label">
+                Permintaan membutuhkan pemeriksaan admin
+            </div>
+        </div>
+
+        <div class="summary-info">
+            <div class="mini-card">
+                <div class="mini-label">Menunggu Pengembalian</div>
+                <div class="mini-number" id="returnCount">0</div>
+            </div>
+
+            <div class="mini-card">
+                <div class="mini-label">Sudah Dikembalikan</div>
+                <div class="mini-number" id="completedCount">0</div>
+            </div>
         </div>
 
         <div class="filter-card">
             <label for="filter">Filter Status Permintaan</label>
+
             <select id="filter">
                 <option value="Semua">Semua Permintaan</option>
                 <option value="Menunggu">Menunggu</option>
                 <option value="Disetujui">Disetujui</option>
                 <option value="Ditolak">Ditolak</option>
+                <option value="Menunggu Pengembalian">Menunggu Pengembalian</option>
+                <option value="Dikembalikan">Dikembalikan</option>
             </select>
         </div>
 
-        <p class="result-label" id="resultCount">Memuat permintaan...</p>
+        <p class="result-label" id="resultCount">
+            Memuat permintaan...
+        </p>
 
         <div id="requestList"></div>
+
     </main>
 
     <nav class="bottom-nav">
         <a href="dashboard.html" class="nav-item">
             <span class="nav-icon">🏠</span>Dashboard
         </a>
+
         <a href="equipment.html" class="nav-item">
             <span class="nav-icon">💻</span>Peralatan
         </a>
+
         <a href="requests.html" class="nav-item active">
             <span class="nav-icon">📋</span>Permintaan
         </a>
+
         <a href="profile.html" class="nav-item">
             <span class="nav-icon">👤</span>Profil
         </a>
     </nav>
+
 </div>
 
 <script src="../../static/js/app.js"></script>
@@ -298,20 +374,42 @@ const requestList = document.getElementById("requestList");
 const filter = document.getElementById("filter");
 
 function getStatusClass(status) {
-    if (status === "Menunggu") return "status-pending";
-    if (status === "Disetujui") return "status-approved";
-    if (status === "Ditolak") return "status-rejected";
-    return "status-other";
+    switch (status) {
+        case "Menunggu":
+            return "status-pending";
+
+        case "Disetujui":
+            return "status-approved";
+
+        case "Ditolak":
+            return "status-rejected";
+
+        case "Menunggu Pengembalian":
+            return "status-return";
+
+        case "Dikembalikan":
+            return "status-completed";
+
+        default:
+            return "status-other";
+    }
 }
 
 function renderRequests() {
     const allBookings = getAllBookings() || [];
 
-    const pending = allBookings.filter(item =>
-        item.status === "Menunggu"
-    );
+    document.getElementById("pendingCount").textContent =
+        allBookings.filter(item => item.status === "Menunggu").length;
 
-    document.getElementById("pendingCount").textContent = pending.length;
+    document.getElementById("returnCount").textContent =
+        allBookings.filter(item =>
+            item.status === "Menunggu Pengembalian"
+        ).length;
+
+    document.getElementById("completedCount").textContent =
+        allBookings.filter(item =>
+            item.status === "Dikembalikan"
+        ).length;
 
     const selected = filter.value;
 
@@ -338,17 +436,21 @@ function renderRequests() {
 
         const equipmentName = equipment
             ? equipment.name
-            : "Peralatan tidak ditemukan";
+            : (item.equipment || "Peralatan tidak ditemukan");
 
         const equipmentIcon = equipment
             ? equipment.icon
             : "📦";
 
-        const studentName = item.userName || item.name || "Mahasiswa";
-        const studentEmail = item.userEmail || item.email || "-";
+        const studentName =
+            item.userName || item.user || item.name || "Mahasiswa";
+
+        const studentEmail =
+            item.userEmail || item.email || "-";
 
         return `
             <div class="request-card">
+
                 <div class="request-top">
                     <div class="equipment-icon">${equipmentIcon}</div>
 
@@ -358,11 +460,12 @@ function renderRequests() {
                     </div>
 
                     <span class="status-badge ${getStatusClass(item.status)}">
-                        ${item.status}
+                        ${item.status || "Tidak diketahui"}
                     </span>
                 </div>
 
                 <div class="request-info">
+
                     <div class="info-row">
                         <span class="info-label">Nama Peminjam</span>
                         <span class="info-value">${studentName}</span>
@@ -387,9 +490,11 @@ function renderRequests() {
                         <span class="info-label">Keperluan</span>
                         <span class="info-value">${item.purpose || "-"}</span>
                     </div>
+
                 </div>
 
                 <div class="request-actions">
+
                     <a class="detail-button"
                        href="request-detail.html?id=${encodeURIComponent(item.id)}">
                         Lihat Detail
@@ -406,7 +511,9 @@ function renderRequests() {
                             ✕ Tolak Permintaan
                         </button>
                     ` : ""}
+
                 </div>
+
             </div>
         `;
     }).join("");
@@ -419,7 +526,7 @@ function approveRequest(id) {
 
     const success = updateBookingStatus(id, "Disetujui");
 
-    if (success === false) {
+    if (!success) {
         alert("Gagal memperbarui status permintaan.");
         return;
     }
@@ -435,7 +542,7 @@ function rejectRequest(id) {
 
     const success = updateBookingStatus(id, "Ditolak");
 
-    if (success === false) {
+    if (!success) {
         alert("Gagal memperbarui status permintaan.");
         return;
     }

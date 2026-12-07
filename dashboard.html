@@ -304,7 +304,7 @@
     <header class="dashboard-header">
         <div>
             <p class="welcome-label">Selamat datang,</p>
-            <h2 class="user-name" id="userName">Mahasiswa</h2>
+            <h2 class="user-name" id="userName">Memuat...</h2>
         </div>
 
         <div class="header-actions">
@@ -315,10 +315,7 @@
     <main class="content">
 
         <section class="hero-banner">
-            <img
-                src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=1000"
-                alt="Suasana mahasiswa di lingkungan kampus"
-            >
+            
 
             <div class="hero-overlay"></div>
 
@@ -371,14 +368,20 @@
             <a href="pages/equipment.html" class="section-link">Lihat semua</a>
         </div>
 
-        <div class="equipment-grid" id="equipmentList"></div>
+        <div class="equipment-grid" id="equipmentList">
+            <div class="empty-card" style="grid-column:1/-1;">
+                Memuat peralatan...
+            </div>
+        </div>
 
         <div class="section-heading">
             <h3>Peminjaman Terbaru</h3>
             <a href="pages/history.html" class="section-link">Lihat riwayat</a>
         </div>
 
-        <div id="recentBookings"></div>
+        <div id="recentBookings">
+            <div class="empty-card">Memuat riwayat peminjaman...</div>
+        </div>
 
     </main>
 
@@ -405,112 +408,141 @@
     </nav>
 
 </div>
-
 <script src="static/js/app.js"></script>
 
 <script>
-const user = getCurrentUser();
-
-if (!user || user.role !== "mahasiswa") {
-    window.location.href = "pages/login.html";
-} else {
-    document.getElementById("userName").textContent = user.name;
-}
-
-// Foto berdasarkan nama peralatan
 const equipmentPhotos = {
     "Laptop": "https://images.unsplash.com/photo-1496181133206-80ce9b88a853?w=600",
     "Tablet": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=600",
     "Kalkulator": "https://images.unsplash.com/photo-1587145820266-a5951ee6f620?w=600",
     "Proyektor": "https://images.unsplash.com/photo-1528395874238-34ebe249b3f2?w=600",
-
-    // Pointer presentasi
     "Pointer": "https://resource.logitech.com/w_544%2Ch_466%2Car_7%3A6%2Cc_pad%2Cq_auto%2Cf_auto%2Cdpr_1.0/d_transparent.gif/content/dam/logitech/en/products/presenters/r400/gallery/r400-comparison.png",
-
     "Keyboard": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=600",
     "Mouse": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=600",
     "Speaker": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=600",
-
-    // Flashdisk
     "Flashdisk": "https://images.unsplash.com/photo-1493946947703-a0e68b050bee?w=600",
-
-    // USB dan kabel USB
     "USB": "https://images.unsplash.com/photo-1619459072761-496c0812331b?w=600",
     "Kabel USB": "https://images.unsplash.com/photo-1619459072761-496c0812331b?w=600",
-
-    // Adaptor
     "Adaptor": "https://images.unsplash.com/photo-1706290134049-c5c72d24146a?w=600",
     "Adapter": "https://images.unsplash.com/photo-1706290134049-c5c72d24146a?w=600",
-
     "USB Hub": "https://images.unsplash.com/photo-1625842268584-8f3296236761?w=600"
 };
 
 const fallbackPhoto =
     "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=600";
 
-// Menampilkan peralatan
-const equipmentList = document.getElementById("equipmentList");
-
-const availableEquipment = getEquipmentList()
-    .filter(item => Number(item.stock) > 0)
-    .slice(0, 4);
-
-if (availableEquipment.length === 0) {
-    equipmentList.innerHTML = `
-        <div class="empty-card" style="grid-column:1/-1;">
-            Belum ada peralatan tersedia.
-        </div>
-    `;
-} else {
-    equipmentList.innerHTML = availableEquipment.map(item => `
-        <article class="equipment-card">
-            <img
-                class="equipment-photo"
-                src="${equipmentPhotos[item.name] || fallbackPhoto}"
-                alt="${item.name}"
-                loading="lazy"
-                onerror="this.onerror=null;this.src='${fallbackPhoto}'"
-            >
-
-            <div class="equipment-info">
-                <h3>${item.name}</h3>
-                <p class="equipment-category">${item.category}</p>
-                <p class="stock-label">Stok: ${item.stock} unit</p>
-
-                <a
-                    href="pages/detail.html?id=${encodeURIComponent(item.id)}"
-                    class="detail-button"
-                >
-                    Lihat Detail
-                </a>
-            </div>
-        </article>
-    `).join("");
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
 }
 
-// Menampilkan peminjaman terbaru
-const recentBookings = document.getElementById("recentBookings");
+async function loadDashboard() {
+    const userName = document.getElementById("userName");
+    const equipmentList = document.getElementById("equipmentList");
+    const recentBookings = document.getElementById("recentBookings");
 
-const bookings = getMyBookings().slice(-3).reverse();
+    try {
+        const user = await getCurrentUser();
 
-if (bookings.length === 0) {
-    recentBookings.innerHTML = `
-        <div class="empty-card">
-            Belum ada aktivitas peminjaman.
-        </div>
-    `;
-} else {
-    recentBookings.innerHTML = bookings.map(item => `
-        <div class="booking-card">
-            <div>
-                <p class="booking-name">${item.equipment}</p>
-                <p class="booking-date">${item.date}</p>
+        if (!user || user.role !== "mahasiswa") {
+            window.location.href = "pages/login.html";
+            return;
+        }
+
+        userName.textContent = user.name;
+
+        const equipment = await getEquipmentList();
+
+        const availableEquipment = equipment
+            .filter(item => Number(item.stock) > 0)
+            .slice(0, 4);
+
+        if (availableEquipment.length === 0) {
+            equipmentList.innerHTML = `
+                <div class="empty-card" style="grid-column:1/-1;">
+                    Belum ada peralatan tersedia.
+                </div>
+            `;
+        } else {
+            equipmentList.innerHTML = availableEquipment.map(item => {
+                const name = escapeHTML(item.name);
+                const category = escapeHTML(item.category);
+                const stock = Number(item.stock);
+                const photo = equipmentPhotos[item.name] || fallbackPhoto;
+
+                return `
+                    <article class="equipment-card">
+                        <img
+                            class="equipment-photo"
+                            src="${photo}"
+                            alt="${name}"
+                            loading="lazy"
+                            onerror="this.onerror=null;this.src='${fallbackPhoto}'"
+                        >
+
+                        <div class="equipment-info">
+                            <h3>${name}</h3>
+                            <p class="equipment-category">${category}</p>
+                            <p class="stock-label">Stok: ${stock} unit</p>
+
+                            <a
+                                href="pages/detail.html?id=${encodeURIComponent(item.id)}"
+                                class="detail-button"
+                            >
+                                Lihat Detail
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join("");
+        }
+
+        const bookings = await getMyBookings();
+
+        const recent = bookings.slice(0, 3);
+
+        if (recent.length === 0) {
+            recentBookings.innerHTML = `
+                <div class="empty-card">
+                    Belum ada aktivitas peminjaman.
+                </div>
+            `;
+        } else {
+            recentBookings.innerHTML = recent.map(item => `
+                <div class="booking-card">
+                    <div>
+                        <p class="booking-name">${escapeHTML(item.equipment)}</p>
+                        <p class="booking-date">${escapeHTML(item.date)}</p>
+                    </div>
+
+                    <span class="booking-status">${escapeHTML(item.status)}</span>
+                </div>
+            `).join("");
+        }
+
+    } catch (error) {
+        console.error("Dashboard error:", error);
+
+        equipmentList.innerHTML = `
+            <div class="empty-card" style="grid-column:1/-1;">
+                Gagal memuat peralatan. Periksa koneksi database.
             </div>
+        `;
 
-            <span class="booking-status">${item.status}</span>
-        </div>
-    `).join("");
+        recentBookings.innerHTML = `
+            <div class="empty-card">
+                Gagal memuat riwayat peminjaman.
+            </div>
+        `;
+    }
 }
+
+loadDashboard();
 </script>
 
 </body>

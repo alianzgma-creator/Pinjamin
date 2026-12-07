@@ -110,6 +110,7 @@
         .booking-item p {
             color: #64748B;
             font-size: 12px;
+            overflow-wrap: anywhere;
         }
 
         .info-row {
@@ -133,6 +134,7 @@
             color: #334155;
             font-weight: 600;
             text-align: right;
+            overflow-wrap: anywhere;
         }
 
         .approved-label {
@@ -140,6 +142,16 @@
             padding: 5px 9px;
             background: #DCFCE7;
             color: #15803D;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .pending-label {
+            display: inline-block;
+            padding: 5px 9px;
+            background: #FEF3C7;
+            color: #B45309;
             border-radius: 20px;
             font-size: 10px;
             font-weight: 700;
@@ -158,7 +170,6 @@
         }
 
         .form-group input,
-        .form-group select,
         .form-group textarea {
             width: 100%;
             box-sizing: border-box;
@@ -173,7 +184,6 @@
         }
 
         .form-group input:focus,
-        .form-group select:focus,
         .form-group textarea:focus {
             border-color: #2563EB;
             box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
@@ -227,8 +237,9 @@
             cursor: pointer;
         }
 
-        .submit-button:hover {
-            background: #1D4ED8;
+        .submit-button:disabled {
+            background: #94A3B8;
+            cursor: not-allowed;
         }
 
         .notice {
@@ -297,7 +308,7 @@
             <p class="page-description">Memuat informasi peminjaman...</p>
         </div>
 
-        <form id="returnForm" class="return-card">
+        <form id="returnForm" class="return-card" style="display:none;">
 
             <h3 class="card-title">Informasi Pengembalian</h3>
 
@@ -348,20 +359,18 @@
                     placeholder="Tambahkan catatan jika diperlukan..."
                 ></textarea>
 
-                <p class="form-hint">
-                    Catatan bersifat opsional.
-                </p>
+                <p class="form-hint">Catatan bersifat opsional.</p>
             </div>
 
-            <button type="submit" class="submit-button">
+            <button type="submit" class="submit-button" id="submitButton">
                 Kirim Pengajuan Pengembalian →
             </button>
 
             <div class="notice">
                 <span>ⓘ</span>
                 <span>
-                    Pengembalian akan diperiksa oleh admin sebelum status
-                    peminjaman dinyatakan selesai.
+                    Setelah dikirim, admin akan memeriksa pengembalian.
+                    Status peminjaman baru menjadi selesai setelah disetujui admin.
                 </span>
             </div>
 
@@ -369,49 +378,61 @@
 
     </main>
 </div>
-
 <script src="../static/js/app.js"></script>
 
 <script>
-const user = getCurrentUser();
-
-if (!user || user.role !== "mahasiswa") {
-    window.location.href = "login.html";
-}
-
 const params = new URLSearchParams(window.location.search);
 const bookingId = params.get("id");
-
-const booking = getMyBookings().find(
-    item => String(item.id) === String(bookingId)
-);
 
 const bookingInfo = document.getElementById("bookingInfo");
 const returnForm = document.getElementById("returnForm");
 const dateInput = document.getElementById("date");
+const submitButton = document.getElementById("submitButton");
 
-const today = new Date();
+let currentBooking = null;
+let currentUser = null;
+let submitting = false;
 
-const localToday = new Date(
-    today.getTime() - today.getTimezoneOffset() * 60000
-).toISOString().slice(0, 10);
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
 
-dateInput.max = localToday;
-dateInput.value = localToday;
+function getLocalDate() {
+    const today = new Date();
 
-if (!booking || booking.status !== "Disetujui") {
+    return new Date(
+        today.getTime() - today.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 10);
+}
 
+function formatDate(value) {
+    if (!value) return "-";
+
+    const date = new Date(value + "T00:00:00");
+
+    if (Number.isNaN(date.getTime())) {
+        return escapeHTML(value);
+    }
+
+    return date.toLocaleDateString("id-ID", {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    });
+}
+
+function showMessagePage(title, message) {
     bookingInfo.innerHTML = `
         <div class="empty-state">
             <div style="font-size:42px;margin-bottom:12px;">📦</div>
-
-            <h3>Pengajuan Tidak Tersedia</h3>
-
-            <p>
-                Hanya peminjaman yang sudah disetujui yang dapat
-                diajukan untuk dikembalikan.
-            </p>
-
+            <h3>${escapeHTML(title)}</h3>
+            <p>${escapeHTML(message)}</p>
             <a href="history.html" class="back-button">
                 Kembali ke Riwayat
             </a>
@@ -419,49 +440,147 @@ if (!booking || booking.status !== "Disetujui") {
     `;
 
     returnForm.style.display = "none";
-
-} else {
-
-    const equipment = getEquipment(booking.equipmentId);
-    const equipmentName = equipment
-        ? equipment.name
-        : booking.equipment || "Peralatan";
-
-    bookingInfo.innerHTML = `
-        <h3 class="card-title">Informasi Peminjaman</h3>
-
-        <div class="booking-item">
-            <div class="booking-icon">📦</div>
-
-            <div>
-                <h3>${equipmentName}</h3>
-                <p>ID Peminjaman: ${booking.id}</p>
-            </div>
-        </div>
-
-        <div class="info-row">
-            <span class="info-label">Tanggal Pinjam</span>
-            <span class="info-value">${booking.date || "-"}</span>
-        </div>
-
-        <div class="info-row">
-            <span class="info-label">Durasi</span>
-            <span class="info-value">${booking.duration || "-"}</span>
-        </div>
-
-        <div class="info-row">
-            <span class="info-label">Status</span>
-            <span class="info-value">
-                <span class="approved-label">Disetujui</span>
-            </span>
-        </div>
-    `;
 }
 
-returnForm.addEventListener("submit", function(event) {
+async function loadBooking() {
+    try {
+        currentUser = await getCurrentUser();
+
+        if (!currentUser || currentUser.role !== "mahasiswa") {
+            window.location.href = "login.html";
+            return;
+        }
+
+        if (!bookingId) {
+            showMessagePage(
+                "ID Peminjaman Tidak Ditemukan",
+                "Silakan buka halaman pengembalian melalui riwayat peminjaman."
+            );
+            return;
+        }
+
+        const bookings = await getMyBookings();
+
+        currentBooking = bookings.find(
+            item => String(item.id) === String(bookingId)
+        );
+
+        if (!currentBooking) {
+            showMessagePage(
+                "Peminjaman Tidak Ditemukan",
+                "Data peminjaman tidak ditemukan pada akun ini."
+            );
+            return;
+        }
+
+        if (currentBooking.status === "Menunggu Pengembalian") {
+            showMessagePage(
+                "Menunggu Konfirmasi Admin",
+                "Pengajuan pengembalian sudah dikirim. Silakan tunggu pemeriksaan dari admin."
+            );
+            return;
+        }
+
+        if (currentBooking.status === "Dikembalikan") {
+            showMessagePage(
+                "Barang Sudah Dikembalikan",
+                "Pengembalian barang telah disetujui oleh admin."
+            );
+            return;
+        }
+
+        if (
+            currentBooking.status !== "Disetujui" &&
+            currentBooking.status !== "Diterima"
+        ) {
+            showMessagePage(
+                "Pengajuan Tidak Tersedia",
+                "Hanya peminjaman yang sudah disetujui yang dapat diajukan untuk dikembalikan."
+            );
+            return;
+        }
+
+        let equipment = null;
+
+        const equipmentId =
+            currentBooking.equipment_id ||
+            currentBooking.equipmentId;
+
+        if (equipmentId) {
+            equipment = await getEquipment(equipmentId);
+        }
+
+        const equipmentName =
+            currentBooking.equipment_name ||
+            currentBooking.equipment ||
+            (equipment && equipment.name) ||
+            "Peralatan";
+
+        const equipmentIcon =
+            (equipment && equipment.icon) || "📦";
+
+        bookingInfo.innerHTML = `
+            <h3 class="card-title">Informasi Peminjaman</h3>
+
+            <div class="booking-item">
+                <div class="booking-icon">
+                    ${escapeHTML(equipmentIcon)}
+                </div>
+
+                <div>
+                    <h3>${escapeHTML(equipmentName)}</h3>
+                    <p>ID Peminjaman: ${escapeHTML(currentBooking.id)}</p>
+                </div>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Tanggal Pinjam</span>
+                <span class="info-value">
+                    ${formatDate(currentBooking.borrowing_date || currentBooking.date)}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Durasi</span>
+                <span class="info-value">
+                    ${escapeHTML(currentBooking.duration || "-")}
+                </span>
+            </div>
+
+            <div class="info-row">
+                <span class="info-label">Status</span>
+                <span class="info-value">
+                    <span class="approved-label">
+                        ${escapeHTML(currentBooking.status)}
+                    </span>
+                </span>
+            </div>
+        `;
+
+        dateInput.max = getLocalDate();
+        dateInput.value = getLocalDate();
+
+        returnForm.style.display = "block";
+
+    } catch (error) {
+        console.error("Gagal memuat peminjaman:", error);
+
+        showMessagePage(
+            "Terjadi Kesalahan",
+            "Informasi peminjaman gagal dimuat. Silakan coba kembali."
+        );
+    }
+}
+
+returnForm.addEventListener("submit", async function(event) {
     event.preventDefault();
 
-    if (!booking || booking.status !== "Disetujui") return;
+    if (submitting) return;
+
+    if (!currentBooking || !currentUser) {
+        alert("Informasi peminjaman belum tersedia.");
+        return;
+    }
 
     const date = dateInput.value;
 
@@ -475,38 +594,45 @@ returnForm.addEventListener("submit", function(event) {
 
     const notes = document.getElementById("notes").value.trim();
 
-    if (!date || date > localToday || !condition) {
+    if (!date || date > getLocalDate() || !condition) {
         alert("Periksa kembali tanggal dan kondisi barang.");
         return;
     }
 
-    const bookings = getAllBookings();
+    submitting = true;
+    submitButton.disabled = true;
+    submitButton.textContent = "Mengirim pengajuan...";
 
-    const selectedBooking = bookings.find(
-        item => String(item.id) === String(bookingId)
-    );
+    try {
+        const result = createReturnRequest(
+            currentBooking.id,
+            date,
+            condition,
+            notes
+        );
 
-    if (!selectedBooking || selectedBooking.status !== "Disetujui") {
-        alert("Status peminjaman sudah berubah. Silakan periksa riwayat.");
+        if (!result.success) {
+            alert(result.message);
+            return;
+        }
+
+        alert("Pengajuan pengembalian berhasil disimpan. Silakan tunggu pemeriksaan admin.");
         window.location.href = "history.html";
-        return;
+
+    } catch (error) {
+        console.error("Gagal menyimpan pengembalian:", error);
+
+        alert(
+            "Pengajuan pengembalian gagal disimpan. Silakan coba kembali."
+        );
+
+        submitting = false;
+        submitButton.disabled = false;
+        submitButton.textContent = "Kirim Pengajuan Pengembalian →";
     }
-
-    selectedBooking.returnRequest = {
-        date,
-        condition,
-        notes,
-        submittedAt: new Date().toISOString()
-    };
-
-    selectedBooking.status = "Menunggu Pengembalian";
-
-    saveData(BOOKING_KEY, bookings);
-
-    alert("Pengajuan pengembalian berhasil dikirim.");
-
-    window.location.href = "history.html";
 });
+
+loadBooking();
 </script>
 
 </body>

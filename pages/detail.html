@@ -176,6 +176,13 @@
             margin-bottom: 20px;
         }
 
+        .loading-text {
+            color: #64748B;
+            text-align: center;
+            padding: 30px 10px;
+            font-size: 14px;
+        }
+
         @media (max-width: 360px) {
             .equipment-image {
                 height: 190px;
@@ -197,7 +204,7 @@
     </header>
 
     <main class="detail-content" id="detailContent">
-        <p class="subtitle">Memuat detail peralatan...</p>
+        <p class="loading-text">Memuat detail peralatan...</p>
     </main>
 
     <nav class="bottom-nav">
@@ -216,13 +223,11 @@
     </nav>
 
 </div>
-
 <script src="../static/js/app.js"></script>
 
 <script>
 const params = new URLSearchParams(window.location.search);
 const equipmentId = params.get("id");
-const equipment = getEquipment(equipmentId);
 const detailContent = document.getElementById("detailContent");
 
 const equipmentPhotos = {
@@ -230,7 +235,7 @@ const equipmentPhotos = {
     "Tablet": "https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?w=900",
     "Kalkulator": "https://images.unsplash.com/photo-1587145820266-a5951ee6f620?w=900",
     "Proyektor": "https://images.unsplash.com/photo-1528395874238-34ebe249b3f2?w=900",
-    "Pointer": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=900",
+    "Pointer": "https://jmlab.eu/wp-content/uploads/2022/09/61tj9Z4Z3uL.jpg",
     "Keyboard": "https://images.unsplash.com/photo-1587829741301-dc798b83add3?w=900",
     "Mouse": "https://images.unsplash.com/photo-1527814050087-3793815479db?w=900",
     "Speaker": "https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?w=900",
@@ -239,81 +244,129 @@ const equipmentPhotos = {
     "Adaptor": "https://images.unsplash.com/photo-1583394838336-acd977736f90?w=900"
 };
 
-if (!equipment) {
+const fallbackPhoto =
+    "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900";
+
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, character => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+    })[character]);
+}
+
+function showNotFound(message = "Peralatan mungkin sudah dihapus atau tidak tersedia. Silakan kembali ke daftar peralatan.") {
     detailContent.innerHTML = `
         <div class="detail-card not-found">
             <div class="not-found-icon">🔍</div>
             <h2>Peralatan Tidak Ditemukan</h2>
-            <p>Peralatan mungkin sudah dihapus atau tidak tersedia. Silakan kembali ke daftar peralatan.</p>
+            <p>${escapeHTML(message)}</p>
             <a href="equipment.html" class="borrow-button">
                 Kembali ke Daftar Peralatan
             </a>
         </div>
     `;
-} else {
-    const stockAvailable = Number(equipment.stock) > 0;
-    const imageUrl = equipmentPhotos[equipment.name] ||
-        "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900";
-
-    detailContent.innerHTML = `
-        <div class="detail-card">
-            <img
-                src="${imageUrl}"
-                alt="${equipment.name}"
-                class="equipment-image"
-                onerror="this.src='https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=900'"
-            >
-
-            <div style="margin-top:18px;">
-                <span class="equipment-status ${stockAvailable ? "" : "empty"}">
-                    ${stockAvailable ? "● Tersedia" : "● Stok Habis"}
-                </span>
-
-                <h1 class="equipment-name">${equipment.name}</h1>
-                <p class="equipment-category">${equipment.category}</p>
-            </div>
-        </div>
-
-        <div class="detail-card">
-            <h3 class="section-title">Informasi Peralatan</h3>
-
-            <div class="info-row">
-                <span class="info-label">Nama Peralatan</span>
-                <span class="info-value">${equipment.name}</span>
-            </div>
-
-            <div class="info-row">
-                <span class="info-label">Kategori</span>
-                <span class="info-value">${equipment.category}</span>
-            </div>
-
-            <div class="info-row">
-                <span class="info-label">Stok Tersedia</span>
-                <span class="info-value">${equipment.stock} unit</span>
-            </div>
-
-            <h4 class="description-title">Deskripsi</h4>
-            <p class="description-text">
-                ${equipment.description || "Informasi peralatan belum ditambahkan."}
-            </p>
-        </div>
-
-        ${
-            stockAvailable
-            ? `
-                <a href="booking.html?id=${encodeURIComponent(equipment.id)}"
-                   class="borrow-button">
-                    Pinjam Peralatan →
-                </a>
-            `
-            : `
-                <button class="borrow-button disabled" disabled>
-                    Stok Sedang Habis
-                </button>
-            `
-        }
-    `;
 }
+
+async function loadEquipmentDetail() {
+    if (!equipmentId) {
+        showNotFound("ID peralatan tidak ditemukan. Silakan pilih peralatan dari daftar.");
+        return;
+    }
+
+    try {
+        const equipment = await getEquipment(equipmentId);
+
+        if (!equipment) {
+            showNotFound();
+            return;
+        }
+
+        const stockAvailable = Number(equipment.stock) > 0;
+
+        const imageUrl = equipmentPhotos[equipment.name] || fallbackPhoto;
+
+        detailContent.innerHTML = `
+            <div class="detail-card">
+                <img
+                    src="${imageUrl}"
+                    alt="${escapeHTML(equipment.name)}"
+                    class="equipment-image"
+                    onerror="this.onerror=null;this.src='${fallbackPhoto}'"
+                >
+
+                <div style="margin-top:18px;">
+                    <span class="equipment-status ${stockAvailable ? "" : "empty"}">
+                        ${stockAvailable ? "● Tersedia" : "● Stok Habis"}
+                    </span>
+
+                    <h1 class="equipment-name">${escapeHTML(equipment.name)}</h1>
+                    <p class="equipment-category">${escapeHTML(equipment.category)}</p>
+                </div>
+            </div>
+
+            <div class="detail-card">
+                <h3 class="section-title">Informasi Peralatan</h3>
+
+                <div class="info-row">
+                    <span class="info-label">Nama Peralatan</span>
+                    <span class="info-value">${escapeHTML(equipment.name)}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Kategori</span>
+                    <span class="info-value">${escapeHTML(equipment.category)}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Stok Tersedia</span>
+                    <span class="info-value">${escapeHTML(equipment.stock)} unit</span>
+                </div>
+
+                <h4 class="description-title">Deskripsi</h4>
+                <p class="description-text">
+                    ${escapeHTML(equipment.description || "Informasi peralatan belum ditambahkan.")}
+                </p>
+            </div>
+
+            ${
+                stockAvailable
+                ? `
+                    <a href="booking.html?id=${encodeURIComponent(equipment.id)}"
+                       class="borrow-button">
+                        Pinjam Peralatan →
+                    </a>
+                `
+                : `
+                    <button class="borrow-button disabled" disabled>
+                        Stok Sedang Habis
+                    </button>
+                `
+            }
+        `;
+
+    } catch (error) {
+        console.error("Gagal memuat detail peralatan:", error);
+
+        detailContent.innerHTML = `
+            <div class="detail-card not-found">
+                <div class="not-found-icon">⚠️</div>
+                <h2>Gagal Memuat Data</h2>
+                <p>Terjadi kesalahan saat mengambil detail peralatan dari database.</p>
+                <button
+                    class="borrow-button"
+                    onclick="loadEquipmentDetail()"
+                >
+                    Coba Lagi
+                </button>
+            </div>
+        `;
+    }
+}
+
+loadEquipmentDetail();
 </script>
 
 </body>

@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Login - PinjamIn</title>
+
     <link rel="stylesheet" href="../static/css/style.css">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
 
@@ -169,6 +170,11 @@
             background: #1D4ED8;
         }
 
+        .login-button:disabled {
+            opacity: .6;
+            cursor: not-allowed;
+        }
+
         .register-text {
             text-align: center;
             color: #64748B;
@@ -243,6 +249,7 @@
                     type="email"
                     id="email"
                     placeholder="Masukkan email"
+                    autocomplete="email"
                     required
                 >
             </div>
@@ -254,6 +261,7 @@
                         type="password"
                         id="password"
                         placeholder="Masukkan password"
+                        autocomplete="current-password"
                         required
                     >
                     <button
@@ -268,7 +276,9 @@
                style="color:#DC2626;font-size:13px;display:none;margin-bottom:12px;">
             </p>
 
-            <button type="submit" class="login-button">Masuk</button>
+            <button type="submit" class="login-button" id="loginButton">
+                Masuk
+            </button>
 
         </form>
 
@@ -284,10 +294,6 @@
     </footer>
 
 </div>
-
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="../static/js/supabase-config.js"></script>
 <script src="../static/js/app.js"></script>
 
 <script>
@@ -295,9 +301,11 @@ const loginForm = document.getElementById("loginForm");
 const errorMessage = document.getElementById("errorMessage");
 const passwordInput = document.getElementById("password");
 const togglePassword = document.getElementById("togglePassword");
+const loginButton = document.getElementById("loginButton");
 
 togglePassword.addEventListener("click", function() {
     const isHidden = passwordInput.type === "password";
+
     passwordInput.type = isHidden ? "text" : "password";
     togglePassword.textContent = isHidden ? "Sembunyi" : "Lihat";
 });
@@ -308,8 +316,11 @@ loginForm.addEventListener("submit", async function(event) {
     errorMessage.style.display = "none";
 
     const role = document.getElementById("role").value;
-    const email = document.getElementById("email").value;
+    const email = document.getElementById("email").value.trim();
     const password = passwordInput.value;
+
+    loginButton.disabled = true;
+    loginButton.textContent = "Memeriksa...";
 
     try {
         const result = await loginUser(email, password);
@@ -322,7 +333,10 @@ loginForm.addEventListener("submit", async function(event) {
 
         if (result.role !== role) {
             await logoutUser();
-            errorMessage.textContent = "Jenis akun tidak sesuai dengan pilihan.";
+
+            errorMessage.textContent =
+                "Jenis akun tidak sesuai dengan pilihan.";
+
             errorMessage.style.display = "block";
             return;
         }
@@ -332,14 +346,21 @@ loginForm.addEventListener("submit", async function(event) {
         } else {
             window.location.href = "../dashboard.html";
         }
+
     } catch (error) {
-        console.error("Login error:", error);
-        errorMessage.textContent = "Terjadi kesalahan saat login.";
+        console.error(error);
+
+        errorMessage.textContent =
+            "Terjadi kesalahan koneksi. Silakan coba lagi.";
+
         errorMessage.style.display = "block";
+
+    } finally {
+        loginButton.disabled = false;
+        loginButton.textContent = "Masuk";
     }
 });
 </script>
-
 
 </body>
 </html>
