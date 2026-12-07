@@ -226,38 +226,64 @@
 
 </div>
 
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="../static/js/supabase-config.js"></script>
 <script src="../static/js/app.js"></script>
 
 <script>
-const user = getCurrentUser();
+const loginForm = document.getElementById("loginForm");
+const errorMessage = document.getElementById("errorMessage");
+const passwordInput = document.getElementById("password");
+const togglePassword = document.getElementById("togglePassword");
 
-if (!user || user.role !== "mahasiswa") {
-    window.location.href = "login.html";
-} else {
-    document.getElementById("profileName").textContent = user.name || "Mahasiswa";
-    document.getElementById("profileEmail").textContent = user.email || "-";
+togglePassword.addEventListener("click", function() {
+    const isHidden = passwordInput.type === "password";
+    passwordInput.type = isHidden ? "text" : "password";
+    togglePassword.textContent = isHidden ? "Sembunyi" : "Lihat";
+});
 
-    document.getElementById("infoName").textContent = user.name || "-";
-    document.getElementById("infoEmail").textContent = user.email || "-";
+loginForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
 
-    const initials = (user.name || "M")
-        .trim()
-        .split(/\s+/)
-        .map(word => word.charAt(0))
-        .join("")
-        .substring(0, 2)
-        .toUpperCase();
+    errorMessage.style.display = "none";
 
-    document.getElementById("profileAvatar").textContent = initials;
-}
+    const role = document.getElementById("role").value;
+    const email = document.getElementById("email").value;
+    const password = passwordInput.value;
 
-document.getElementById("logoutButton").addEventListener("click", function() {
-    if (confirm("Yakin ingin keluar dari akun?")) {
-        logoutUser();
-        window.location.href = "login.html";
+    try {
+        const result = await loginUser(email, password);
+
+        if (!result.success) {
+            errorMessage.textContent = result.message;
+            errorMessage.style.display = "block";
+            return;
+        }
+
+        if (result.role !== role) {
+            await logoutUser();
+            errorMessage.textContent =
+                "Jenis akun tidak sesuai dengan pilihan.";
+            errorMessage.style.display = "block";
+            return;
+        }
+
+        if (result.role === "admin") {
+            window.location.href = "admin/dashboard.html";
+        } else {
+            window.location.href = "../dashboard.html";
+        }
+
+    } catch (error) {
+        console.error("Login error:", error);
+        errorMessage.textContent =
+            "Terjadi kesalahan. Periksa koneksi dan konfigurasi Supabase.";
+        errorMessage.style.display = "block";
     }
 });
 </script>
+
 
 </body>
 </html>
